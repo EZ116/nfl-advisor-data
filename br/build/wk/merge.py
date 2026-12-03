@@ -8,6 +8,9 @@ for p in N['players']:   # id, DK ADP, % drafted, status, source and note come f
 _SC=json.load(open(R+'/wk/scen.json'))
 for p in N['players']:
     if p['n'] in _SC:p['sit']=round(1-_SC[p['n']]['p'],4)   # sit chance built into his simulated scores
+_BS={x['name']:x['bsit'] for x in json.load(open(R+'/tools/slate.json')) if x.get('bsit')}
+for p in N['players']:
+    if p['n'] in _BS:p['sit']=_BS[p['n']]   # a backup: sits whenever his starter plays
 for k in ('colors','group','note','gameType','dkpool'):N[k]=L[k]
 if 'assume' not in N:N['assume']=L['assume']
 N['ver']=ver;N['built']=built

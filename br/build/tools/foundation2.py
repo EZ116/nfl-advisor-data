@@ -2,7 +2,9 @@
 #   Player, Pos, Team, Opp, DK Proj, ..., DK Ceiling, ..., Slate      (tab separated; only rows with Slate == Main and Pos QB/RB/WR/TE are used)
 # plus calls: FIX = {player: (proj, ceiling)}, SIT = {player: sit chance}. Players are matched to DraftKings' pool by name, position and team.
 import json,csv,sys,re
-F=sys.argv[1];CALLS=json.load(open(sys.argv[2])) if len(sys.argv)>2 else {};FIX=CALLS.get('fix',{});SIT=CALLS.get('sit',{});FLOOR=4.0
+F=sys.argv[1];CALLS=json.load(open(sys.argv[2])) if len(sys.argv)>2 else {};FIX=CALLS.get('fix',{});SIT=dict(CALLS.get('sit',{}));BACK=CALLS.get('backup',{});FLOOR=4.0
+# BACK = {backup: starter}: the backup plays only in the slates where the starter sits, so his sit chance is 1 - the starter's and the two never play together.
+for _b,_s in BACK.items():SIT[_b]=1-float(SIT.get(_s,0))
 nz=lambda n:re.sub(r'[^a-z]','',re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?",'',n.lower()))
 R=[r for r in csv.DictReader(open(F),delimiter='\t') if r.get('Slate','Main').strip()=='Main' and r['Pos'] in('QB','RB','WR','TE') and r.get('DK Proj')]
 D=json.load(open('../data.json'));pool=D['dkpool'];old=json.load(open('slate_ours.json'));oid={x['id']:x for x in old};tm={}
@@ -20,6 +22,7 @@ for r in R:
     i=c1[0]
     if i in seen or (m<FLOOR and i not in A) or r['Team'] not in tm:continue
     seen.add(i);t=tm[r['Team']];o=oid.get(i);n=nz(r['Player']);note=''
+    if m<0.1:m,c,note=0.1,max(c,0.3),'projected out'   # in the sheet at zero but the field has drafted him: kept so those rosters are modelled, at a level that never matters
     if n in fixn:m,c=fixn[n];used.add(n);note='your projection'
     p=1.0
     if n in sitn:p=1-sitn[n];used.add(n)
@@ -31,11 +34,14 @@ for k,(m,c) in FIX.items():   # a player you gave numbers for who is not in the 
     if len(c1)!=1:continue
     i,name,pos,team=c1[0][:4];t=tm[team];o=oid.get(i);p=1-sitn.get(nz(k),0.0);used.add(nz(k))
     if p>0:S.append(dict(name=name,pos=pos,team=team,opp=t['opp'],home=t['home'],status=(o or {}).get('status','None'),rank=(o or {}).get('rank',999),id=i,dkadp=round(A[i][0],2) if i in A else None,dp=round(min(A[i][1],100),1) if i in A else 0.0,src='your projection',note='your projection'+(' · plays %d%% of the time'%round(100*p) if p<1 else ''),proj=round(m*p,2),ce=round(c*p,1),_p=p));seen.add(i)
-SC0=json.load(open('../wk/scen.blend1202.json'));SC={};names={x['name'] for x in S}
+SC0=json.load(open('../wk/scen.blend1202.json'));SC={};names={x['name'] for x in S};bk={nz(b):nz(s) for b,s in BACK.items()};byn={nz(x['name']):x for x in S};P0={nz(x['name']):x['_p'] for x in S};tied=[]
 for x in S:
     p=x.pop('_p')
     if p>=1:continue
+    if bk.get(nz(x['name'])) in byn and P0[bk[nz(x['name'])]]<1:   # a backup: no draw of his own, he follows his starter (added below)
+        x['bsit']=round(1-p,4);x['note']=x['note'].replace('plays','plays only when '+byn[bk[nz(x['name'])]]['name']+' sits,');tied.append((x['name'],byn[bk[nz(x['name'])]]['name'],p));continue
     aff={a:mm for a,mm in SC0.get(x['name'],{}).get('aff',{}).items() if a in names and a!=x['name']};aff[x['name']]=[round(1/p,4),0.0];SC[x['name']]=dict(p=p,aff=aff)
+for b,s,p in tied:SC[s]['aff'][b]=[0.0,round(1/p,4)]   # starter plays: backup scores 0; starter sits: backup at his full level
 json.dump(S,open('slate.json','w'));json.dump(SC,open('../wk/scen.json','w'))
 print(len(S),'players | not matched to the DraftKings pool:',miss)
 print('calls with no player in the sheet:',[k for k in list(FIX)+list(SIT) if nz(k) not in used])
