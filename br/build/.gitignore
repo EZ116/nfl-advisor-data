@@ -1,0 +1,12 @@
+data.json
+out.json
+sheet.tsv
+calls.json
+adp.json
+tools/slate.json
+wk/*.json
+wk/*.tsv
+wk/*.log
+!wk/corr.json
+!wk/scen.blend1202.json
+__pycache__/

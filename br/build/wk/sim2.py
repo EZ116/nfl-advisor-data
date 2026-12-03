@@ -1,0 +1,118 @@
+import sys,json
+sys.argv=['x','adp.tsv','proj.tsv']
+exec(open('sim.py').read().split("def draft(")[0])
+import os
+_r=np.random.default_rng(2024)
+# (2) projection error: in every slate each player's level is off by a draw (sd 2.2 points, less for small projections)
+PTS=np.where(PTS>0,np.maximum(PTS+_r.standard_normal(PTS.shape).astype(np.float32)*(2.2*np.minimum(1,mu/10)).astype(np.float32),0),PTS).astype(np.float32)
+# (1) play-or-sit calls: per slate each uncertain player either plays (his full level) or sits (zero), and the teammates tied to him move with him
+if os.path.exists('scen.json'):
+    _ix={p['name']:i for i,p in enumerate(PL)};_SC=json.load(open('scen.json'))
+    for _X,_d in _SC.items():
+        _st=_r.random(N)<_d['p']
+        for _n,(_mi,_mo) in _d['aff'].items():
+            if _n in _ix:PTS[:,_ix[_n]]*=np.where(_st,_mi,_mo).astype(np.float32)
+    print('play-or-sit players',len(_SC),'mean drift',float(np.abs(PTS.mean(0)-mu).max().round(2)))
+grp=np.array([{'QB':0,'RB':1,'WR':2,'TE':3}[x] for x in pos]);MIN=np.array([1,1,2,1])
+# replacement: 6 QB; skill = 6 TE + 6 RB + 12 WR reserved, then best 12 of the rest
+def byp(g):ix=np.where(grp==g)[0];return list(ix[np.argsort(-mu[ix])])
+O={g:byp(g) for g in range(4)};taken=set(O[0][:6]+O[1][:6]+O[2][:12]+O[3][:6])
+rest=sorted([i for i in range(P) if grp[i]>0 and i not in taken],key=lambda i:-mu[i])[:12];taken|=set(rest)
+REP={g:[i for i in O[g] if i not in taken][:3] for g in range(4)}
+fx=sorted(REP[1]+REP[2],key=lambda i:-mu[i])[:3];REP[1]=fx;REP[2]=fx
+repl=np.array([mu[REP[g]].mean() for g in range(4)])
+print('repl',repl.round(2),{g:[PL[i]['name'] for i in REP[g]] for g in REP},'drafted by pos',[sum(1 for i in taken if grp[i]==g) for g in range(4)])
+oppt=np.array([p['opp'] for p in PL])
+# Field pick adjustments (in picks), fitted to opponents' rosters in recorded rooms (obs/fit.json): correlated plays go earlier, a third RB and a second TE later.
+FF=json.load(open('../obs/fit.json'))
+def fadj(ros_s,c):
+    adj=np.zeros(P)
+    if ros_s:
+        g=grp[ros_s];t=team[ros_s];qT=set(t[g==0]);pT=set(t[g>=2])
+        if qT:
+            inq=np.isin(team,list(qT));adj-=FF['a']*(inq&(grp>=2))+FF['d']*(inq&(grp==1))
+            bT=[oppt[j] for j in ros_s if grp[j]==0 and team[j] in pT]
+            if bT:adj-=FF['c']*(np.isin(team,bT)&(grp!=0))
+        if pT and c[0]==0:adj-=FF['b']*(np.isin(team,list(pT))&(grp==0))
+    if c[1]>=2:adj+=FF['e']*(grp==1)
+    if c[3]>=1:adj+=FF['f']*(grp==3)
+    return adj
+def draft(hero=None,tpl=None,bonus=0):
+    avail=np.ones(P,bool);cnt=np.zeros((6,4),int);ros=[[] for _ in range(6)];pk=[[] for _ in range(6)]
+    for k in range(42):
+        rd=k//6;i=k%6;s=i if rd%2==0 else 5-i;left=7-rd;c=cnt[s]
+        need=np.maximum(0,MIN-c);ok=avail.copy()
+        if c[0]>=2:ok&=grp!=0
+        if need.sum()>=left:ok&=need[grp]>0
+        if s==hero:
+            rem=np.array(tpl)-c;val=mu-repl[grp]
+            if bonus:
+                for j in ros[s]:
+                    if grp[j]==0:val=val+bonus*((team==team[j])&(grp>=2))
+                    elif grp[j]>=2:val=val+bonus*((team==team[j])&(grp==0))
+            j=int(np.argmax(np.where(avail&(rem[grp]>0),val,-1e9)))
+        else:
+            sc=adp+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c)
+            if c[0]>=1 and rd<6:sc=sc+8*(grp==0)
+            j=int(np.argmin(np.where(ok,sc,1e9)))
+        avail[j]=False;cnt[s,grp[j]]+=1;ros[s].append(j);pk[s].append(k)
+    return ros,pk
+def score(R):
+    R=np.asarray(R);G=grp[R];c=np.stack([(G==g).sum(1) for g in range(4)],1)
+    dm=np.zeros(G.shape,bool)
+    for g in (1,2,3):dm|=(G==g)&(c[:,g]>MIN[g])[:,None]
+    dm&=(c[:,0]==1)[:,None];out=np.zeros((N,len(R)),np.float32)
+    for a in range(0,len(R),300):
+        V=PTS[:,R[a:a+300]];q=G[a:a+300]==0
+        dr=np.where(dm[a:a+300],V,1e9).min(2);dr=np.where(dr>1e8,0,dr)
+        out[:,a:a+300]=np.where(q,V,-1).max(2)+np.where(q,0,V).sum(2)-dr
+    return out
+ROOMS=1000;FR=[];FP=[]
+for _ in range(ROOMS):
+    r,p=draft();FR+=r;FP+=p
+FR=np.array(FR);FP=np.array(FP);F=score(FR);FS=np.sort(F,1);RN=FS.shape[1]
+# The field sample (RN rosters) is smaller than the contest (E). Beating all but m of the sample does not pin the finishing place:
+# the share of the real field above you is Beta(m+1, RN-m+1) and the count above you is Binomial(E-1, share). PAYM[m] = expected prize, WINM[m] = chance of 1st.
+_rg=np.random.default_rng(11);_M=min(RN,int(RN*2766/E*1.6));PAYM=np.zeros(RN+1);WINM=np.zeros(RN+1);TOP5M=np.zeros(RN+1);AMAX=8;PAYA=np.zeros((AMAX+2,RN+1))
+for _m in range(_M):
+    _k=_rg.binomial(E-1,_rg.beta(_m+1,RN-_m+1,4000));PAYM[_m]=pay[np.minimum(_k+1,E)].mean();PAYA[:,_m]=[pay[np.minimum(_k+1+_a,E)].mean() for _a in range(AMAX+2)];WINM[_m]=(_k==0).mean();TOP5M[_m]=(_k<5).mean()
+def ev(X,extra=False):
+    e=np.zeros(X.shape[1]);t=np.zeros(X.shape[1]);c=np.zeros(X.shape[1]);w=np.zeros(X.shape[1]);f=np.zeros(X.shape[1]);rk=np.arange(1,E+1)
+    for s in range(N):
+        rank=1+(RN-np.searchsorted(FS[s],X[s],side='right'))*(E-1)/RN
+        m=RN-np.searchsorted(FS[s],X[s],side='right');e+=PAYM[m];t+=rank<=E*0.01;c+=rank<=2766;w+=WINM[m];f+=TOP5M[m]
+    return (e/N,t/N,c/N,w/N,f/N) if extra else (e/N,t/N,c/N)
+fe,ft,fc=ev(F);print('field EV',fe.mean().round(2))
+G=grp[FR];C=np.stack([(G==g).sum(1) for g in range(4)],1)
+field=[]
+for key in sorted(set(map(tuple,C))):
+    m=(C==key).all(1)
+    if m.sum()>=60:field.append(['-'.join(map(str,key)),int(m.sum()),round(float(fe[m].mean()),2),round(float(100*ft[m].mean()),2)])
+stk=np.zeros(len(FR),int)
+for i,R in enumerate(FR):
+    for j in R:
+        if grp[j]==0:stk[i]=max(stk[i],sum(1 for x in R if grp[x]>=2 and team[x]==team[j]))
+stack=[[n,int((stk==n).sum()),round(float(fe[stk==n].mean()),2),round(float(100*ft[stk==n].mean()),2)] for n in range(3) if (stk==n).sum()>=60]
+print(field,stack)
+builds=[]
+for tpl in [(1,1,2,3),(1,1,3,2),(1,1,4,1),(1,2,2,2),(1,2,3,1),(1,3,2,1),(2,1,2,2),(2,1,3,1),(2,2,2,1)]:
+    row=['-'.join(map(str,tpl))]
+    for bonus in (0,2):
+        H=np.array([draft(hero=s,tpl=tpl,bonus=bonus)[0][s] for s in range(6) for _ in range(70)]);e,t,c,w,f=ev(score(H),True);print('WIN',tpl,bonus,round(float(1e4*w.mean()),2),round(float(1e4*f.mean()),2),'share of EV from top5',round(float((f.mean()*0+1)),2))
+        row+=[round(float(e.mean()),1),round(float(100*t.mean()),2),round(float(100*c.mean()),1)]
+    builds.append(row);print(row)
+vorp=mu-repl[grp]
+def U(j,rp):return np.mean([np.maximum(PTS[:,j]-PTS[:,r],0).mean() for r in rp if r!=j])
+base={g:np.mean([U(j,REP[g]) for j in REP[g]]) for g in range(4)}
+uv=np.array([U(j,REP[grp[j]])-base[grp[j]] for j in range(P)])
+opt=np.zeros(P);sk=np.where(grp>0)[0]
+for s in range(N):
+    x=PTS[s];ch=[O[0][int(np.argmax(x[O[0]]))],O[1][int(np.argmax(x[O[1]]))],O[3][int(np.argmax(x[O[3]]))]]
+    w=np.array(O[2]);ch+=list(w[np.argsort(-x[w])[:2]]);ch.append(next(i for i in sk[np.argsort(-x[sk])[:6]] if i not in ch));opt[ch]+=1
+opt/=N;t1=np.zeros(P);n=np.zeros(P)
+for i in range(len(FR)):
+    for j in FR[i]:t1[j]+=ft[i];n[j]+=1
+out=[dict(n=PL[j]['name'],p=str(pos[j]),t=str(team[j]),o=PL[j]['opp'],adp=float(adp[j]),proj=float(mu[j]),ce=float(ce[j]),vorp=round(float(vorp[j]),1),uv=round(float(uv[j]),2),opt=round(float(100*opt[j]),1),t1=round(float(100*t1[j]/n[j]),2) if n[j]>=100 else None) for j in range(P)]
+json.dump(out,open('rank.json','w'));json.dump(dict(repl=[float(x) for x in repl],builds=builds,field=field,stack=stack,fev=float(fe.mean())),open('meta.json','w'))
+a=sorted(out,key=lambda r:r['adp']);ar={r['n']:i+1 for i,r in enumerate(a)}
+for i,r in enumerate(sorted(out,key=lambda r:-r['uv'])[:42]):print(i+1,r['n'],r['p'],r['adp'],ar[r['n']]-(i+1) if r['adp']<35 else '',r['vorp'],r['uv'],r['opt'],r['t1'])

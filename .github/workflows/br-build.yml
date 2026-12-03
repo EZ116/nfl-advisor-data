@@ -1,0 +1,30 @@
+name: Battle Royale rebuild
+on:
+  push:
+    branches: [main]
+    paths: ['br/input/build.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: br-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: bash br/build/run.sh
+      - name: Publish
+        run: |
+          git config user.name "br-build"
+          git config user.email "br-build@users.noreply.github.com"
+          git add br/data.json br/version.json
+          git commit -m "Battle Royale data rebuilt from pasted projections ($(cat br/version.json))" || exit 0
+          git pull --rebase origin main
+          git push origin main

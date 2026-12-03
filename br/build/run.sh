@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Rebuilds the Battle Royale data from br/input/build.json (pasted projections, sit chances, logged ADP) and writes br/data.json + br/version.json.
+set -euo pipefail
+cd "$(dirname "$0")"; export BR_ROOT="$PWD"
+cp ../data.json data.json
+python3 - <<'PY'
+import json
+I=json.load(open('../input/build.json'))
+with open('sheet.tsv','w') as f:
+    f.write('Player\tPos\tTeam\tOpp\tDK Proj\tDK Ceiling\tSlate\n')
+    for r in I['sheet']:f.write('\t'.join(str(x) for x in r[:6])+'\tMain\n')
+json.dump(I.get('calls',{}),open('calls.json','w'));json.dump(dict(adp=I['adp']),open('adp.json','w'))
+PY
+VER="$(TZ=America/New_York date +%Y-%m-%dT%H%M)"; BUILT="$(TZ=America/New_York date '+%b %-d %-I:%M %p')"
+(cd tools && python3 foundation2.py ../sheet.tsv ../calls.json ../adp.json)
+(cd wk && python3 calib.py && python3 sim2.py > sim2.log && python3 prep.py && python3 merge.py data.json "$VER" "$BUILT")
+cp out.json ../data.json; printf '{"version": "%s"}' "$VER" > ../version.json
+echo "built $VER"
