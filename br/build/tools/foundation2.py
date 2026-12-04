@@ -12,7 +12,9 @@ for x in old:tm.setdefault(x['team'],x)
 byk={};byl={}
 for i,name,pos,team in [p[:4] for p in pool]:
     byk.setdefault((nz(name),pos,team),[]).append(i);byl.setdefault((nz(name.split()[0])[:1]+nz(' '.join(name.split()[1:])),pos,team),[]).append(i)
-A={int(k):(v[0],v[1]) for k,v in json.load(open(sys.argv[3]))['adp'].items()}   # DraftKings ADP and % drafted, as last logged by the extension
+A={int(k):(v[0],v[1]) for k,v in json.load(open(sys.argv[3]))['adp'].items()}
+_mx=max((v[1] for v in A.values()),default=100)   # DraftKings counts unfinished rooms, so the most-drafted player can read under 100%: scale everyone so he is 100%
+if 50<=_mx<99.5:A={k:(v[0],min(100.0,v[1]*100/_mx)) for k,v in A.items()}   # DraftKings ADP and % drafted, as last logged by the extension
 pname={p[0]:p[1] for p in pool};S=[];miss=[];seen=set();fixn={nz(k):v for k,v in FIX.items()};sitn={nz(k):float(v) for k,v in SIT.items()};used=set()
 for r in R:
     m=float(r['DK Proj']);c=float(r['DK Ceiling']);k=(nz(r['Player']),r['Pos'],r['Team']);c1=byk.get(k) or byl.get((nz(r['Player'].split()[0])[:1]+nz(' '.join(r['Player'].split()[1:])),r['Pos'],r['Team']))
