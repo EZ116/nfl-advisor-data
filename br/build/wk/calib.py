@@ -1,4 +1,5 @@
 import json,numpy as np
+import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(open('../obs/fit.json')).get('h',0)   # picks later for a second QB: before the last round, and in the last round (fitted)
 S=json.load(open('../tools/slate.json'));P=len(S);rng=np.random.default_rng(3)
 grp=np.array([{'QB':0,'RB':1,'WR':2,'TE':3}[x['pos']] for x in S]);MIN=np.array([1,1,2,1])
 tgt=np.clip(np.array([x['dp']/100 for x in S]),.003,.997);fixed=np.array([bool(x['dkadp']) and x['dp']>=85 for x in S])
@@ -28,7 +29,7 @@ def rooms(n):
             if c[s,0]>=2:ok&=grp!=0
             if need.sum()>=7-rd:ok&=need[grp]>0
             sc=eff+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c[s])
-            if c[s,0]>=1 and rd<6:sc=sc+8*(grp==0)
+            if c[s,0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
             j=int(np.argmin(np.where(ok,sc,1e9)));avail[j]=False;c[s,grp[j]]+=1;ros[s].append(j);cnt[j]+=1;sp[j]+=k+1
     return cnt/n,sp/np.maximum(cnt,1)
 lg=lambda p:np.log(p/(1-p))

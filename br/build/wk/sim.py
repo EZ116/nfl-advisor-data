@@ -1,4 +1,5 @@
 import sys,re,json,numpy as np
+import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(open('../obs/fit.json')).get('h',0)   # picks later for a second QB: before the last round, and in the last round (fitted)
 from scipy import stats
 ADPF,PROJF=sys.argv[1],sys.argv[2]
 rng=np.random.default_rng(7)
@@ -70,7 +71,7 @@ def draft(hero=None,tpl=None,bonus=0,repl=None):
             j=int(np.argmax(np.where(ok2,val,-1e9)))
         else:
             sc=adp+(1.5+0.15*k)*rng.standard_normal(P)
-            if c[0]>=1 and rd<6:sc=sc+8*(grp==0)
+            if c[0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
             j=int(np.argmin(np.where(ok,sc,1e9)))
         avail[j]=False;cnt[s,grp[j]]+=1;ros[s].append(j);pk[s].append(k)
     return ros,pk,avail
