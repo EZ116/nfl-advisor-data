@@ -36,6 +36,14 @@ for k,(m,c) in FIX.items():   # a player you gave numbers for who is not in the 
     if len(c1)!=1:continue
     i,name,pos,team=c1[0][:4];t=tm[team];o=oid.get(i);p=1-sitn.get(nz(k),0.0);used.add(nz(k))
     if p>0:S.append(dict(name=name,pos=pos,team=team,opp=t['opp'],home=t['home'],status=(o or {}).get('status','None'),rank=(o or {}).get('rank',999),id=i,dkadp=round(A[i][0],2) if i in A else None,dp=round(min(A[i][1],100),1) if i in A else 0.0,src='your projection',note='your projection'+(' · plays %d%% of the time'%round(100*p) if p<1 else ''),proj=round(m*p,2),ce=round(c*p,1),_p=p));seen.add(i)
+# A player the field has drafted (in 5% of rooms or more) who is not in the sheet and has no projection of yours is treated as out: he stays in the model at a
+# negligible level, so the field still takes him where it does and those rosters carry the dead spot.
+for i in list(A):
+    if i in seen or A[i][1]<5:continue
+    c1=[p for p in pool if p[0]==i and p[2] in('QB','RB','WR','TE') and p[3] in tm]
+    if not c1:continue
+    _,name,pos,team=c1[0][:4];t=tm[team];o=oid.get(i)
+    S.append(dict(name=name,pos=pos,team=team,opp=t['opp'],home=t['home'],status=(o or {}).get('status','None'),rank=(o or {}).get('rank',999),id=i,dkadp=round(A[i][0],2),dp=round(min(A[i][1],100),1),src='not in the sheet',note='not in the sheet: treated as out',proj=0.1,ce=0.3,_p=1));seen.add(i)
 SC0=json.load(open('../wk/scen.blend1202.json'));SC={};names={x['name'] for x in S};bk={nz(b):nz(s) for b,s in BACK.items()};byn={nz(x['name']):x for x in S};P0={nz(x['name']):x['_p'] for x in S};tied=[]
 for x in S:
     p=x.pop('_p')
