@@ -51,6 +51,8 @@ GL=[1,2,3,4,6,9,13,20,30,45,70,110,170,260,400,600,900,1200,1500,1900,_M];LO=[0]
 D['payg']=dict(g=GL,lines=enc(np.stack([np.clip(np.round(FS[:NS,RN-g]*10),0,65535) for g in GL])),pay=[round(float(PAYM[a:b].mean()),3) for a,b in zip(LO,GL)],win=[round(float(WINM[a:b].mean()),6) for a,b in zip(LO,GL)],top5=[round(float(TOP5M[a:b].mean()),6) for a,b in zip(LO,GL)])
 D['payg']['payA']=[[round(float(PAYA[_a,a:b].mean()),3) for a,b in zip(LO,GL)] for _a in range(AMAX+2)]   # prize in each band when _a of your own rosters finish above you
 D['fieldfit']=FF
+import os as _os
+if _os.path.exists('stk.json'):D['stk']=json.load(open('stk.json'))   # per-team stack strength from calib.py
 D['assume']=dict(fee=20,entries=E,first=float(pay[1]),pool=float(pay.sum()),paid=int((pay>0).sum()),tiers=[[a,b,v] for a,b,v in zip([1]+[t[0]+1 for t in tiers[:-1]],[t[0] for t in tiers],[t[1] for t in tiers])],src='DraftKings tournament 3521DA87ED0111F18E5C12FFDDCD4169')
 print('payg',D['payg']['pay'][:6],D['payg']['win'][:4],'chk field EV via bands',round(float(np.mean([PAYM[RN-np.searchsorted(FS[s],F[s],side='right')].mean() for s in range(0,NS,40)])),2))
 json.dump(D,open('data.json','w'),separators=(',',':'));print(len(json.dumps(D))//1024,'KB','field avg pts',D['fieldPts'])
