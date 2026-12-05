@@ -7,6 +7,30 @@ eff=np.array([x['dkadp'] if f else (x['dkadp'] or 40)+ (0 if x['dp']>50 else 4) 
 team=np.array([x['team'] for x in S]);oppt=np.array([x['opp'].replace('@','') for x in S])
 # Field pick adjustments (in picks), fitted to opponents' rosters in recorded rooms (obs/fit.json): correlated plays go earlier, a third RB and a second TE later.
 FF=json.load(open('../obs/fit.json'))
+# Stack identity (x, y, p, w): the pick's timing and position stay with ADP, which player it is does not. Both are swaps inside the same pick, never a reach of more than w picks.
+# x = the pick is the seat's first QB and it holds a pass catcher whose QB is still there: chance it takes that QB instead.
+# y = the pick is a WR/TE and the seat holds a QB with none of his catchers: chance it takes one of his catchers instead.
+# p = QBs drafted in only part of the rooms are stacked more: each chance becomes 1-(1-chance)*(QB's draft rate)^p.
+_DPM={x['name']:x['dp'] for x in json.load(open('../tools/slate.json'))}
+QBX=FF.get('x',0);QBY=FF.get('y',0);QBP=FF.get('p',0);QBW_=FF.get('w',12)
+QBD_=np.minimum(1,np.array([_DPM.get(x['name'],100)/100 for x in S],float))**QBP if QBP else np.ones(P)
+def idswap(j,sc,ok,ros_s,c):
+    if not(QBX or QBY or QBP) or not ros_s:return j
+    R=np.array(ros_s);g=grp[R];t=team[R];pT=set(t[g>=2])
+    if grp[j]==0:
+        if c[0]>0 or not pT:return j
+        m=ok&(grp==0)&np.isin(team,list(pT))
+        if not m.any():return j
+        jm=int(np.argmin(np.where(m,sc,1e9)))
+        if jm!=j and sc[jm]-sc[j]<QBW_ and rng.random()<1-(1-QBX)*QBD_[j]:return jm
+    elif grp[j]>=2:
+        nq={team[q]:q for q in R[g==0] if team[q] not in pT}
+        if not nq or team[j] in nq:return j
+        m=ok&(grp>=2)&np.isin(team,list(nq))
+        if not m.any():return j
+        jm=int(np.argmin(np.where(m,sc,1e9)))
+        if sc[jm]-sc[j]<QBW_ and rng.random()<1-(1-QBY)*QBD_[nq[team[jm]]]:return jm
+    return j
 def fadj(ros_s,c):
     adj=np.zeros(P)
     if ros_s:
@@ -30,7 +54,7 @@ def rooms(n):
             if need.sum()>=7-rd:ok&=need[grp]>0
             sc=eff+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c[s])
             if c[s,0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
-            j=int(np.argmin(np.where(ok,sc,1e9)));avail[j]=False;c[s,grp[j]]+=1;ros[s].append(j);cnt[j]+=1;sp[j]+=k+1
+            j=int(np.argmin(np.where(ok,sc,1e9)));j=idswap(j,sc,ok,ros[s],c[s]);avail[j]=False;c[s,grp[j]]+=1;ros[s].append(j);cnt[j]+=1;sp[j]+=k+1
     return cnt/n,sp/np.maximum(cnt,1)
 lg=lambda p:np.log(p/(1-p))
 for it in range(9):
