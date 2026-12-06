@@ -103,6 +103,7 @@ def fadj(ros_s,c):
             if bT:adj-=FF['c']*(np.isin(team,bT)&(grp!=0))
         if pT and c[0]==0:adj-=FF['b']*SMv*(np.isin(team,list(pT))&(grp==0))
     if c[1]>=2:adj+=FF['e']*(grp==1)
+    elif c[1]==1:adj-=FF.get('o',0)*(grp==1)   # o: a seat holding exactly one RB takes its second a little earlier
     if c[3]>=1:adj+=FF['f']*(grp==3)
     return adj
 def draft(hero=None,tpl=None,bonus=0):
