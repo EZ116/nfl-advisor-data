@@ -1,0 +1,116 @@
+{
+ "week": 14,
+ "group": 157982,
+ "linesAt": "2026-12-07",
+ "games": [
+  {
+   "home": "CLE",
+   "away": "ATL",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 36.5,
+   "homeSpread": -4.5,
+   "homeTotal": 20.5,
+   "awayTotal": 16.0
+  },
+  {
+   "home": "DET",
+   "away": "TEN",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 54.5,
+   "homeSpread": -10.5,
+   "homeTotal": 32.5,
+   "awayTotal": 22.0
+  },
+  {
+   "home": "MIA",
+   "away": "CHI",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 42.5,
+   "homeSpread": 17.5,
+   "homeTotal": 12.5,
+   "awayTotal": 30.0
+  },
+  {
+   "home": "NYJ",
+   "away": "DEN",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 41.5,
+   "homeSpread": 3.5,
+   "homeTotal": 19.0,
+   "awayTotal": 22.5
+  },
+  {
+   "home": "PHI",
+   "away": "IND",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 41.5,
+   "homeSpread": -3.5,
+   "homeTotal": 22.5,
+   "awayTotal": 19.0
+  },
+  {
+   "home": "WAS",
+   "away": "HOU",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 44.5,
+   "homeSpread": 3.5,
+   "homeTotal": 20.5,
+   "awayTotal": 24.0
+  },
+  {
+   "home": "CAR",
+   "away": "NO",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 45.5,
+   "homeSpread": -5.5,
+   "homeTotal": 25.5,
+   "awayTotal": 20.0
+  },
+  {
+   "home": "BAL",
+   "away": "TB",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 43.5,
+   "homeSpread": -2.5,
+   "homeTotal": 23.0,
+   "awayTotal": 20.5
+  },
+  {
+   "home": "LV",
+   "away": "LAC",
+   "kick": "2026-12-13T21:05:00Z",
+   "ou": 43.5,
+   "homeSpread": -3.5,
+   "homeTotal": 23.5,
+   "awayTotal": 20.0
+  },
+  {
+   "home": "CIN",
+   "away": "KC",
+   "kick": "2026-12-13T18:00:00Z",
+   "ou": 47.5,
+   "homeSpread": 2.5,
+   "homeTotal": 22.5,
+   "awayTotal": 25.0
+  },
+  {
+   "home": "SF",
+   "away": "LAR",
+   "kick": "2026-12-13T21:25:00Z",
+   "ou": 46.5,
+   "homeSpread": -6,
+   "homeTotal": 26.25,
+   "awayTotal": 20.25
+  },
+  {
+   "home": "SEA",
+   "away": "NYG",
+   "kick": "2026-12-13T21:25:00Z",
+   "ou": 40.5,
+   "homeSpread": -6.5,
+   "homeTotal": 23.5,
+   "awayTotal": 17.0
+  }
+ ],
+ "kickSource": "nfl.com Week 14 schedule, after the Chiefs-Bengals move to 1:00 ET"
+}
