@@ -48,7 +48,7 @@ def fetch(lat,lon,day):
 def icon(w):
     c=w.get('code') or 0
     if (w.get('snow') or 0)>0 or c in(71,73,75,77,85,86):return 'snow'
-    if (w.get('rate') or 0)>=0.01 or (w.get('pop') or 0)>=60 or c in(51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99):return 'rain'
+    if (w.get('rate') or 0)>=0.01:return 'rain'          # a rain icon only when measurable rain is forecast for the game window
     if (w.get('wind') or 0)>=15:return 'wind'
     return 'cloud' if c>=3 else 'sun'
 out={'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'week':G.get('week'),'group':G.get('group'),'linesAt':G.get('linesAt'),'source':G.get('source','manual'),'teams':{}}
