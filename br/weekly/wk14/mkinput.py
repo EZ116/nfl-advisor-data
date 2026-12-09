@@ -3,7 +3,7 @@ import json,re,sys,time
 REPO='/home/claude/nfl-advisor-data/br'
 nz=lambda n:re.sub(r'[^a-z]','',re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?",'',n.lower()))
 P=json.load(open('pool/pool.json'))['playerPool']['draftablePlayers'];PO={1:'QB',2:'RB',3:'WR',4:'TE'}
-A=json.load(open('proj_wk14_v1.json'));T=json.load(open('teamctx.json'))['team'];C=json.load(open('calls.json'))
+A=json.load(open('proj_final.json' if __import__('os').path.exists('proj_final.json') else 'proj_wk14_v1.json'));T=json.load(open('teamctx.json'))['team'];C=json.load(open('calls.json'))
 by={}
 for r in A:by[(nz(r['n']),r['p'])]=r
 from collections import Counter,defaultdict
