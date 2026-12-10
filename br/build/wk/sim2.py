@@ -1,4 +1,5 @@
 import sys,json
+_FFsd=__import__('json').load(open('../obs/fit.json'));_SD0=float(_FFsd.get('sd0',1.5));_SD1=float(_FFsd.get('sd1',0.15))   # field pick noise sd = sd0 + sd1 x pick number (fitted to recorded rooms)
 import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(open('../obs/fit.json')).get('h',0)   # picks later for a second QB: before the last round, and in the last round (fitted)
 sys.argv=['x','adp.tsv','proj.tsv']
 exec(open('sim.py').read().split("def draft(")[0])
@@ -121,7 +122,7 @@ def draft(hero=None,tpl=None,bonus=0):
                     elif grp[j]>=2:val=val+bonus*((team==team[j])&(grp==0))
             j=int(np.argmax(np.where(avail&(rem[grp]>0),val,-1e9)))
         else:
-            sc=adp+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c)
+            sc=adp+(_SD0+_SD1*k)*rng.standard_normal(P)+fadj(ros[s],c)
             if c[0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
             j=int(np.argmin(np.where(ok,sc,1e9)));j0=j;j=idswap(j,sc,ok,ros[s],c);j=dblswap(j,sc,ok,ros[s],avail) if j==j0 else j;j=nostack(j,sc,ok,avail,ros[s],c,rd)
         avail[j]=False;cnt[s,grp[j]]+=1;ros[s].append(j);pk[s].append(k)

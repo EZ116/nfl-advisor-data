@@ -1,4 +1,5 @@
 import json,numpy as np
+_FFsd=__import__('json').load(open('../obs/fit.json'));_SD0=float(_FFsd.get('sd0',1.5));_SD1=float(_FFsd.get('sd1',0.15))   # field pick noise sd = sd0 + sd1 x pick number (fitted to recorded rooms)
 import os as _os
 _CFG=json.load(open(_os.environ['BR_CFG'])) if _os.environ.get('BR_CFG') else {}
 T=int(_CFG.get('seats') or 6);TOT=7*T   # room size (per-slate builds set it)
@@ -105,7 +106,7 @@ def rooms(n):
             rd=k//T;i=k%T;s=i if rd%2==0 else T-1-i;need=np.maximum(0,MIN-c[s]);ok=avail.copy()
             if c[s,0]>=2:ok&=grp!=0
             if need.sum()>=7-rd:ok&=need[grp]>0
-            sc=eff+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c[s])
+            sc=eff+(_SD0+_SD1*k)*rng.standard_normal(P)+fadj(ros[s],c[s])
             if c[s,0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
             j=int(np.argmin(np.where(ok,sc,1e9)));j0=j;j=idswap(j,sc,ok,ros[s],c[s]);j=dblswap(j,sc,ok,ros[s],avail) if j==j0 else j;j=nostack(j,sc,ok,avail,ros[s],c[s],rd);avail[j]=False;c[s,grp[j]]+=1;ros[s].append(j);cnt[j]+=1;sp[j]+=k+1
         for s_ in range(T):_k='-'.join(map(str,c[s_]));SHP[_k]=SHP.get(_k,0)+1

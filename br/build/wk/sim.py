@@ -1,4 +1,5 @@
 import sys,re,json,numpy as np
+_FFsd=__import__('json').load(open('../obs/fit.json'));_SD0=float(_FFsd.get('sd0',1.5));_SD1=float(_FFsd.get('sd1',0.15))   # field pick noise sd = sd0 + sd1 x pick number (fitted to recorded rooms)
 import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(open('../obs/fit.json')).get('h',0)   # picks later for a second QB: before the last round, and in the last round (fitted)
 from scipy import stats
 ADPF,PROJF=sys.argv[1],sys.argv[2]
@@ -77,7 +78,7 @@ def draft(hero=None,tpl=None,bonus=0,repl=None):
                     elif grp[j]==2:val=val+bonus*((team==team[j])&(grp==0))
             j=int(np.argmax(np.where(ok2,val,-1e9)))
         else:
-            sc=adp+(1.5+0.15*k)*rng.standard_normal(P)
+            sc=adp+(_SD0+_SD1*k)*rng.standard_normal(P)
             if c[0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
             j=int(np.argmin(np.where(ok,sc,1e9)))
         avail[j]=False;cnt[s,grp[j]]+=1;ros[s].append(j);pk[s].append(k)
