@@ -1,0 +1,102 @@
+{
+ "_note": "Player-specific projections Eric set by hand. Applied on top of br/input/sheet.tsv for every slate (Sunday and per-slate builds). Players not on the sheet are added.",
+ "players": {
+  "Parker Washington": {
+   "pos": "WR",
+   "team": "JAX",
+   "opp": "PIT",
+   "proj": 15.0,
+   "ceil": 28.4,
+   "slate": "Monday",
+   "why": "Eric Dec 10: 15.0"
+  },
+  "Jakobi Meyers": {
+   "proj": 13.0,
+   "ceil": 23.6,
+   "why": "Eric Dec 10: room for Washington (x0.8)"
+  },
+  "Josh Cameron": {
+   "proj": 7.8,
+   "ceil": 15.8,
+   "why": "Eric Dec 10: room for Washington (x0.8)"
+  },
+  "Travis Hunter": {
+   "proj": 3.4,
+   "ceil": 7.5,
+   "why": "room for Washington (x0.6)"
+  },
+  "Brian Thomas": {
+   "proj": 2.7,
+   "ceil": 7.0,
+   "why": "room for Washington (x0.6)"
+  },
+  "CJ Williams": {
+   "proj": 0.5,
+   "ceil": 2.1,
+   "why": "room for Washington (x0.6)"
+  },
+  "Bhayshul Tuten": {
+   "pos": "RB",
+   "team": "JAX",
+   "opp": "PIT",
+   "proj": 15.9,
+   "ceil": 27.9,
+   "slate": "Monday",
+   "why": "Eric Dec 10: season DK avg, sit chance in calls"
+  },
+  "Marcus Mariota": {
+   "pos": "QB",
+   "team": "WAS",
+   "opp": "HOU",
+   "proj": 15.0,
+   "ceil": 23.2,
+   "slate": "Main",
+   "why": "not on Dec 10 sheet; kept from Dec 9 (Daniels sit risk)"
+  },
+  "Kyle McCord": {
+   "pos": "QB",
+   "team": "MIA",
+   "opp": "CHI",
+   "proj": 10.0,
+   "ceil": 17.1,
+   "slate": "Main",
+   "why": "not on Dec 10 sheet; kept from Dec 9"
+  },
+  "Dallas Goedert": {
+   "pos": "TE",
+   "team": "PHI",
+   "opp": "IND",
+   "proj": 9.0,
+   "ceil": 17.7,
+   "slate": "Main",
+   "why": "not on Dec 10 sheet; kept from Dec 9"
+  },
+  "Cam Skattebo": {
+   "pos": "RB",
+   "team": "NYG",
+   "opp": "@SEA",
+   "proj": 8.7,
+   "ceil": 14.7,
+   "slate": "Main",
+   "why": "not on Dec 10 sheet; kept from Dec 9"
+  },
+  "Deebo Samuel": {
+   "pos": "WR",
+   "team": "SF",
+   "opp": "LA",
+   "proj": 9.0,
+   "ceil": 17.1,
+   "slate": "Main",
+   "why": "not on Dec 10 sheet; kept from Dec 9"
+  },
+  "Michael Penix": {
+   "pos": "QB",
+   "team": "ATL",
+   "opp": "@CLE",
+   "proj": 11.7,
+   "ceil": 18.7,
+   "slate": "Main",
+   "why": "not on Dec 10 sheet; kept from Dec 9 (ruled out in calls)"
+  }
+ }
+}

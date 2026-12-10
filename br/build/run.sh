@@ -5,10 +5,16 @@ cd "$(dirname "$0")"; export BR_ROOT="$PWD"
 cp ../data.json data.json
 python3 - <<'PY'
 import json
+import sys;sys.path.insert(0,'.');import sheet_src
 I=json.load(open('../input/build.json'))
 with open('sheet.tsv','w') as f:
     f.write('Player\tPos\tTeam\tOpp\tDK Proj\tDK Ceiling\tSlate\n')
-    for r in I['sheet']:f.write('\t'.join(str(x) for x in r[:6])+'\tMain\n')
+    if sheet_src.available():   # the one shared sheet (all slates) + player overrides; Sunday keeps the Main rows
+        A={'LA':'LAR'};fx=lambda o:('@' if o.startswith('@') else '')+A.get(o.lstrip('@'),o.lstrip('@'))
+        for x in sheet_src.rows():
+            if x['sl']=='Main' and x['p'] in('QB','RB','WR','TE'):f.write('\t'.join([x['n'],x['p'],A.get(x['t'],x['t']),fx(x['o']),x['m'],x['ce']])+'\tMain\n')
+    else:
+        for r in I['sheet']:f.write('\t'.join(str(x) for x in r[:6])+'\tMain\n')
 json.dump(I.get('calls',{}),open('calls.json','w'));json.dump(dict(adp=I['adp']),open('adp.json','w'))
 PY
 VER="$(TZ=America/New_York date +%Y-%m-%dT%H%M)"; BUILT="$(TZ=America/New_York date '+%b %-d %-I:%M %p')"

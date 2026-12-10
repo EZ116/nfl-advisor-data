@@ -4,7 +4,7 @@ name: Battle Royale per-slate rebuild
 on:
   push:
     branches: [main]
-    paths: ['br/input/groups/*.json']
+    paths: ['br/input/groups/*.json', 'br/input/sheet.tsv', 'br/input/proj_overrides.json', 'br/build/sheet_src.py']
   workflow_dispatch:
     inputs:
       group:
@@ -31,7 +31,7 @@ jobs:
         env:
           GROUP: ${{ github.event.inputs.group }}
         run: |
-          if [ -n "$GROUP" ]; then SLATES="$GROUP"; else SLATES="$(git diff --name-only HEAD~1 HEAD -- 'br/input/groups/*.json' | sed -n 's#^br/input/groups/\([0-9]*\)\.json$#\1#p')"; fi
+          if [ -n "$GROUP" ]; then SLATES="$GROUP"; elif git diff --name-only HEAD~1 HEAD | grep -qE '^br/(input/sheet\.tsv|input/proj_overrides\.json|build/sheet_src\.py)$'; then SLATES="$(ls br/input/groups/*.json | sed -n 's#^br/input/groups/\([0-9]*\)\.json$#\1#p')"; else SLATES="$(git diff --name-only HEAD~1 HEAD -- 'br/input/groups/*.json' | sed -n 's#^br/input/groups/\([0-9]*\)\.json$#\1#p')"; fi
           for g in $SLATES; do bash br/build/run_group.sh "$g"; done
       - name: Publish
         run: |

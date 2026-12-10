@@ -4,8 +4,12 @@
 import json,sys,re,os
 G=json.load(open(sys.argv[1]));M=json.load(open(sys.argv[2]));B=json.load(open(sys.argv[3]));W=sys.argv[4]
 nz=lambda n:re.sub(r'[^a-z]','',re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?",'',str(n).lower()))
-txt=(G.get('sheet') or {}).get('text') or ''
-lines=[l for l in txt.splitlines() if l.strip()]
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import sheet_src
+if sheet_src.available():   # the one shared sheet (br/input/sheet.tsv) + player overrides, same as the Sunday build
+    lines=['Player\tPos\tTeam\tOpp\tDK Proj\tDK Ceiling\tSlate']+['\t'.join([x['n'],x['p'],x['t'],x['o'],x['m'],x['ce'],x['sl']]) for x in sheet_src.rows()]
+else:
+    txt=(G.get('sheet') or {}).get('text') or ''
+    lines=[l for l in txt.splitlines() if l.strip()]
 if not lines:sys.exit('no sheet saved with this slate: paste the sheet in the extension drawer, then press Save slate for build again')
 sep='\t' if '\t' in lines[0] else ',';H=[h.strip().lower() for h in lines[0].split(sep)];ix=lambda n:H.index(n)
 c=dict(n=ix('player'),p=ix('pos'),t=ix('team'),o=ix('opp'),m=ix('dk proj'),ce=ix('dk ceiling'))

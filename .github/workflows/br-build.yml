@@ -2,7 +2,7 @@ name: Battle Royale rebuild
 on:
   push:
     branches: [main]
-    paths: ['br/input/build.json']
+    paths: ['br/input/build.json', 'br/input/sheet.tsv', 'br/input/proj_overrides.json', 'br/build/sheet_src.py']
   workflow_dispatch:
 permissions:
   contents: write
