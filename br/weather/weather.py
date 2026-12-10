@@ -35,11 +35,15 @@ def auto_games(rows,teams,today,man):
     return out
 man=manual();G=dict(man)
 try:
-    D=json.load(open(os.path.join(H,'..','data.json')));teams={p['t'] for p in D['players'] if p.get('t') and not p.get('dummy')}
+    D=json.load(open(os.path.join(H,'..','data.json')));teams={p['t'] for p in D['players'] if p.get('t') and not p.get('dummy')};GRPS=[D.get('group')]
+    import glob   # per-slate builds (br/g/<group>/data.json): their teams get weather too
+    for f in sorted(glob.glob(os.path.join(H,'..','g','*','data.json'))):
+        try:Dg=json.load(open(f));teams|={p['t'] for p in Dg['players'] if p.get('t') and not p.get('dummy')};GRPS.append(Dg.get('group'))
+        except Exception as e:print('skipped',f,str(e)[:80])
     today=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d') if not os.environ.get('WX_TODAY') else os.environ['WX_TODAY']
     rows=schedule_rows() if not os.environ.get('WX_SCHEDULE') else list(csv.DictReader(open(os.environ['WX_SCHEDULE'])))
     ag=auto_games(rows,teams,today,man)
-    if len(ag)*2>=len(teams)-2 and ag:G={'games':ag,'week':ag[0].get('week'),'group':D.get('group'),'linesAt':'nflverse schedule file','source':'auto'}
+    if len(ag)*2>=len(teams)-2 and ag:G={'games':ag,'week':ag[0].get('week'),'group':D.get('group'),'groups':[g for g in GRPS if g],'linesAt':'nflverse schedule file','source':'auto'}
     else:print('schedule file gave',len(ag),'games for',len(teams),'teams; using br/input/games.json')
 except Exception as e:print('automatic schedule not used:',str(e)[:160])
 def fetch(lat,lon,day):
@@ -51,7 +55,7 @@ def icon(w):
     if (w.get('rate') or 0)>=0.01:return 'rain'          # a rain icon only when measurable rain is forecast for the game window
     if (w.get('wind') or 0)>=15:return 'wind'
     return 'cloud' if c>=3 else 'sun'
-out={'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'week':G.get('week'),'group':G.get('group'),'linesAt':G.get('linesAt'),'source':G.get('source','manual'),'teams':{}}
+out={'at':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'week':G.get('week'),'group':G.get('group'),'groups':G.get('groups') or [G.get('group')],'linesAt':G.get('linesAt'),'source':G.get('source','manual'),'teams':{}}
 for g in G['games']:
     st=S[g['home']];k=datetime.datetime.strptime(g['kick'],'%Y-%m-%dT%H:%M:%SZ');w={'roof':st['roof'],'stadium':st['name']}
     if st['roof']=='dome':w['icon']='dome'
