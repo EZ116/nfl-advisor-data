@@ -1,0 +1,43 @@
+name: Battle Royale per-slate rebuild
+# A slate saved from a DraftKings room (br/input/groups/<draft group>.json, written by the extension's "Save slate for build")
+# is built into br/g/<draft group>/data.json. The Sunday main build (br-build.yml, br/data.json) is separate and untouched.
+on:
+  push:
+    branches: [main]
+    paths: ['br/input/groups/*.json']
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'Draft group id to rebuild'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: br-build-group
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - name: Build changed slates
+        env:
+          GROUP: ${{ github.event.inputs.group }}
+        run: |
+          if [ -n "$GROUP" ]; then GROUPS="$GROUP"; else GROUPS="$(git diff --name-only HEAD~1 HEAD -- 'br/input/groups/*.json' | sed -n 's#^br/input/groups/\([0-9]*\)\.json$#\1#p')"; fi
+          for g in $GROUPS; do bash br/build/run_group.sh "$g"; done
+      - name: Publish
+        run: |
+          git config user.name "br-build"
+          git config user.email "br-build@users.noreply.github.com"
+          git add br/g
+          git commit -m "Battle Royale per-slate data rebuilt" || exit 0
+          git pull --rebase origin main
+          git push origin main

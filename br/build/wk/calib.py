@@ -1,9 +1,12 @@
 import json,numpy as np
+import os as _os
+_CFG=json.load(open(_os.environ['BR_CFG'])) if _os.environ.get('BR_CFG') else {}
+T=int(_CFG.get('seats') or 6);TOT=7*T   # room size (per-slate builds set it)
 import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(open('../obs/fit.json')).get('h',0)   # picks later for a second QB: before the last round, and in the last round (fitted)
 S=json.load(open('../tools/slate.json'));P=len(S);rng=np.random.default_rng(3)
 grp=np.array([{'QB':0,'RB':1,'WR':2,'TE':3}[x['pos']] for x in S]);MIN=np.array([1,1,2,1])
 tgt=np.clip(np.array([x['dp']/100 for x in S]),.003,.997);fixed=np.array([bool(x['dkadp']) and x['dp']>=93 for x in S])
-eff=np.array([x['dkadp'] if f else (x['dkadp'] or 40)+ (0 if x['dp']>50 else 4) for x,f in zip(S,fixed)],float)
+eff=np.array([x['dkadp'] if f else (x['dkadp'] or TOT-2)+ (0 if x['dp']>50 else 4) for x,f in zip(S,fixed)],float)
 team=np.array([x['team'] for x in S]);oppt=np.array([x['opp'].replace('@','') for x in S])
 # Field pick adjustments (in picks), fitted to opponents' rosters in recorded rooms (obs/fit.json): correlated plays go earlier, a third RB and a second TE later.
 FF=json.load(open('../obs/fit.json'))
@@ -97,9 +100,9 @@ KN={};KK={}
 def rooms(n):
     cnt=np.zeros(P);sp=np.zeros(P);KN.clear();KK.clear()
     for _ in range(n):
-        avail=np.ones(P,bool);c=np.zeros((6,4),int);ros=[[] for _ in range(6)]
-        for k in range(42):
-            rd=k//6;i=k%6;s=i if rd%2==0 else 5-i;need=np.maximum(0,MIN-c[s]);ok=avail.copy()
+        avail=np.ones(P,bool);c=np.zeros((T,4),int);ros=[[] for _ in range(T)]
+        for k in range(TOT):
+            rd=k//T;i=k%T;s=i if rd%2==0 else T-1-i;need=np.maximum(0,MIN-c[s]);ok=avail.copy()
             if c[s,0]>=2:ok&=grp!=0
             if need.sum()>=7-rd:ok&=need[grp]>0
             sc=eff+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c[s])

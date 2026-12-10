@@ -17,7 +17,7 @@ if os.path.exists('scen.json'):
 grp=np.array([{'QB':0,'RB':1,'WR':2,'TE':3}[x] for x in pos]);MIN=np.array([1,1,2,1])
 # replacement: 6 QB; skill = 6 TE + 6 RB + 12 WR reserved, then best 12 of the rest
 def byp(g):ix=np.where(grp==g)[0];return list(ix[np.argsort(-mu[ix])])
-O={g:byp(g) for g in range(4)};taken=set(O[0][:6]+O[1][:6]+O[2][:12]+O[3][:6])
+O={g:byp(g) for g in range(4)};taken=set(O[0][:T]+O[1][:T]+O[2][:2*T]+O[3][:T])
 rest=sorted([i for i in range(P) if grp[i]>0 and i not in taken],key=lambda i:-mu[i])[:12];taken|=set(rest)
 REP={g:[i for i in O[g] if i not in taken][:3] for g in range(4)}
 fx=sorted(REP[1]+REP[2],key=lambda i:-mu[i])[:3];REP[1]=fx;REP[2]=fx
@@ -107,9 +107,9 @@ def fadj(ros_s,c):
     if c[3]>=1:adj+=FF['f']*(grp==3)
     return adj
 def draft(hero=None,tpl=None,bonus=0):
-    avail=np.ones(P,bool);cnt=np.zeros((6,4),int);ros=[[] for _ in range(6)];pk=[[] for _ in range(6)]
-    for k in range(42):
-        rd=k//6;i=k%6;s=i if rd%2==0 else 5-i;left=7-rd;c=cnt[s]
+    avail=np.ones(P,bool);cnt=np.zeros((T,4),int);ros=[[] for _ in range(T)];pk=[[] for _ in range(T)]
+    for k in range(TOT):
+        rd=k//T;i=k%T;s=i if rd%2==0 else T-1-i;left=7-rd;c=cnt[s]
         need=np.maximum(0,MIN-c);ok=avail.copy()
         if c[0]>=2:ok&=grp!=0
         if need.sum()>=left:ok&=need[grp]>0
@@ -136,20 +136,20 @@ def score(R):
         dr=np.where(dm[a:a+300],V,1e9).min(2);dr=np.where(dr>1e8,0,dr)
         out[:,a:a+300]=np.where(q,V,-1).max(2)+np.where(q,0,V).sum(2)-dr
     return out
-ROOMS=1000;FR=[];FP=[]
+ROOMS=6000//T;FR=[];FP=[]   # 6,000 field rosters whatever the room size
 for _ in range(ROOMS):
     r,p=draft();FR+=r;FP+=p
 FR=np.array(FR);FP=np.array(FP);F=score(FR);FS=np.sort(F,1);RN=FS.shape[1]
 # The field sample (RN rosters) is smaller than the contest (E). Beating all but m of the sample does not pin the finishing place:
 # the share of the real field above you is Beta(m+1, RN-m+1) and the count above you is Binomial(E-1, share). PAYM[m] = expected prize, WINM[m] = chance of 1st.
-_rg=np.random.default_rng(11);_M=min(RN,int(RN*2766/E*1.6));PAYM=np.zeros(RN+1);WINM=np.zeros(RN+1);TOP5M=np.zeros(RN+1);AMAX=8;PAYA=np.zeros((AMAX+2,RN+1))
+_rg=np.random.default_rng(11);_M=min(RN,int(RN*PAID/E*1.6));PAYM=np.zeros(RN+1);WINM=np.zeros(RN+1);TOP5M=np.zeros(RN+1);AMAX=8;PAYA=np.zeros((AMAX+2,RN+1))
 for _m in range(_M):
     _k=_rg.binomial(E-1,_rg.beta(_m+1,RN-_m+1,4000));PAYM[_m]=pay[np.minimum(_k+1,E)].mean();PAYA[:,_m]=[pay[np.minimum(_k+1+_a,E)].mean() for _a in range(AMAX+2)];WINM[_m]=(_k==0).mean();TOP5M[_m]=(_k<5).mean()
 def ev(X,extra=False):
     e=np.zeros(X.shape[1]);t=np.zeros(X.shape[1]);c=np.zeros(X.shape[1]);w=np.zeros(X.shape[1]);f=np.zeros(X.shape[1]);rk=np.arange(1,E+1)
     for s in range(N):
         rank=1+(RN-np.searchsorted(FS[s],X[s],side='right'))*(E-1)/RN
-        m=RN-np.searchsorted(FS[s],X[s],side='right');e+=PAYM[m];t+=rank<=E*0.01;c+=rank<=2766;w+=WINM[m];f+=TOP5M[m]
+        m=RN-np.searchsorted(FS[s],X[s],side='right');e+=PAYM[m];t+=rank<=E*0.01;c+=rank<=PAID;w+=WINM[m];f+=TOP5M[m]
     return (e/N,t/N,c/N,w/N,f/N) if extra else (e/N,t/N,c/N)
 fe,ft,fc=ev(F);print('field EV',fe.mean().round(2))
 G=grp[FR];C=np.stack([(G==g).sum(1) for g in range(4)],1)
@@ -167,7 +167,7 @@ builds=[]
 for tpl in [(1,1,2,3),(1,1,3,2),(1,1,4,1),(1,2,2,2),(1,2,3,1),(1,3,2,1),(2,1,2,2),(2,1,3,1),(2,2,2,1)]:
     row=['-'.join(map(str,tpl))]
     for bonus in (0,2):
-        H=np.array([draft(hero=s,tpl=tpl,bonus=bonus)[0][s] for s in range(6) for _ in range(70)]);e,t,c,w,f=ev(score(H),True);print('WIN',tpl,bonus,round(float(1e4*w.mean()),2),round(float(1e4*f.mean()),2),'share of EV from top5',round(float((f.mean()*0+1)),2))
+        H=np.array([draft(hero=s,tpl=tpl,bonus=bonus)[0][s] for s in range(T) for _ in range(70)]);e,t,c,w,f=ev(score(H),True);print('WIN',tpl,bonus,round(float(1e4*w.mean()),2),round(float(1e4*f.mean()),2),'share of EV from top5',round(float((f.mean()*0+1)),2))
         row+=[round(float(e.mean()),1),round(float(100*t.mean()),2),round(float(100*c.mean()),1)]
     builds.append(row);print(row)
 vorp=mu-repl[grp]

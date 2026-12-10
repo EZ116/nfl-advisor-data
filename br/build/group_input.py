@@ -1,0 +1,45 @@
+# Inputs for a per-slate build (run_group.sh). usage: group_input.py <br/input/groups/G.json> <br/data.json> <br/input/build.json> <work dir>
+# The slate's player pool, ADP, room size and payouts come from the extension's "Save slate for build" (one DraftKings room of that draft group).
+# Projections: the pasted sheet saved with it (every slate's rows), matched to the pool by name and position; only the pool's teams are kept.
+import json,sys,re,os
+G=json.load(open(sys.argv[1]));M=json.load(open(sys.argv[2]));B=json.load(open(sys.argv[3]));W=sys.argv[4]
+nz=lambda n:re.sub(r'[^a-z]','',re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?",'',str(n).lower()))
+txt=(G.get('sheet') or {}).get('text') or ''
+lines=[l for l in txt.splitlines() if l.strip()]
+if not lines:sys.exit('no sheet saved with this slate: paste the sheet in the extension drawer, then press Save slate for build again')
+sep='\t' if '\t' in lines[0] else ',';H=[h.strip().lower() for h in lines[0].split(sep)];ix=lambda n:H.index(n)
+c=dict(n=ix('player'),p=ix('pos'),t=ix('team'),o=ix('opp'),m=ix('dk proj'),ce=ix('dk ceiling'))
+rows=[];byk={}
+for l in lines[1:]:
+    r=l.split(sep)
+    if len(r)<=max(c.values()) or r[c['p']] not in('QB','RB','WR','TE'):continue
+    x=dict(n=r[c['n']],p=r[c['p']],t={'LA':'LAR'}.get(r[c['t']],r[c['t']]),o=r[c['o']],m=r[c['m']],ce=r[c['ce']]);rows.append(x);byk[(nz(x['n']),x['p'])]=x
+pool=[];teams=set();miss=[]
+for p in G['players']:
+    pos=p.get('_pos');nm=(p.get('firstName','')+' '+p.get('lastName','')).strip() or p.get('displayName','')
+    if pos not in('QB','RB','WR','TE'):continue
+    s=byk.get((nz(nm),pos)) or byk.get((nz(p.get('displayName','')),pos))
+    t=s['t'] if s else ''
+    if s:teams.add(t)
+    else:miss.append(nm)
+    pool.append([p['playerId'],nm,pos,t])
+opp={}
+for x in rows:
+    if x['t'] in teams:o=x['o'];opp[x['t']]=({'LA':'LAR'}.get(o.replace('@',''),o.replace('@','')),not o.startswith('@'))
+os.makedirs(W+'/tools',exist_ok=True)
+with open(W+'/sheet.tsv','w') as f:
+    f.write('Player\tPos\tTeam\tOpp\tDK Proj\tDK Ceiling\tSlate\n')
+    for x in rows:
+        if x['t'] in teams:f.write('\t'.join([x['n'],x['p'],x['t'],x['o'],x['m'],x['ce'],'Main'])+'\n')
+json.dump([dict(name=n,pos=p,team=t,opp=opp[t][0],home=opp[t][1],status='None',rank=999,id=i) for i,n,p,t in pool if t in opp],open(W+'/tools/slate_ours.json','w'))
+sc=100 if max((p.get('draftPercentage') or 0) for p in G['players'])<=1 else 1
+json.dump({'adp':{str(p['playerId']):[p['averageDraftPosition'],(p.get('draftPercentage') or 0)*sc] for p in G['players'] if (p.get('averageDraftPosition') or 0)>0}},open(W+'/adp.json','w'))
+CL=json.loads(json.dumps(B.get('calls',{})))
+for k,v in (G.get('calls') or {}).items():CL.setdefault(k,{}).update(v)  # per-slate sit calls override the Sunday ones
+json.dump(CL,open(W+'/calls.json','w'))
+k=G.get('contest') or {}
+json.dump(dict(seats=G.get('seats') or 6,tiers=k.get('tiers'),entries=k.get('max') or G.get('maxEntries'),fee=k.get('fee'),src='DraftKings tournament: '+str(k.get('name') or G['group'])),open(W+'/cfg.json','w'))
+D=dict(M);[D.pop(x,None) for x in ('assume','stk')]
+D.update(group=int(G['group']),dkpool=pool,note='%s: per-slate build. Projections from the saved sheet (%d players matched), ADP and %% drafted from DraftKings when the slate was saved, %s seats, this contest\'s payouts.'%(k.get('name') or 'Draft group '+str(G['group']),len(pool)-len(miss),G.get('seats')))
+json.dump(D,open(W+'/data.json','w'))
+print('group',G['group'],'seats',G.get('seats'),'pool',len(pool),'teams',sorted(teams),'unmatched',len(miss),miss[:15])

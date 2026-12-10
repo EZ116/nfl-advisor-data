@@ -2,6 +2,10 @@ import sys,re,json,numpy as np
 import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(open('../obs/fit.json')).get('h',0)   # picks later for a second QB: before the last round, and in the last round (fitted)
 from scipy import stats
 ADPF,PROJF=sys.argv[1],sys.argv[2]
+# Per-slate settings (br/build/run_group.sh): room size and the contest's payout table. Absent = the Sunday main defaults (6 seats, the $200K tournament).
+import os as _os
+_CFG=json.load(open(_os.environ['BR_CFG'])) if _os.environ.get('BR_CFG') else {}
+T=int(_CFG.get('seats') or 6);TOT=7*T
 rng=np.random.default_rng(7)
 def nm(n):
     n=n.lower();n=re.sub(r"[.'’]","",n);n=re.sub(r"\b(jr|sr|ii|iii|iv)\b","",n);return " ".join(n.split())
@@ -49,13 +53,16 @@ for g,ix in games.items():
 print('games',len(games),'mean chk',np.abs(PTS.mean(0)-mu).max().round(2))
 # DraftKings tournament 3521DA87... (NFL Battle Royale $200K, $20 entry, 11,760 entries, 2,766 paid), read from api.draftkings.com/tournaments/v1/<key>
 tiers=[(1,50000),(2,20000),(3,10000),(4,7000),(5,4000),(7,2000),(9,1000),(11,750),(13,500),(15,400),(18,300),(21,200),(26,150),(36,100),(56,75),(96,60),(171,50),(371,45),(766,40),(1566,35),(2766,30)]
-E=11760;pay=np.zeros(E+1);a=1
+E=11760
+if _CFG.get('tiers'):tiers=[(int(b),float(v)) for a_,b,v in _CFG['tiers']];E=int(_CFG.get('entries') or tiers[-1][0])
+pay=np.zeros(E+1);a=1
 for b,v in tiers:pay[a:b+1]=v;a=b+1
-print('pool $',pay.sum())
+PAID=int((pay>0).sum())
+print('pool $',pay.sum(),'entries',E,'paid',PAID,'seats',T)
 def draft(hero=None,tpl=None,bonus=0,repl=None):
-    avail=np.ones(P,bool);cnt=np.zeros((6,3),int);ros=[[] for _ in range(6)];pk=[[] for _ in range(6)]
-    for k in range(42):
-        rd=k//6;i=k%6;s=i if rd%2==0 else 5-i;left=7-rd;c=cnt[s]
+    avail=np.ones(P,bool);cnt=np.zeros((T,3),int);ros=[[] for _ in range(T)];pk=[[] for _ in range(T)]
+    for k in range(TOT):
+        rd=k//T;i=k%T;s=i if rd%2==0 else T-1-i;left=7-rd;c=cnt[s]
         need=np.array([max(0,1-c[0]),max(0,1-c[1]),max(0,2-c[2])])
         ok=avail.copy()
         if c[0]>=2:ok&=grp!=0
@@ -120,7 +127,7 @@ for n in range(4):
     if m.sum()>30:print(n,m.sum(),fe[m].mean().round(2),(100*ft[m].mean()).round(2))
 print('stack+bringback',bb.sum(),fe[bb].mean().round(2),(100*ft[bb].mean()).round(2))
 # player lift vs pick cost
-base=np.zeros(42);cn=np.zeros(42)
+base=np.zeros(TOT);cn=np.zeros(TOT)
 for i in range(len(FR)):
     for k in FP[i]:base[k]+=fe[i];cn[k]+=1
 base/=cn
@@ -137,7 +144,7 @@ res={}
 for tq,tr in [(1,1),(1,2),(1,3),(1,4),(2,1),(2,2),(2,3)]:
     for bonus in (0,2):
         H=[]
-        for seat in range(6):
+        for seat in range(T):
             for _ in range(70):
                 ros,pk,av=draft(hero=seat,tpl=(tq,tr,7-tq-tr),bonus=bonus,repl=repl);H.append(ros[seat])
         H=np.array(H);e,t,c=ev(score(H))
