@@ -96,9 +96,9 @@ for _t,_q in _QBT.items():
     _sh=KS['k0']+KS['k1']*(1-_dpc[_q]);_o=KS.get('obs',{}).get(S[_q]['name'])
     if _o:_sh=(_o[1]*_o[0]+KS.get('n0',20)*_sh)/(_o[1]+KS.get('n0',20))
     KT[_t]=(_q,min(_sh,0.95)*_S);STK[_t]=1.0
-KN={};KK={}
+KN={};KK={};SHP={}
 def rooms(n):
-    cnt=np.zeros(P);sp=np.zeros(P);KN.clear();KK.clear()
+    cnt=np.zeros(P);sp=np.zeros(P);KN.clear();KK.clear();SHP.clear()
     for _ in range(n):
         avail=np.ones(P,bool);c=np.zeros((T,4),int);ros=[[] for _ in range(T)]
         for k in range(TOT):
@@ -108,6 +108,7 @@ def rooms(n):
             sc=eff+(1.5+0.15*k)*rng.standard_normal(P)+fadj(ros[s],c[s])
             if c[s,0]>=1:sc=sc+(QB2 if rd<6 else QB2L)*(grp==0)
             j=int(np.argmin(np.where(ok,sc,1e9)));j0=j;j=idswap(j,sc,ok,ros[s],c[s]);j=dblswap(j,sc,ok,ros[s],avail) if j==j0 else j;j=nostack(j,sc,ok,avail,ros[s],c[s],rd);avail[j]=False;c[s,grp[j]]+=1;ros[s].append(j);cnt[j]+=1;sp[j]+=k+1
+        for s_ in range(T):_k='-'.join(map(str,c[s_]));SHP[_k]=SHP.get(_k,0)+1
         for _t,(_q,_) in KT.items():
             for r_ in ros:
                 if _q in r_:KN[_t]=KN.get(_t,0)+1;KK[_t]=KK.get(_t,0)+sum(1 for x in r_ if grp[x]>=2 and team[x]==_t)
@@ -124,6 +125,7 @@ p,a=rooms(1500)
 print('final err all',round(100*np.abs(p-tgt).mean(),1),'ADP err (fixed)',round(np.abs(a-np.array([x['dkadp'] or 0 for x in S]))[fixed].mean(),2))
 by=np.bincount(grp,weights=p,minlength=4);print('drafted per room by pos: sim',by.round(1),'DK',np.bincount(grp,weights=[x['dp']/100 for x in S],minlength=4).round(1))
 print('catchers per QB roster (target, sim, strength):',' | '.join('%s %.2f %.2f x%.2f'%(S[q]['name'].split()[-1],k,KK.get(t,0)/max(KN.get(t,0),1),STK[t]) for t,(q,k) in sorted(KT.items(),key=lambda z:-_dpc[z[1][0]])))
+_n=sum(SHP.values());print('field shapes:',' '.join('%s %.0f%%'%(k,100*v/_n) for k,v in sorted(SHP.items(),key=lambda z:-z[1])[:8]),'| 2 QB %.0f%%'%(100*sum(v for k,v in SHP.items() if k[0]=='2')/_n))
 json.dump({t:round(v,3) for t,v in STK.items()},open('stk.json','w'))
 for x,e in zip(S,eff):x['eff']=round(float(e),2)
 json.dump(S,open('slate_eff.json','w'))

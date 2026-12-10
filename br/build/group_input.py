@@ -37,6 +37,8 @@ json.dump({'adp':{str(p['playerId']):[p['averageDraftPosition'],(p.get('draftPer
 CL=json.loads(json.dumps(B.get('calls',{})))
 for k,v in (G.get('calls') or {}).items():CL.setdefault(k,{}).update(v)  # per-slate sit calls override the Sunday ones
 json.dump(CL,open(W+'/calls.json','w'))
+for _f,_v in (G.get('obs') or {}).items():   # per-slate field-habit overrides: obs/fit.json keys merged, obs/kshare.json replaced
+    _p=W+'/obs/'+_f+'.json';_o=json.load(open(_p)) if _f=='fit' else {};_o.update(_v);json.dump(_o,open(_p,'w'))
 k=G.get('contest') or {}
 json.dump(dict(seats=G.get('seats') or 6,tiers=k.get('tiers'),entries=k.get('max') or G.get('maxEntries'),fee=k.get('fee'),src='DraftKings tournament: '+str(k.get('name') or G['group'])),open(W+'/cfg.json','w'))
 D=dict(M);[D.pop(x,None) for x in ('assume','stk')]
