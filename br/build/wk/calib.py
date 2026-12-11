@@ -7,7 +7,23 @@ import json as _j;QB2=_j.load(open('../obs/fit.json')).get('g',8);QB2L=_j.load(o
 S=json.load(open('../tools/slate.json'));P=len(S);rng=np.random.default_rng(3)
 grp=np.array([{'QB':0,'RB':1,'WR':2,'TE':3}[x['pos']] for x in S]);MIN=np.array([1,1,2,1])
 tgt=np.clip(np.array([x['dp']/100 for x in S]),.003,.997);fixed=np.array([bool(x['dkadp']) and x['dp']>=93 for x in S])
+# Players with no logged ADP: the log only lists players taken in about half the rooms or more, so the picks it leaves out are
+# spread over everyone else. Per position, the missing picks are the room's count (obs/roompos.json: picks per roster by position
+# in recorded rooms, times the seats) minus the logged draft rates. Unlogged players keep DraftKings' default rank as their order,
+# shifted by one offset per position (UB, in picks) that calib fits until they fill those picks; no unlogged player may pass the
+# least-drafted logged player's rate (UCAP).
+logd=np.array([bool(x['dkadp']) for x in S]);ul=~logd
+import os as _os2
+_RP=json.load(open('../obs/roompos.json'))['per_roster'] if _os2.path.exists('../obs/roompos.json') and not _os2.environ.get('BR_CFG') else None   # recorded position mix is from Sunday main rooms only
+_rp=np.array(_RP,float)*7/np.sum(_RP)*T if _RP else None
+RESp=np.array([max(0.0,(_rp[g] if _rp is not None else 0)-float(tgt[logd&(grp==g)].sum())) for g in range(4)])
+RES=max(0.0,TOT-float(tgt[logd].sum()))
+if _rp is None:RESp=None
+URK=np.array([min(x['rank'],TOT*3) for x in S],float);UB=np.zeros(4);PEN=np.zeros(P)
+UCAP=float(tgt[logd].min()) if logd.any() else .5
 eff=np.array([x['dkadp'] if f else (x['dkadp'] or TOT-2)+ (0 if x['dp']>50 else 4) for x,f in zip(S,fixed)],float)
+if ul.any() and RES>0:eff[ul]=URK[ul]
+print('logged',int(logd.sum()),'players carry',round(float(tgt[logd].sum()),2),'picks a room; unlogged carry the other',round(RES,2))
 team=np.array([x['team'] for x in S]);oppt=np.array([x['opp'].replace('@','') for x in S])
 # Field pick adjustments (in picks), fitted to opponents' rosters in recorded rooms (obs/fit.json): correlated plays go earlier, a third RB and a second TE later.
 FF=json.load(open('../obs/fit.json'))
@@ -115,15 +131,26 @@ def rooms(n):
                 if _q in r_:KN[_t]=KN.get(_t,0)+1;KK[_t]=KK.get(_t,0)+sum(1 for x in r_ if grp[x]>=2 and team[x]==_t)
     return cnt/n,sp/np.maximum(cnt,1)
 lg=lambda p:np.log(p/(1-p))
-for it in range(13):
+for it in range(18):
     p,a=rooms(400);p=np.clip(p,.003,.997);err=np.abs(p-tgt)[~fixed].mean()
-    eff[~fixed]+=np.clip(2.2*(lg(p)-lg(tgt))[~fixed],-4,4);eff[fixed]+=np.clip(0.7*(dk-a)[fixed],-3,3);   # with stacking in the pick rule, also pull the heavily drafted players' simulated ADP back onto DK's
+    fl=~fixed&logd;eff[fl]+=np.clip(2.2*(lg(p)-lg(tgt))[fl],-4,4);eff[fixed]+=np.clip(0.7*(dk-a)[fixed],-3,3);
+    if ul.any() and RES>0:
+        _stp=1.2*(0.85**it)   # smaller steps as the loop settles, so the offsets stop swinging
+        if RESp is not None:
+            for g in range(4):
+                m=ul&(grp==g);su=float(p[m].sum());r=RESp[g]
+                if m.any() and r>0.02:UB[g]+=float(np.clip(_stp*(lg(min(su/T,.99))-lg(min(r/T,.99)))*T,-3,3))
+        else:   # no recorded position mix (per-slate builds): one shared offset for all unlogged players
+            su=float(p[ul].sum());UB+=float(np.clip(_stp*(lg(min(su/T,.99))-lg(min(RES/T,.99)))*T,-3,3))
+        PEN[ul]=np.maximum(0,PEN[ul]+np.clip(1.5*(lg(p)-lg(UCAP))[ul],-1,3));eff[ul]=URK[ul]+UB[grp[ul]]+PEN[ul]
+    else:eff[ul]+=np.clip(2.2*(lg(p)-lg(tgt))[ul],-4,4)   # with stacking in the pick rule, also pull the heavily drafted players' simulated ADP back onto DK's
     for _t,(_q,_k) in KT.items():
         if KN.get(_t,0)>=20:STK[_t]=float(np.clip(STK[_t]*np.clip((_k/max(KK[_t]/KN[_t],.05))**0.8,.6,1.7),0,6))
     SMv=np.array([STK.get(t,1.0) for t in team])
-    print(it,'mean abs draft% error',round(100*err,1))
+    mid=logd&(tgt>.1)&(tgt<.9)&~fixed
+    print(it,'mean abs draft% error',round(100*err,1),'| logged 10-90%%: %.1f'%(100*np.abs(p-tgt)[mid].mean() if mid.any() else 0),'| unlogged picks %.2f of %.2f'%(float(p[ul].sum()),RES),'by pos',np.round(np.bincount(grp[ul],weights=p[ul],minlength=4),2),'target',None if RESp is None else np.round(RESp,2))
 p,a=rooms(1500)
-print('final err all',round(100*np.abs(p-tgt).mean(),1),'ADP err (fixed)',round(np.abs(a-np.array([x['dkadp'] or 0 for x in S]))[fixed].mean(),2))
+mid=logd&(tgt>.1)&(tgt<.9);print('final err logged 10-90%%: %.1f'%(100*np.abs(p-tgt)[mid].mean() if mid.any() else 0),'| unlogged picks a room %.2f (target %.2f) | max unlogged %.0f%%'%(float(p[ul].sum()),RES,100*float(p[ul].max()) if ul.any() else 0));print('final err all',round(100*np.abs(p-tgt).mean(),1),'ADP err (fixed)',round(np.abs(a-np.array([x['dkadp'] or 0 for x in S]))[fixed].mean(),2))
 by=np.bincount(grp,weights=p,minlength=4);print('drafted per room by pos: sim',by.round(1),'DK',np.bincount(grp,weights=[x['dp']/100 for x in S],minlength=4).round(1))
 print('catchers per QB roster (target, sim, strength):',' | '.join('%s %.2f %.2f x%.2f'%(S[q]['name'].split()[-1],k,KK.get(t,0)/max(KN.get(t,0),1),STK[t]) for t,(q,k) in sorted(KT.items(),key=lambda z:-_dpc[z[1][0]])))
 _n=sum(SHP.values());print('field shapes:',' '.join('%s %.0f%%'%(k,100*v/_n) for k,v in sorted(SHP.items(),key=lambda z:-z[1])[:8]),'| 2 QB %.0f%%'%(100*sum(v for k,v in SHP.items() if k[0]=='2')/_n))

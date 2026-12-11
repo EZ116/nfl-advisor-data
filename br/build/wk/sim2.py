@@ -146,12 +146,19 @@ FR=np.array(FR);FP=np.array(FP);F=score(FR);FS=np.sort(F,1);RN=FS.shape[1]
 _rg=np.random.default_rng(11);_M=min(RN,int(RN*PAID/E*1.6));PAYM=np.zeros(RN+1);WINM=np.zeros(RN+1);TOP5M=np.zeros(RN+1);AMAX=8;PAYA=np.zeros((AMAX+2,RN+1))
 for _m in range(_M):
     _k=_rg.binomial(E-1,_rg.beta(_m+1,RN-_m+1,4000));PAYM[_m]=pay[np.minimum(_k+1,E)].mean();PAYA[:,_m]=[pay[np.minimum(_k+1+_a,E)].mean() for _a in range(AMAX+2)];WINM[_m]=(_k==0).mean();TOP5M[_m]=(_k<5).mean()
+_BW=0.05;_NB=int(FS.max()/_BW)+2   # per-slate count table on a 0.05-point grid: field rosters scoring at or below each grid point
+_CT=np.zeros((N,_NB),np.uint16)
+for _s in range(N):_CT[_s]=np.searchsorted(FS[_s],np.arange(_NB)*_BW,side='right')
+_KT=64;_TOP=FS[:,RN-_KT:]   # top 64 field scores per slate: counts there are done exactly, since the big prizes sit there
+def _cnt(X):
+    ix=np.minimum((X/_BW).astype(np.int64),_NB-1);c=_CT[np.arange(X.shape[0])[:,None],ix].astype(np.int64)
+    s,j=np.nonzero(X>=_TOP[:,:1])
+    if len(s):c[s,j]=RN-(_TOP[s]>X[s,j][:,None]).sum(1)
+    return c
 def ev(X,extra=False):
-    e=np.zeros(X.shape[1]);t=np.zeros(X.shape[1]);c=np.zeros(X.shape[1]);w=np.zeros(X.shape[1]);f=np.zeros(X.shape[1]);rk=np.arange(1,E+1)
-    for s in range(N):
-        rank=1+(RN-np.searchsorted(FS[s],X[s],side='right'))*(E-1)/RN
-        m=RN-np.searchsorted(FS[s],X[s],side='right');e+=PAYM[m];t+=rank<=E*0.01;c+=rank<=PAID;w+=WINM[m];f+=TOP5M[m]
-    return (e/N,t/N,c/N,w/N,f/N) if extra else (e/N,t/N,c/N)
+    m=RN-_cnt(X);rank=1+m*(E-1)/RN
+    e=PAYM[m].mean(0);t=(rank<=E*0.01).mean(0);c=(rank<=PAID).mean(0);w=WINM[m].mean(0);f=TOP5M[m].mean(0)
+    return (e,t,c,w,f) if extra else (e,t,c)
 fe,ft,fc=ev(F);print('field EV',fe.mean().round(2))
 G=grp[FR];C=np.stack([(G==g).sum(1) for g in range(4)],1)
 field=[]

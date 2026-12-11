@@ -16,24 +16,15 @@ for i in range(len(FR)):
 # re-score the roster in every slate. t1a = average drop in that roster's top-1% rate (percentage points). His teammates are
 # identical in both versions, so whoever he tends to be drafted with (the seat that got Gibbs, etc.) cancels out.
 _thr=FS[:,int(.99*RN)][:,None];_base=(F>=_thr).mean(0);t1a=np.zeros(P);_na=np.zeros(P)
-for k in range(FR.shape[1]):
-    R2=FR.copy()
-    for i in range(len(FR)):
-        j=FR[i,k];alts=[r for r in REP[grp[j]] if r not in FR[i]];R2[i,k]=alts[min(1,len(alts)-1)] if alts else j
-    d=_base-(score(R2)>=_thr).mean(0)
-    for i in range(len(FR)):t1a[FR[i,k]]+=d[i];_na[FR[i,k]]+=1
-# Prize added: the same swap, measured in expected prize ($ per entry) on the real payout table instead of the top 1% line. Split by odd/even slates to see how repeatable it is.
 def _prz(X):
-    e=np.zeros((2,X.shape[1]))
-    for s in range(N):e[s&1]+=PAYM[RN-np.searchsorted(FS[s],X[s],side='right')]
-    return e/(N/2)
+    m=RN-_cnt(X);return np.stack([PAYM[m[0::2]].mean(0),PAYM[m[1::2]].mean(0)])
 _pb=_prz(F);pa2=np.zeros((2,P))
-for k in range(FR.shape[1]):
+for k in range(FR.shape[1]):   # one swap and one re-score per roster column, used for both measures
     R2=FR.copy()
     for i in range(len(FR)):
         j=FR[i,k];alts=[r for r in REP[grp[j]] if r not in FR[i]];R2[i,k]=alts[min(1,len(alts)-1)] if alts else j
-    d=_pb-_prz(score(R2))
-    for i in range(len(FR)):pa2[:,FR[i,k]]+=d[:,i]
+    S2=score(R2);d=_base-(S2>=_thr).mean(0);dp_=_pb-_prz(S2)
+    for i in range(len(FR)):t1a[FR[i,k]]+=d[i];_na[FR[i,k]]+=1;pa2[:,FR[i,k]]+=dp_[:,i]
 pa2=pa2/np.maximum(_na,1);pa=pa2.mean(0);_okp=_na>=60
 print('prize added: odd vs even slates corr',round(float(np.corrcoef(pa2[0][_okp],pa2[1][_okp])[0,1]),3),'players',int(_okp.sum()))
 t1a=np.where(_na>0,100*t1a/np.maximum(_na,1),np.nan)
