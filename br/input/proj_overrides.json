@@ -8,32 +8,7 @@
    "proj": 15.0,
    "ceil": 28.4,
    "slate": "Monday",
-   "why": "Eric Dec 10: 15.0"
-  },
-  "Jakobi Meyers": {
-   "proj": 13.0,
-   "ceil": 23.6,
-   "why": "Eric Dec 10: room for Washington (x0.8)"
-  },
-  "Josh Cameron": {
-   "proj": 7.8,
-   "ceil": 15.8,
-   "why": "Eric Dec 10: room for Washington (x0.8)"
-  },
-  "Travis Hunter": {
-   "proj": 3.4,
-   "ceil": 7.5,
-   "why": "room for Washington (x0.6)"
-  },
-  "Brian Thomas": {
-   "proj": 2.7,
-   "ceil": 7.0,
-   "why": "room for Washington (x0.6)"
-  },
-  "CJ Williams": {
-   "proj": 0.5,
-   "ceil": 2.1,
-   "why": "room for Washington (x0.6)"
+   "why": "Eric Dec 10: 15.0 (sheet now has 16.5)"
   },
   "Bhayshul Tuten": {
    "pos": "RB",
@@ -97,6 +72,21 @@
    "ceil": 18.7,
    "slate": "Main",
    "why": "not on Dec 10 sheet; kept from Dec 9 (ruled out in calls)"
+  },
+  "Chris Rodriguez": {
+   "proj": 4.0,
+   "ceil": 8.3,
+   "why": "Eric Dec 10 PM: 4 pts"
+  },
+  "Ameer Abdullah": {
+   "proj": 6.4,
+   "ceil": 12.5,
+   "why": "Eric Dec 10 PM: other JAX RBs -25% (Tuten 50/50)"
+  },
+  "LeQuint Allen": {
+   "proj": 1.6,
+   "ceil": 4.6,
+   "why": "Eric Dec 10 PM: other JAX RBs -25% (Tuten 50/50)"
   }
  }
 }
