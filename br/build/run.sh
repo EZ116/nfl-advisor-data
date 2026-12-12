@@ -29,6 +29,8 @@ json.dump(I.get('calls',{}),open('calls.json','w'));json.dump(dict(adp=AD),open(
 PY
 VER="$(TZ=America/New_York date +%Y-%m-%dT%H%M)"; BUILT="$(TZ=America/New_York date '+%b %-d %-I:%M %p')"
 (cd tools && python3 foundation2.py ../sheet.tsv ../calls.json ../adp.json)
+# Field shapes: a standings target for 6-seat lobbies (br/input/shapes/seats6.json, from the extension or tools/standings_shapes.py) refits e once per target.
+[ -f ../input/shapes/seats6.json ] && (cd wk && python3 ../tools/fitshapes.py ../../input/shapes/seats6.json ../obs/fit.json)
 (cd wk && python3 calib.py && python3 sim2.py > sim2.log && python3 prep.py && python3 merge.py data.json "$VER" "$BUILT")
 cp out.json ../data.json; printf '{"version": "%s"}' "$VER" > ../version.json
 echo "built $VER"

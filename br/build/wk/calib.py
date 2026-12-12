@@ -154,6 +154,7 @@ mid=logd&(tgt>.1)&(tgt<.9);print('final err logged 10-90%%: %.1f'%(100*np.abs(p-
 by=np.bincount(grp,weights=p,minlength=4);print('drafted per room by pos: sim',by.round(1),'DK',np.bincount(grp,weights=[x['dp']/100 for x in S],minlength=4).round(1))
 print('catchers per QB roster (target, sim, strength):',' | '.join('%s %.2f %.2f x%.2f'%(S[q]['name'].split()[-1],k,KK.get(t,0)/max(KN.get(t,0),1),STK[t]) for t,(q,k) in sorted(KT.items(),key=lambda z:-_dpc[z[1][0]])))
 _n=sum(SHP.values());print('field shapes:',' '.join('%s %.0f%%'%(k,100*v/_n) for k,v in sorted(SHP.items(),key=lambda z:-z[1])[:8]),'| 2 QB %.0f%%'%(100*sum(v for k,v in SHP.items() if k[0]=='2')/_n))
+json.dump({k:v/_n for k,v in SHP.items()},open('shapes_out.json','w'))   # read by tools/fitshapes.py
 json.dump({t:round(v,3) for t,v in STK.items()},open('stk.json','w'))
 for x,e in zip(S,eff):x['eff']=round(float(e),2)
 json.dump(S,open('slate_eff.json','w'))
