@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "br-build"
           git config user.email "br-build@users.noreply.github.com"
-          git add br/data.json br/version.json
+          git add br/data.json br/version.json br/input/adp_sunday.json
           git commit -m "Battle Royale data rebuilt from pasted projections ($(cat br/version.json))" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && exit 0; sleep $((i*7)); done; exit 1

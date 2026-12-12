@@ -15,13 +15,16 @@ with open('sheet.tsv','w') as f:
             if x['sl']=='Main' and x['p'] in('QB','RB','WR','TE'):f.write('\t'.join([x['n'],x['p'],A.get(x['t'],x['t']),fx(x['o']),x['m'],x['ce']])+'\tMain\n')
     else:
         for r in I['sheet']:f.write('\t'.join(str(x) for x in r[:6])+'\tMain\n')
-# ADP check: a paste made from another slate's room carries that slate's ADP. If under half of the logged players are in the
-# last Sunday pool, use the saved Sunday log (input/adp_sunday.json) instead, so the Sunday field never drafts from another slate.
-AD=I['adp'];_pool={str(x['id']) for x in json.load(open('../data.json'))['players']};_m=sum(1 for k in AD if k in _pool)
+# ADP check: a paste made from another slate's room carries that slate's ADP. If under half of the logged players are in this
+# build's DraftKings pool (data.json dkpool), use the saved Sunday log (input/adp_sunday.json) instead, so the Sunday field never
+# drafts from another slate. A paste that passes and is at least as new as the saved log becomes the new saved log.
+import os
+AD=I['adp'];_pool={str(p[0]) for p in json.load(open('../data.json'))['dkpool']};_m=sum(1 for k in AD if k in _pool)
+_sv=json.load(open('../input/adp_sunday.json')) if os.path.exists('../input/adp_sunday.json') else None
 if AD and _m<0.5*len(AD):
-    import os
-    if os.path.exists('../input/adp_sunday.json'):
-        AD=json.load(open('../input/adp_sunday.json'))['adp'];print('ADP log has %d of %d players on the Sunday slate (group %s): using the saved Sunday log instead'%(_m,len(I['adp']),I.get('group')))
+    if _sv:AD=_sv['adp'];print('ADP log has %d of %d players in the Sunday pool (group %s): using the saved Sunday log instead'%(_m,len(I['adp']),I.get('group')))
+elif AD and (not _sv or (I.get('adpAt') or 0)>=(_sv.get('adpAt') or 0)):
+    json.dump(dict(group=I.get('group'),adpAt=I.get('adpAt'),adp=AD,note='Last Sunday ADP log that passed the check in run.sh; used when a paste is from another slate.'),open('../input/adp_sunday.json','w'),separators=(',',':'))
 json.dump(I.get('calls',{}),open('calls.json','w'));json.dump(dict(adp=AD),open('adp.json','w'))
 PY
 VER="$(TZ=America/New_York date +%Y-%m-%dT%H%M)"; BUILT="$(TZ=America/New_York date '+%b %-d %-I:%M %p')"
