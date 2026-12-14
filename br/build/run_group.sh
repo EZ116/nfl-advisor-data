@@ -15,6 +15,8 @@ if [ -f "$TG" ]; then
   (cd "$W/wk" && python3 ../tools/fitshapes.py "$TG" ../obs/fit.json)
   mkdir -p "$BR/g/$G"; python3 -c "import json;f=json.load(open('$W/obs/fit.json'));json.dump({k:f[k] for k in ('e','shp_at','shp_err','shp_n') if k in f},open('$KF','w'))"
 fi
+# Real opponents for this slate (br/input/realfield/<group>.json, sent by the extension) go into the field.
+[ -f "$BR/input/realfield/$G.json" ] && cp "$BR/input/realfield/$G.json" "$W/wk/real.json"
 (cd "$W/wk" && python3 calib.py && python3 sim2.py > sim2.log && python3 prep.py && python3 merge.py data.json "$VER" "$BUILT")
 mkdir -p "$BR/g/$G"; cp "$W/out.json" "$BR/g/$G/data.json"; printf '{"version": "%s"}' "$VER" > "$BR/g/$G/version.json"
 echo "built group $G $VER"

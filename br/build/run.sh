@@ -31,6 +31,8 @@ VER="$(TZ=America/New_York date +%Y-%m-%dT%H%M)"; BUILT="$(TZ=America/New_York d
 (cd tools && python3 foundation2.py ../sheet.tsv ../calls.json ../adp.json)
 # Field shapes: a standings target for 6-seat lobbies (br/input/shapes/seats6.json, from the extension or tools/standings_shapes.py) refits e once per target.
 [ -f ../input/shapes/seats6.json ] && (cd wk && python3 ../tools/fitshapes.py ../../input/shapes/seats6.json ../obs/fit.json)
+# Real opponents: finished opponent rosters from recorded Sunday rooms (br/input/realfield/sunday.json, sent by the extension) go into the field when they are this slate's.
+python3 -c "import json,os;f='../input/realfield/sunday.json';d=json.load(open(f)) if os.path.exists(f) else None;g=json.load(open('../data.json')).get('group');ok=d and str(d.get('group'))==str(g);json.dump(d,open('wk/real.json','w')) if ok else (os.path.exists('wk/real.json') and os.remove('wk/real.json'));print('real opponent rosters:',len(d['rosters']) if ok else 0)"
 (cd wk && python3 calib.py && python3 sim2.py > sim2.log && python3 prep.py && python3 merge.py data.json "$VER" "$BUILT")
 cp out.json ../data.json; printf '{"version": "%s"}' "$VER" > ../version.json
 echo "built $VER"

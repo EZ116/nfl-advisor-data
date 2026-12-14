@@ -140,7 +140,22 @@ def score(R):
 ROOMS=6000//T;FR=[];FP=[]   # 6,000 field rosters whatever the room size
 for _ in range(ROOMS):
     r,p=draft();FR+=r;FP+=p
-FR=np.array(FR);FP=np.array(FP);F=score(FR);FS=np.sort(F,1);RN=FS.shape[1]
+FR=np.array(FR);FP=np.array(FP)
+# Real opponents (real.json, from br/input/realfield/): finished opponent rosters from the user's recorded rooms on this slate. Each stands for one
+# contest entry, and the sample's RN rosters stand for E entries, so round(n*RN/E) drafted rosters are swapped for that many real ones (picked at random,
+# at least 1). A real pick not in this build's pool (ruled out after the draft) becomes the lowest-projected player at that position: a near-dead slot.
+REALN=0
+if os.path.exists('real.json'):
+    _ix={nm(p['name']):i for i,p in enumerate(PL)};_low={g:int(np.where(grp==g)[0][np.argmin(mu[grp==g])]) for g in range(4)};_gp={'QB':0,'RB':1,'WR':2,'TE':3};_RR=[]
+    for _r in json.load(open('real.json')).get('rosters',[]):
+        _x=[_ix.get(nm(n)) if nm(n) in _ix else _low.get(_gp.get(ps)) for n,ps in _r]
+        if len(_x)==7 and None not in _x:_RR.append(_x)
+    REALN=min(len(_RR),max(1,round(len(_RR)*len(FR)/E))) if _RR else 0
+    if REALN:
+        _rr=np.random.default_rng(5)
+        for _a,_b in zip(_rr.choice(len(_RR),REALN,replace=False),_rr.choice(len(FR),REALN,replace=False)):FR[_b]=_RR[_a]
+    print('real opponent rosters',len(_RR),'in the field',REALN)
+F=score(FR);FS=np.sort(F,1);RN=FS.shape[1]
 # The field sample (RN rosters) is smaller than the contest (E). Beating all but m of the sample does not pin the finishing place:
 # the share of the real field above you is Beta(m+1, RN-m+1) and the count above you is Binomial(E-1, share). PAYM[m] = expected prize, WINM[m] = chance of 1st.
 _rg=np.random.default_rng(11);_M=min(RN,int(RN*PAID/E*1.6));PAYM=np.zeros(RN+1);WINM=np.zeros(RN+1);TOP5M=np.zeros(RN+1);AMAX=8;PAYA=np.zeros((AMAX+2,RN+1))
