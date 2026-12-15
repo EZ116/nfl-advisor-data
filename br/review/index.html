@@ -51,10 +51,14 @@ tbody tr:nth-child(even){background:var(--zebra)}
 td.new{font-weight:700}
 td.new input{width:46px;text-align:right;font:inherit;font-weight:700;border:1px solid transparent;border-radius:4px;background:transparent;padding:1px 3px}
 td.new input:hover,td.new input:focus{border-color:var(--line);background:#fff}
-td.new input.edited{border-color:var(--ok);background:#fff}
+td.ed{background:#fde9cc;box-shadow:inset 3px 0 0 #e08214}
+td.new input.edited{color:#8a4a00;background:transparent}
+td.ed .was{display:block;font-size:10px;font-weight:400;color:#8a4a00;line-height:1.1}
+.rst{border:0;background:transparent;color:#8a4a00;cursor:pointer;font-size:12px;padding:0 0 0 2px}
+tr.edrow td:first-child{box-shadow:inset 3px 0 0 #e08214}
 .sitc input{width:40px;font-size:12px;font-family:inherit;text-align:right;border:1px solid transparent;background:transparent;color:var(--muted)}
 .sitc input:hover,.sitc input:focus{border-color:var(--line);background:#fff}
-.sitc input.edited{border-color:var(--ok);color:var(--ink)}
+.sitc input.edited{color:#8a4a00;font-weight:700}
 .u1{background:var(--up1)}.u2{background:var(--up2)}.d1{background:var(--dn1)}.d2{background:var(--dn2)}
 .dim{color:#a0a6b0}
 .more{font-size:11px;color:var(--ok);cursor:pointer;margin-top:4px;display:inline-block}
@@ -92,7 +96,7 @@ const spr=v=>v===0?'PK':(v>0?'+':'−')+Math.abs(v);
 const cls=d=>d==null?'':(Math.abs(d)<0.5?'':(d>0?(d>=3?'u2':'u1'):(d<=-3?'d2':'d1')));
 const arw=d=>d==null?'':(Math.abs(d)<0.5?'=':(d>0?(d>=3?'▲▲':'▲'):(d<=-3?'▼▼':'▼')));
 const pcls=(a,b,thr)=>{if(a==null||b==null||typeof a!=='number')return'';const r=(a-b)/Math.max(b,4);return Math.abs(r)<thr?'':(r>0?(r>2*thr?'u2':'u1'):(r<-2*thr?'d2':'d1'))};
-function prog(){const n=Object.values(S.approved).filter(Boolean).length;document.getElementById('prog').textContent=`${n} of 32 teams approved`}
+function prog(){const n=Object.values(S.approved).filter(Boolean).length;const ne=Object.keys(S.edits).length;document.getElementById('prog').textContent=`${n} of 32 teams approved`+(ne?` · ${ne} edited`:'')}
 function teamHTML(t){
   const PW=D.meta.prev, EC=D.meta.etr_cols;
   const d14=t.implied_prev==null?null:t.implied-t.implied_prev, ds=t.implied-t.season, ap=S.approved[t.team];
@@ -110,8 +114,8 @@ function teamHTML(t){
     const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'');
     const lp=p.etr[0], dl=(lp==null||pj==null)?null:pj-lp, dc=dl==null?'':(Math.abs(dl)<1?'':(dl>0?(dl>=3?'u2':'u1'):(dl<=-3?'d2':'d1'))), da=dl==null?'':(Math.abs(dl)<1?'=':(dl>0?(dl>=3?'▲▲':'▲'):(dl<=-3?'▼▼':'▼')));
     const w=p.last, wc=typeof w==='number'?pcls(w,p.etr[0],.25):'';
-    h+=`<tr class="${i>=6?'xtra':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
-    <td class="new"><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}"></td><td class="cmp ${dc}">${dl==null?'':da+' '+sgn(dl)}</td><td class="sitc"><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}"></td>
+    h+=`<tr class="${i>=6?'xtra':''} ${S.edits[k]?'edrow':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
+    <td class="new ${e.proj!=null?'ed':''}" ${e.proj!=null?`title="Model: ${p.proj.toFixed(1)}. Yours: ${pj.toFixed(1)}"`:''}><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}">${e.proj!=null?`<button class="rst" data-rst="${k}" data-f="proj" title="Reset to model ${p.proj.toFixed(1)}">↺</button><span class="was">model ${p.proj.toFixed(1)}</span>`:''}</td><td class="cmp ${dc}">${dl==null?'':da+' '+sgn(dl)}</td><td class="sitc ${e.sit!=null?'ed':''}" ${e.sit!=null?`title="Model: ${Math.round(p.sit*100)}%"`:''}><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}">${e.sit!=null?`<button class="rst" data-rst="${k}" data-f="sit" title="Reset to model ${Math.round(p.sit*100)}%">↺</button>`:''}</td>
     <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td>${p.etr.map(x=>`<td>${f1(x)}</td>`).join('')}</tr>`});
   h+=`</tbody></table>${t.players.length>6?`<span class="more" data-more>Show ${t.players.length-6} more</span>`:''}</div>`;
   return h}
@@ -136,6 +140,7 @@ document.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;c
 document.getElementById('q').addEventListener('input',render);document.getElementById('all').addEventListener('change',render);
 document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
 document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify(changes(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`br_review_wk${D.meta.week}_changes.json`;a.click()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rst]');if(!b)return;const k=b.dataset.rst,f=b.dataset.f;if(S.edits[k]){delete S.edits[k][f];if(!Object.keys(S.edits[k]).length)delete S.edits[k]}save();render()});
 document.getElementById('reset').onclick=()=>{if(confirm('Clear your approvals and edits in this browser?')){S={approved:{},edits:{}};save();render()}};
 const wk=new URLSearchParams(location.search).get('wk');
 (wk?Promise.resolve({file:`wk${wk}.json`}):fetch('latest.json',{cache:'no-store'}).then(r=>r.json())).then(l=>fetch(l.file,{cache:'no-store'})).then(r=>r.json()).then(d=>{D=d;
