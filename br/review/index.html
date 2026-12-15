@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Royale · Early projection review</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--muted:#6b7380;--line:#e3e6eb;--zebra:#f8f9fb;
+--up1:rgba(33,102,172,.10);--up2:rgba(33,102,172,.22);--dn1:rgba(230,120,20,.12);--dn2:rgba(230,120,20,.26);
+--qb:#e8e1f5;--rb:#dff0e8;--wr:#e0ebf8;--te:#fbeedd;--ok:#2166ac}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px}
+h1{font-size:16px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;cursor:pointer;font-size:12px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input.search{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;width:170px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12px}
+.btn.pri{background:var(--ok);color:#fff;border-color:var(--ok)}
+.prog{font-size:12px;color:var(--muted)}
+main{padding:14px 16px;max-width:1500px;margin:0 auto}
+.legend{font-size:12px;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-block;padding:0 6px;border-radius:3px;margin:0 2px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.gline{display:flex;gap:14px;align-items:baseline;padding:8px 12px;border-bottom:1px solid var(--line);background:#fbfcfd}
+.gline b{font-size:14px}.gline .k{color:var(--muted)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:1100px){.teams{grid-template-columns:1fr}}
+.team{padding:10px 12px;border-right:1px solid var(--line)}
+.team:last-child{border-right:0}
+.thead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;padding-left:8px;border-left:5px solid var(--tc)}
+.tname{font-weight:700;font-size:15px}
+.imp{font-weight:700;font-size:15px}
+.pill{padding:1px 7px;border-radius:10px;font-size:12px;background:#f1f3f6;white-space:nowrap}
+.out{font-size:11px;color:var(--muted);width:100%}
+.appr{margin-left:auto}
+.appr.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:3px 6px;text-align:right;border-bottom:1px solid #f0f2f5;white-space:nowrap}
+td:first-child{text-align:left}
+tbody tr:nth-child(even){background:var(--zebra)}
+.pos{display:inline-block;width:26px;text-align:center;font-size:10px;font-weight:700;border-radius:4px;padding:1px 0;margin-right:6px;color:#3b4250}
+.QB{background:var(--qb)}.RB{background:var(--rb)}.WR{background:var(--wr)}.TE{background:var(--te)}
+.tag{font-size:10px;color:var(--muted);margin-left:4px}
+td.new{font-weight:700}
+td.new input{width:46px;text-align:right;font:inherit;font-weight:700;border:1px solid transparent;border-radius:4px;background:transparent;padding:1px 3px}
+td.new input:hover,td.new input:focus{border-color:var(--line);background:#fff}
+td.new input.edited{border-color:var(--ok);background:#fff}
+.sit{font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
+.sit input{width:30px;font-size:10px;text-align:right;border:1px solid transparent;background:transparent;color:var(--muted)}
+.sit input:hover,.sit input:focus{border-color:var(--line);background:#fff}
+.sit input.edited{border-color:var(--ok);color:var(--ink)}
+.u1{background:var(--up1)}.u2{background:var(--up2)}.d1{background:var(--dn1)}.d2{background:var(--dn2)}
+.dim{color:#a0a6b0}
+.more{font-size:11px;color:var(--ok);cursor:pointer;margin-top:4px;display:inline-block}
+.hidden{display:none}
+footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Battle Royale · Week 15 early projection review</h1>
+  <div class="sub" id="meta"></div>
+  <div class="bar">
+    <span class="chip on" data-day="all">All</span><span class="chip" data-day="Thursday">Thu</span><span class="chip" data-day="Saturday">Sat</span><span class="chip" data-day="Sunday">Sun</span><span class="chip" data-day="Monday">Mon</span>
+    <input class="search" id="q" placeholder="Search player or team">
+    <label class="sub"><input type="checkbox" id="all"> Show all players</label>
+    <span class="prog" id="prog"></span>
+    <button class="btn" id="copy">Copy changes</button>
+    <button class="btn pri" id="dl">Download changes</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+</header>
+<main>
+  <p class="legend">Team totals: <span class="u2">big up (3+)</span><span class="u1">up</span><span class="d1">down</span><span class="d2">big down (3+)</span> versus Week 14 and versus the team's season scoring average. Player cells: Week 14 actual shaded against that week's ETR number; New shaded against the average of the ETR columns. Projections are full (if he plays); sit % is shown beside them. Click New or sit % to edit; changes stay in this browser until you download or copy them.</p>
+  <div id="games"></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const TC={ARI:'#97233F',ATL:'#A71930',BAL:'#241773',BUF:'#00338D',CAR:'#0085CA',CHI:'#0B162A',CIN:'#FB4F14',CLE:'#311D00',DAL:'#003594',DEN:'#FB4F14',DET:'#0076B6',GB:'#203731',HOU:'#03202F',IND:'#002C5F',JAX:'#006778',KC:'#E31837',LAC:'#0080C6',LAR:'#003594',LV:'#000000',MIA:'#008E97',MIN:'#4F2683',NE:'#002244',NO:'#D3BC8D',NYG:'#0B2265',NYJ:'#125740',PHI:'#004C54',PIT:'#FFB612',SEA:'#002244',SF:'#AA0000',TB:'#D50A0A',TEN:'#4B92DB',WAS:'#5A1414'};
+const KEY='br-review-wk15';
+let S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));prog()};
+let D,day='all';
+const f1=v=>v==null?'':(typeof v==='number'?v.toFixed(1):v);
+const sgn=v=>v==null?'':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+const spr=v=>v===0?'PK':(v>0?'+':'−')+Math.abs(v);
+const cls=d=>d==null?'':(Math.abs(d)<0.5?'':(d>0?(d>=3?'u2':'u1'):(d<=-3?'d2':'d1')));
+const arw=d=>d==null?'':(Math.abs(d)<0.5?'=':(d>0?(d>=3?'▲▲':'▲'):(d<=-3?'▼▼':'▼')));
+const pcls=(a,b,thr)=>{if(a==null||b==null||typeof a!=='number')return'';const r=(a-b)/Math.max(b,4);return Math.abs(r)<thr?'':(r>0?(r>2*thr?'u2':'u1'):(r<-2*thr?'d2':'d1'))};
+function prog(){const n=Object.values(S.approved).filter(Boolean).length;document.getElementById('prog').textContent=`${n} of 32 teams approved`}
+function teamHTML(t){
+  const d14=t.implied14==null?null:t.implied-t.implied14, ds=t.implied-t.season, ap=S.approved[t.team];
+  let h=`<div class="team" data-team="${t.team}"><div class="thead" style="--tc:${TC[t.team]||'#888'}">
+  <span class="tname">${t.team}</span><span class="imp ${cls(d14==null?ds:d14)}">${arw(d14==null?ds:d14)} ${t.implied.toFixed(1)}</span>
+  <span class="pill">${spr(t.spread)}</span>
+  <span class="pill ${cls(d14)}">vs Wk14 ${t.implied14==null?'bye':t.implied14.toFixed(1)+' '+arw(d14)+' '+sgn(d14)}</span>
+  <span class="pill ${cls(ds)}">vs season ${t.season.toFixed(1)} ${arw(ds)} ${sgn(ds)}</span>
+  <button class="btn appr ${ap?'done':''}" data-appr="${t.team}">${ap?'Approved':'Approve'}</button>
+  ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}</div>
+  <table><thead><tr><th>Player</th><th>New</th><th>Season</th><th>Wk14 actual</th><th>ETR 14</th><th>ETR 13</th><th>ETR 11</th></tr></thead><tbody>`;
+  t.players.forEach((p,i)=>{
+    const k=t.team+'|'+p.name, e=S.edits[k]||{}, pj=e.proj!=null?e.proj:p.proj, st=e.sit!=null?e.sit:Math.round(p.sit*100);
+    const etr=[p.etr14,p.etr13,p.etr11].filter(x=>x!=null), ea=etr.length?etr.reduce((a,b)=>a+b)/etr.length:null;
+    const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'');
+    const w=p.wk14, wc=typeof w==='number'?pcls(w,p.etr14,.25):'';
+    h+=`<tr class="${i>=6?'xtra':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
+    <td class="new ${pcls(pj,ea,.12)}"><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}"><span class="sit"><input data-k="${k}" data-f="sit" value="${st||''}" placeholder="–" class="${e.sit!=null?'edited':''}">%</span></td>
+    <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td><td>${f1(p.etr14)}</td><td>${f1(p.etr13)}</td><td>${f1(p.etr11)}</td></tr>`});
+  h+=`</tbody></table>${t.players.length>6?`<span class="more" data-more>Show ${t.players.length-6} more</span>`:''}</div>`;
+  return h}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase(), all=document.getElementById('all').checked;
+  document.getElementById('games').innerHTML=D.games.filter(g=>day==='all'||g.kick.startsWith(day)).map(g=>
+   `<div class="game"><div class="gline"><b>${g.away} @ ${g.home}</b><span class="k">${g.kick}</span><span>${g.fav} −${g.spread}</span><span>Total ${g.total}</span></div><div class="teams">${g.teams.map(teamHTML).join('')}</div></div>`).join('');
+  document.querySelectorAll('tr.xtra').forEach(r=>r.classList.toggle('hidden',!all&&!q));
+  document.querySelectorAll('[data-more]').forEach(m=>m.classList.toggle('hidden',all||!!q));
+  if(q){document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('hidden',!r.dataset.name.includes(q)))}
+  prog()}
+function changes(){return {week:D.meta.week,exported:new Date().toISOString(),approved:Object.keys(S.approved).filter(k=>S.approved[k]),
+  edits:Object.entries(S.edits).map(([k,v])=>({team:k.split('|')[0],player:k.split('|')[1],...(v.proj!=null?{proj:v.proj}:{}),...(v.sit!=null?{sit_pct:v.sit}:{})}))}}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(c){day=c.dataset.day;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()}
+  const a=e.target.closest('[data-appr]'); if(a){const t=a.dataset.appr;S.approved[t]=!S.approved[t];save();render()}
+  const m=e.target.closest('[data-more]'); if(m){m.closest('.team').querySelectorAll('tr.xtra').forEach(r=>r.classList.remove('hidden'));m.classList.add('hidden')}
+});
+document.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;const v=i.value.trim();S.edits[i.dataset.k]=S.edits[i.dataset.k]||{};
+  if(v===''){delete S.edits[i.dataset.k][i.dataset.f]}else{const n=parseFloat(v);if(!isNaN(n))S.edits[i.dataset.k][i.dataset.f]=i.dataset.f==='sit'?Math.round(n):Math.round(n*10)/10}
+  if(!Object.keys(S.edits[i.dataset.k]).length)delete S.edits[i.dataset.k];save();render()});
+document.getElementById('q').addEventListener('input',render);document.getElementById('all').addEventListener('change',render);
+document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
+document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify(changes(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='br_review_wk15_changes.json';a.click()};
+document.getElementById('reset').onclick=()=>{if(confirm('Clear your approvals and edits in this browser?')){S={approved:{},edits:{}};save();render()}};
+fetch('wk15.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
+  document.getElementById('meta').textContent=`Built ${d.meta.built} · ${d.meta.status} · Lines: ${d.meta.lines}`;
+  document.getElementById('foot').textContent=`${d.meta.method} ${d.meta.note} This page reads br/review/wk15.json only; it does not change sheet.tsv or the sim.`;
+  render()});
+</script>
+</body>
+</html>
