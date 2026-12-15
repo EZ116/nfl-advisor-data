@@ -51,6 +51,8 @@ tbody tr:nth-child(even){background:var(--zebra)}
 td.new{font-weight:700}
 td.new input{width:46px;text-align:right;font:inherit;font-weight:700;border:1px solid transparent;border-radius:4px;background:transparent;padding:1px 3px}
 td.new input:hover,td.new input:focus{border-color:var(--line);background:#fff}
+button.algo{border-color:#e08214;color:#8a4a00;margin-left:auto}
+button.algo+.appr{margin-left:6px}
 td.ed{background:#fde9cc;box-shadow:inset 3px 0 0 #e08214}
 td.new input.edited{color:#8a4a00;background:transparent}
 td.ed .was{display:block;font-size:10px;font-weight:400;color:#8a4a00;line-height:1.1}
@@ -77,7 +79,8 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
     <span class="prog" id="prog"></span>
     <button class="btn" id="copy">Copy changes</button>
     <button class="btn pri" id="dl">Download changes</button>
-    <button class="btn" id="reset">Reset</button>
+    <button class="btn" id="algo" title="Put every edited number back to the model">Reset to algo</button>
+    <button class="btn" id="reset" title="Clear approvals and edits">Reset all</button>
   </div>
 </header>
 <main>
@@ -105,7 +108,7 @@ function teamHTML(t){
   <span class="pill">${spr(t.spread)}</span>
   <span class="pill ${cls(d14)}">vs Wk${PW} ${t.implied_prev==null?'bye':t.implied_prev.toFixed(1)+' '+arw(d14)+' '+sgn(d14)}</span>
   <span class="pill ${cls(ds)}">vs season ${t.season.toFixed(1)} ${arw(ds)} ${sgn(ds)}</span>
-  <button class="btn appr ${ap?'done':''}" data-appr="${t.team}">${ap?'Approved':'Approve'}</button>
+  ${t.players.some(p=>S.edits[t.team+'|'+p.name])?`<button class="btn algo" data-algo="${t.team}" title="Put this team's edits back to the model">Reset to algo</button>`:''}<button class="btn appr ${ap?'done':''}" data-appr="${t.team}">${ap?'Approved':'Approve'}</button>
   ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}${t.missed&&t.missed.length?`<span class="out">Missed Wk${PW}, not in table: ${t.missed.map(m=>`${m.name} ${m.pos} (${m.ppg} ppg, last Wk${m.last})`).join(', ')}</span>`:''}</div>
   <table><thead><tr><th>Player</th><th>Current Proj</th><th title="Current Proj minus last week's ETR projection">vs Wk${EC[0]} proj</th><th>Sit %</th><th>Season</th><th>Wk${PW} actual</th>${EC.map(w=>`<th>ETR ${w}</th>`).join('')}</tr></thead><tbody>`;
   t.players.forEach((p,i)=>{
@@ -136,11 +139,15 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;const v=i.value.trim();S.edits[i.dataset.k]=S.edits[i.dataset.k]||{};
   if(v===''){delete S.edits[i.dataset.k][i.dataset.f]}else{const n=parseFloat(v);if(!isNaN(n))S.edits[i.dataset.k][i.dataset.f]=i.dataset.f==='sit'?Math.round(n):Math.round(n*10)/10}
+  {const [tm,nm]=i.dataset.k.split('|'),P=(D.games.flatMap(g=>g.teams).find(x=>x.team===tm)||{players:[]}).players.find(x=>x.name===nm),f=i.dataset.f,cur=S.edits[i.dataset.k][f];
+  if(P&&cur!=null&&(f==='proj'?Math.abs(cur-P.proj)<0.05:cur===Math.round(P.sit*100)))delete S.edits[i.dataset.k][f]}
   if(!Object.keys(S.edits[i.dataset.k]).length)delete S.edits[i.dataset.k];save();render()});
 document.getElementById('q').addEventListener('input',render);document.getElementById('all').addEventListener('change',render);
 document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
 document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify(changes(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`br_review_wk${D.meta.week}_changes.json`;a.click()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rst]');if(!b)return;const k=b.dataset.rst,f=b.dataset.f;if(S.edits[k]){delete S.edits[k][f];if(!Object.keys(S.edits[k]).length)delete S.edits[k]}save();render()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-algo]');if(!b)return;Object.keys(S.edits).filter(k=>k.startsWith(b.dataset.algo+'|')).forEach(k=>delete S.edits[k]);save();render()});
+document.getElementById('algo').onclick=()=>{const n=Object.keys(S.edits).length;if(n&&confirm(`Put all ${n} edited players back to the model? Approvals stay.`)){S.edits={};save();render()}};
 document.getElementById('reset').onclick=()=>{if(confirm('Clear your approvals and edits in this browser?')){S={approved:{},edits:{}};save();render()}};
 const wk=new URLSearchParams(location.search).get('wk');
 (wk?Promise.resolve({file:`wk${wk}.json`}):fetch('latest.json',{cache:'no-store'}).then(r=>r.json())).then(l=>fetch(l.file,{cache:'no-store'})).then(r=>r.json()).then(d=>{D=d;
