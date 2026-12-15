@@ -76,6 +76,13 @@ tr.edrow td:first-child{box-shadow:inset 3px 0 0 #e08214}
 .more{font-size:11px;color:var(--ok);cursor:pointer;margin-top:4px;display:inline-block}
 .hidden{display:none}
 footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px;margin:0 auto}
+#ovr{position:fixed;right:14px;bottom:14px;z-index:20;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:6px}
+#ovbtn{box-shadow:0 2px 8px rgba(0,0,0,.15);background:#fff}#ovbtn b{background:#fde9cc;color:#8a4a00;border-radius:9px;padding:0 6px;margin-left:4px}
+#ovp{background:#fff;border:1px solid #d6dbe1;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.15);max-height:60vh;overflow:auto;min-width:300px;font-size:12px}
+#ovp table{border-collapse:collapse;width:100%}#ovp th,#ovp td{padding:4px 8px;text-align:left;border-bottom:1px solid #eef1f4}
+#ovp tr.j{cursor:pointer}#ovp tr.j:hover td{background:#eef4fa}#ovp .h{padding:6px 8px;font-weight:600;border-bottom:1px solid #d6dbe1}
+#ovp .em{padding:10px;color:#6b7280}tr.flash td{animation:fl 1.6s}@keyframes fl{0%{background:#fbd7a8}100%{background:transparent}}
+.pst{margin:6px 16px;padding:6px 10px;border-radius:6px;background:#eef4fa;border-left:3px solid #4a7fb5;font-size:13px}
 </style>
 </head>
 <body>
@@ -88,15 +95,18 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
     <label class="sub"><input type="checkbox" id="all"> Show all players</label>
     <span class="prog" id="prog"></span>
     <button class="btn" id="copy">Copy changes</button>
-    <button class="btn pri" id="dl">Download changes</button>
+    <button class="btn" id="dl">Download changes</button>
+    <button class="btn pri" id="push" title="Send every team, with your edits and sit %s, to Battle Royale">Push to BR</button>
     <button class="btn" id="algo" title="Put every edited number back to the model">Reset to algo</button>
     <button class="btn" id="reset" title="Clear approvals and edits">Reset all</button>
   </div>
 </header>
+<div id="pst" class="pst hidden"></div>
 <main>
   <p class="legend">Team totals: <span class="u2">big up (3+)</span><span class="u1">up</span><span class="d1">down</span><span class="d2">big down (3+)</span> versus last week and versus the team's season scoring average. Player cells: "vs proj" compares Current Proj with last week's ETR projection (▲/▼ 1+ pts, ▲▲/▼▼ 3+ pts); last week's actual is shaded against that week's ETR number. Projections are full (if he plays); sit % has its own column (blank means no call). Click Current Proj or Sit % to edit; to make a sit call stick for the weekly build, add it to br/review/calls.csv; changes stay in this browser until you download or copy them.</p>
   <div id="games"></div>
 </main>
+<div id="ovr"><button class="btn" id="ovbtn">Overrides <b id="ovn">0</b></button><div id="ovp" class="hidden"></div></div>
 <footer id="foot"></footer>
 <script>
 const TC={ARI:'#97233F',ATL:'#A71930',BAL:'#241773',BUF:'#00338D',CAR:'#0085CA',CHI:'#0B162A',CIN:'#FB4F14',CLE:'#311D00',DAL:'#003594',DEN:'#FB4F14',DET:'#0076B6',GB:'#203731',HOU:'#03202F',IND:'#002C5F',JAX:'#006778',KC:'#E31837',LAC:'#0080C6',LAR:'#003594',LV:'#000000',MIA:'#008E97',MIN:'#4F2683',NE:'#002244',NO:'#D3BC8D',NYG:'#0B2265',NYJ:'#125740',PHI:'#004C54',PIT:'#FFB612',SEA:'#002244',SF:'#AA0000',TB:'#D50A0A',TEN:'#4B92DB',WAS:'#5A1414'};
@@ -143,7 +153,7 @@ function teamHTML(t){
     const why=W_.kind==='nosheet'?'No ETR sheet: built from last week\'s opportunity and season average.':
       W_.kind?`${W_.vs?'vs ETR Wk'+W_.vs:'vs his older sheets'} ${W_.base.toFixed(1)} → model ${p.proj.toFixed(1)}\n`+['tt','opp','vac','season','call','sheets'].filter(c=>Math.abs(W_[c])>=0.1).map(c=>`${c==='vac'&&W_[c]<0?'teammates back':LB[c]} ${sgn(W_[c])}`).join('\n')+(e.proj!=null?`\nyour edit ${sgn(pj-p.proj)}`:''):'';
     const w=p.last, wc=typeof w==='number'?pcls(w,p.etr[0],.25):'';
-    h+=`<tr class="${i>=6?'xtra':''} ${S.edits[k]?'edrow':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td class="nm" title="${why}"><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
+    h+=`<tr class="${i>=6?'xtra':''} ${S.edits[k]?'edrow':''}" data-k="${k}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td class="nm" title="${why}"><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
     <td class="new ${e.proj!=null?'ed':''}" ${e.proj!=null?`title="Model: ${p.proj.toFixed(1)}. Yours: ${pj.toFixed(1)}"`:''}><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}">${e.proj!=null?`<button class="rst" data-rst="${k}" data-f="proj" title="Reset to model ${p.proj.toFixed(1)}">↺</button><span class="was">model ${p.proj.toFixed(1)}</span>`:''}</td><td class="cmp ${dc}" title="${why}">${dl==null?'':da+' '+sgn(dl)}</td><td class="sitc ${e.sit!=null?'ed':''}" ${e.sit!=null?`title="Model: ${Math.round(p.sit*100)}%"`:''}><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}">${e.sit!=null?`<button class="rst" data-rst="${k}" data-f="sit" title="Reset to model ${Math.round(p.sit*100)}%">↺</button>`:''}</td>
     <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td>${p.etr.map(x=>`<td>${f1(x)}</td>`).join('')}</tr>`});
   h+=`</tbody></table>${t.players.length>6?`<span class="more" data-more>Show ${t.players.length-6} more</span>`:''}</div>`;
@@ -155,7 +165,7 @@ function render(){
   document.querySelectorAll('tr.xtra').forEach(r=>r.classList.toggle('hidden',!all&&!q));
   document.querySelectorAll('[data-more]').forEach(m=>m.classList.toggle('hidden',all||!!q));
   if(q){document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('hidden',!r.dataset.name.includes(q)))}
-  prog()}
+  prog();ovr()}
 function changes(){return {week:D.meta.week,exported:new Date().toISOString(),approved:Object.keys(S.approved).filter(k=>S.approved[k]),
   edits:Object.entries(S.edits).map(([k,v])=>({team:k.split('|')[0],player:k.split('|')[1],...(v.proj!=null?{proj:v.proj}:{}),...(v.sit!=null?{sit_pct:v.sit}:{})}))}}
 document.addEventListener('click',e=>{
@@ -169,6 +179,25 @@ document.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;c
   if(P&&cur!=null&&(f==='proj'?Math.abs(cur-P.proj)<0.05:cur===Math.round(P.sit*100)))delete S.edits[i.dataset.k][f]}
   if(!Object.keys(S.edits[i.dataset.k]).length)delete S.edits[i.dataset.k];save();render()});
 document.getElementById('q').addEventListener('input',render);document.getElementById('all').addEventListener('change',render);
+function ovr(){
+  const E=Object.entries(S.edits), P=k=>{const [tm,nm]=k.split('|');return (D.games.flatMap(g=>g.teams).find(x=>x.team===tm)||{players:[]}).players.find(x=>x.name===nm)};
+  document.getElementById('ovn').textContent=E.length;
+  document.getElementById('ovp').innerHTML=`<div class="h">Your overrides (Week ${D.meta.week})</div>`+(E.length?`<table><tr><th>Team</th><th>Player</th><th>Proj</th><th>Sit %</th></tr>${E.sort().map(([k,v])=>{const p=P(k)||{proj:0,sit:0};
+    return `<tr class="j" data-go="${k}"><td>${k.split('|')[0]}</td><td>${k.split('|')[1]}</td><td>${v.proj!=null?p.proj.toFixed(1)+' → <b>'+v.proj.toFixed(1)+'</b>':''}</td><td>${v.sit!=null?Math.round(p.sit*100)+'% → <b>'+v.sit+'%</b>':''}</td></tr>`}).join('')}</table>`:'<div class="em">No edits yet. Click a Current Proj or Sit % cell to change it.</div>')}
+document.getElementById('ovbtn').onclick=()=>document.getElementById('ovp').classList.toggle('hidden');
+document.getElementById('ovp').addEventListener('click',e=>{const r=e.target.closest('[data-go]');if(!r)return;
+  if(day!=='all'){day='all';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.day==='all'))}
+  document.getElementById('q').value='';render();
+  const row=[...document.querySelectorAll('tr[data-k]')].find(x=>x.dataset.k===r.dataset.go);if(!row)return;
+  row.classList.remove('hidden');row.scrollIntoView({behavior:'smooth',block:'center'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1700)});
+document.getElementById('push').onclick=()=>{
+  const c=changes(), n=c.edits.length, st=new Date(), pad=x=>String(x).padStart(2,'0');
+  const stamp=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}-${pad(st.getHours())}${pad(st.getMinutes())}`;
+  if(!confirm(`Push Week ${c.week} to Battle Royale?\n\nEvery team goes, approved or not, with your ${n} edit${n===1?'':'s'}. GitHub opens with the push file filled in: press "Commit changes" there to send it.\n\nIt goes live once Battle Royale has the Week ${c.week} Sunday draft pool loaded, and a pasted ETR sheet still wins over it.`))return;
+  const body=JSON.stringify({week:c.week,made:st.toISOString(),edits:c.edits},null,1);
+  window.open(`https://github.com/EZ116/nfl-advisor-data/new/main/br/review/push?filename=${encodeURIComponent(`wk${c.week}-${stamp}.json`)}&value=${encodeURIComponent(body)}`,'_blank')};
+function pushStatus(){fetch('push/status.json?'+Date.now()).then(r=>r.ok?r.json():null).then(s=>{if(!s||s.week!==D.meta.week)return;const el=document.getElementById('pst');
+  el.textContent=`Push to BR: ${s.note} (checked ${s.checked})`;el.classList.remove('hidden')}).catch(()=>{});}
 document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
 document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify(changes(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`br_review_wk${D.meta.week}_changes.json`;a.click()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rst]');if(!b)return;const k=b.dataset.rst,f=b.dataset.f;if(S.edits[k]){delete S.edits[k][f];if(!Object.keys(S.edits[k]).length)delete S.edits[k]}save();render()});
@@ -177,6 +206,7 @@ document.getElementById('algo').onclick=()=>{const n=Object.keys(S.edits).length
 document.getElementById('reset').onclick=()=>{if(confirm('Clear your approvals and edits in this browser?')){S={approved:{},edits:{}};save();render()}};
 const wk=new URLSearchParams(location.search).get('wk');
 (wk?Promise.resolve({file:`wk${wk}.json`}):fetch('latest.json',{cache:'no-store'}).then(r=>r.json())).then(l=>fetch(l.file,{cache:'no-store'})).then(r=>r.json()).then(d=>{D=d;
+pushStatus();
   KEY=`br-review-wk${d.meta.week}`; S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');
   document.getElementById('title').textContent=`Battle Royale · Week ${d.meta.week} early projection review`; document.title=`BR Week ${d.meta.week} review`;
   document.getElementById('meta').textContent=`Built ${d.meta.built} · ${d.meta.status} · Lines: ${d.meta.lines}`;

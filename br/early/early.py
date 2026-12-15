@@ -8,7 +8,7 @@ Reads:  br/early/etr/*.csv       ETR sheet history (one final sheet per week)
         nflverse stats, snap counts, play-by-play and schedule (downloaded)
 Writes: br/review/wkNN.json and br/review/latest.json only. Never writes br/input/.
 """
-import argparse, io, json, os, re, shutil, subprocess, sys, unicodedata, urllib.request, warnings
+import hashlib, argparse, io, json, os, re, shutil, subprocess, sys, unicodedata, urllib.request, warnings
 from datetime import datetime, timezone, timedelta
 import numpy as np, pandas as pd
 warnings.filterwarnings('ignore')
@@ -58,6 +58,8 @@ def archive():
         when = datetime.now(ET)
     d = os.path.join(EARLY, 'sheets'); os.makedirs(d, exist_ok=True)
     data = open(src, 'rb').read()
+    st = os.path.join(ROOT, 'br', 'review', 'push', 'status.json')   # a sheet written by Push to BR is our own output, not an ETR sheet
+    if os.path.exists(st) and json.load(open(st)).get('sheet_sha') == hashlib.sha256(data).hexdigest(): return
     old = sorted(os.listdir(d))
     if old and open(os.path.join(d, old[-1]), 'rb').read() == data: return
     out = os.path.join(d, when.strftime('%Y-%m-%dT%H%M') + '.tsv')

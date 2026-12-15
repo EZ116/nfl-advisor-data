@@ -1,0 +1,35 @@
+# Push to BR: when Eric commits a push file from the review page (br/review/push/wkNN-*.json), write that week's reviewed
+# projections and sit calls into Battle Royale's inputs and rebuild it. br/early/push.py holds the guards: it waits until BR's
+# Sunday draft pool is that week's, and it never overwrites a sheet pasted after the push. The timer catches a pool loaded later.
+name: Push to BR
+on:
+  push:
+    branches: [main]
+    paths: ['br/review/push/wk*.json', 'br/data.json', 'br/early/push.py', '.github/workflows/br-push.yml']
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: br-push
+  cancel-in-progress: false
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply the newest push if its week's pool is loaded
+        run: python3 br/early/push.py
+      - name: Commit and rebuild Battle Royale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add br/review/push/status.json br/input/sheet.tsv br/input/build.json
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git -c user.name="br-push" -c user.email="actions@users.noreply.github.com" commit -m "Push to BR: $(python3 -c "import json;print(json.load(open('br/review/push/status.json'))['note'])")"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          if [ -f .br-push-wrote ]; then gh workflow run br-build.yml --ref main && echo "Battle Royale rebuild started"; fi

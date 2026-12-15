@@ -27,3 +27,8 @@ Games without a row use nflverse lines, which can lag FanDuel; the page marks th
 It builds the week after the last finished week, once nflverse has that week's stats. It writes only `br/review/` and `br/early/sheets/`, never `br/input/`, so it does not rebuild Battle Royale.
 
 ETR history: `br/early/etr/` (Weeks 7-14) plus each pasted `sheet.tsv`, archived to `br/early/sheets/`.
+
+## Push to BR
+The review page's **Push to BR** button opens GitHub with a push file filled in (br/review/push/wkNN-<time>.json, holding only your edits and sit %s). Press **Commit changes** there.
+The "Push to BR" Action (br/early/push.py) then writes every team's projections to br/input/sheet.tsv and the sit calls to build.json, and starts the Battle Royale rebuild.
+It waits until BR's loaded Sunday draft pool is that week's (it checks every 2 hours), and a sheet pasted after the push wins. Its state shows on the review page and in br/review/push/status.json.
