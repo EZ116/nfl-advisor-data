@@ -338,7 +338,8 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
     path = os.path.join(REVIEW, f'wk{T}.json')
     if os.path.exists(path):
         try:
-            prev = json.load(open(path)); same = dict(prev, meta=dict(prev['meta'], built=None)) == dict(res, meta=dict(meta, built=None))
+            prev = json.load(open(path)); cur = json.loads(json.dumps(res))
+            same = dict(prev, meta=dict(prev['meta'], built=None)) == dict(cur, meta=dict(cur['meta'], built=None))
         except Exception: same = False
         if same: print(f'Week {T}: no change'); dry = True
     if not dry:
