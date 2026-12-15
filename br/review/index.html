@@ -35,6 +35,8 @@ main{padding:14px 16px;max-width:1500px;margin:0 auto}
 .imp{font-weight:700;font-size:15px}
 .pill{padding:1px 7px;border-radius:10px;font-size:12px;background:#f1f3f6;white-space:nowrap}
 .out{font-size:11px;color:var(--muted);width:100%}
+.why{font-size:12px;color:var(--ink);background:#f3f6fa;border-left:3px solid #4a7fb5;padding:5px 8px;margin:6px 0 4px;line-height:1.35}
+td.cmp[title],td.nm[title]{cursor:help}
 .stale{font-size:11px;padding:1px 6px;border-radius:8px;background:var(--dn1)}.mine{font-size:11px;color:var(--muted)}
 .appr{margin-left:auto}
 .appr.done{background:var(--ok);color:#fff;border-color:var(--ok)}
@@ -109,16 +111,19 @@ function teamHTML(t){
   <span class="pill ${cls(d14)}">vs Wk${PW} ${t.implied_prev==null?'bye':t.implied_prev.toFixed(1)+' '+arw(d14)+' '+sgn(d14)}</span>
   <span class="pill ${cls(ds)}">vs season ${t.season.toFixed(1)} ${arw(ds)} ${sgn(ds)}</span>
   ${t.players.some(p=>S.edits[t.team+'|'+p.name])?`<button class="btn algo" data-algo="${t.team}" title="Put this team's edits back to the model">Reset to algo</button>`:''}<button class="btn appr ${ap?'done':''}" data-appr="${t.team}">${ap?'Approved':'Approve'}</button>
-  ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}${t.missed&&t.missed.length?`<span class="out">Missed Wk${PW}, not in table: ${t.missed.map(m=>`${m.name} ${m.pos} (${m.ppg} ppg, last Wk${m.last})`).join(', ')}</span>`:''}</div>
+  ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}${t.missed&&t.missed.length?`<span class="out">Missed Wk${PW}, not in table: ${t.missed.map(m=>`${m.name} ${m.pos} (${m.ppg} ppg, last Wk${m.last})`).join(', ')}</span>`:''}</div>${t.why?`<div class="why">${t.why}</div>`:''}
   <table><thead><tr><th>Player</th><th>Current Proj</th><th title="Current Proj minus last week's ETR projection">vs Wk${EC[0]} proj</th><th>Sit %</th><th>Season</th><th>Wk${PW} actual</th>${EC.map(w=>`<th>ETR ${w}</th>`).join('')}</tr></thead><tbody>`;
   t.players.forEach((p,i)=>{
     const k=t.team+'|'+p.name, e=S.edits[k]||{}, pj=e.proj!=null?e.proj:p.proj, st=e.sit!=null?e.sit:Math.round(p.sit*100);
     const etr=p.etr.filter(x=>x!=null), ea=etr.length?etr.reduce((a,b)=>a+b)/etr.length:null;
     const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'');
     const lp=p.etr[0], dl=(lp==null||pj==null)?null:pj-lp, dc=dl==null?'':(Math.abs(dl)<1?'':(dl>0?(dl>=3?'u2':'u1'):(dl<=-3?'d2':'d1'))), da=dl==null?'':(Math.abs(dl)<1?'=':(dl>0?(dl>=3?'▲▲':'▲'):(dl<=-3?'▼▼':'▼')));
+    const W_=p.why||{}, LB={tt:'team total',opp:"last week's opportunity",vac:'vacated work',season:'season average',call:'your sit/share call',sheets:`Wk${EC[1]||EC[0]} sheet blend`};
+    const why=W_.kind==='nosheet'?'No ETR sheet: built from last week\'s opportunity and season average.':
+      W_.kind?`${W_.vs?'vs ETR Wk'+W_.vs:'vs his older sheets'} ${W_.base.toFixed(1)} → model ${p.proj.toFixed(1)}\n`+['tt','opp','vac','season','call','sheets'].filter(c=>Math.abs(W_[c])>=0.1).map(c=>`${c==='vac'&&W_[c]<0?'teammates back':LB[c]} ${sgn(W_[c])}`).join('\n')+(e.proj!=null?`\nyour edit ${sgn(pj-p.proj)}`:''):'';
     const w=p.last, wc=typeof w==='number'?pcls(w,p.etr[0],.25):'';
-    h+=`<tr class="${i>=6?'xtra':''} ${S.edits[k]?'edrow':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
-    <td class="new ${e.proj!=null?'ed':''}" ${e.proj!=null?`title="Model: ${p.proj.toFixed(1)}. Yours: ${pj.toFixed(1)}"`:''}><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}">${e.proj!=null?`<button class="rst" data-rst="${k}" data-f="proj" title="Reset to model ${p.proj.toFixed(1)}">↺</button><span class="was">model ${p.proj.toFixed(1)}</span>`:''}</td><td class="cmp ${dc}">${dl==null?'':da+' '+sgn(dl)}</td><td class="sitc ${e.sit!=null?'ed':''}" ${e.sit!=null?`title="Model: ${Math.round(p.sit*100)}%"`:''}><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}">${e.sit!=null?`<button class="rst" data-rst="${k}" data-f="sit" title="Reset to model ${Math.round(p.sit*100)}%">↺</button>`:''}</td>
+    h+=`<tr class="${i>=6?'xtra':''} ${S.edits[k]?'edrow':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td class="nm" title="${why}"><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
+    <td class="new ${e.proj!=null?'ed':''}" ${e.proj!=null?`title="Model: ${p.proj.toFixed(1)}. Yours: ${pj.toFixed(1)}"`:''}><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}">${e.proj!=null?`<button class="rst" data-rst="${k}" data-f="proj" title="Reset to model ${p.proj.toFixed(1)}">↺</button><span class="was">model ${p.proj.toFixed(1)}</span>`:''}</td><td class="cmp ${dc}" title="${why}">${dl==null?'':da+' '+sgn(dl)}</td><td class="sitc ${e.sit!=null?'ed':''}" ${e.sit!=null?`title="Model: ${Math.round(p.sit*100)}%"`:''}><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}">${e.sit!=null?`<button class="rst" data-rst="${k}" data-f="sit" title="Reset to model ${Math.round(p.sit*100)}%">↺</button>`:''}</td>
     <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td>${p.etr.map(x=>`<td>${f1(x)}</td>`).join('')}</tr>`});
   h+=`</tbody></table>${t.players.length>6?`<span class="more" data-more>Show ${t.players.length-6} more</span>`:''}</div>`;
   return h}

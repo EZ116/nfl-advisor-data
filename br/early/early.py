@@ -241,12 +241,14 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
                  if (k, w) in P and TM[(k, w)] == team and (team, w) in TT]
         if not parts: continue
         old = sum(a * b for a, b in parts) / sum(a for a, _ in parts)
+        raw = [(a, P[(k, w)]) for a, w in zip((.81, .19), tw) if (k, w) in P and TM[(k, w)] == team and (team, w) in TT]
+        old_raw = sum(a * b for a, b in raw) / sum(a for a, _ in raw)
         xl = XF.get((k, prevw), XF.get((k, prevw - 1), np.nan))
         c = CALL.get(k, {})
         sit = c.get('sit', 0.0)
         auto_out = (team in played_prev) and not played(k, team) and k not in CALL
         if auto_out: sit = 1.0
-        out.append(dict(key=k, name=NM[k], pos=pos, team=team, old=old, x=xl, sit=sit, ret=False, fb=False, auto_out=auto_out))
+        out.append(dict(key=k, name=NM[k], pos=pos, team=team, old=old, old_raw=old_raw, x=xl, sit=sit, ret=False, fb=False, auto_out=auto_out))
     have = {r['key'] for r in out}
     # called back: on the calls file, not on the team's latest sheet
     for k, c in CALL.items():
@@ -254,7 +256,7 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
         ws = sorted([w for (kk, w), tm in TM.items() if kk == k and tm == c['team'] and (c['team'], w) in TT], reverse=True)[:3]
         if not ws or c['team'] not in teams: print('call not matched:', k, c['team']); continue
         pos = PS[k]; v = [P[(k, w)] * rat(TT[(c['team'], T)] / TT[(c['team'], w)]) ** PW[pos] for w in ws]
-        out.append(dict(key=k, name=NM[k], pos=pos, team=c['team'], old=float(np.mean(v)), x=np.nan, sit=c['sit'], ret=True, fb=False, auto_out=False))
+        out.append(dict(key=k, name=NM[k], pos=pos, team=c['team'], old=float(np.mean(v)), old_raw=float(np.mean([P[(k, w)] for w in ws])), x=np.nan, sit=c['sit'], ret=True, fb=False, auto_out=False))
         have.add(k)
     # no sheet: real work in the team's last game
     lastg = s.groupby('team').week.max().to_dict()
@@ -263,7 +265,7 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
         if (x.pos == 'QB' and x.attempts >= 15) or (x.pos != 'QB' and x.xfp >= 6):
             y = ytd(x.key, T); y = x.xfp if y != y else y
             c = CALL.get(x.key, {})
-            out.append(dict(key=x.key, name=x.player_display_name, pos=x.pos, team=x.team, old=float(np.dot([x.xfp, y, 1], FB[x.pos])),
+            out.append(dict(key=x.key, name=x.player_display_name, pos=x.pos, team=x.team, old=float(np.dot([x.xfp, y, 1], FB[x.pos])), old_raw=np.nan,
                             x=x.xfp, sit=c.get('sit', 0.0), ret=False, fb=True, auto_out=False)); have.add(x.key)
     W = pd.DataFrame(out)
     W['ytd'] = [ytd(k, T) for k in W.key]
@@ -277,6 +279,7 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
             if not r.ret and not r.fb and r.sit < 1 and stay > 0: W.loc[i, 'vac'] = (gone(i) - back(i)) * r.old / stay
     W['xf'] = W.x.fillna(W.old); W['yf'] = W.ytd.fillna(W.old)
     W['proj'] = [r.old if r.fb else max(0.0, float(np.dot([r.old, r.xf, r.vac, r.yf, 1], CB[r.pos]))) for _, r in W.iterrows()]
+    W['proj0'] = W.proj
     OUT = W[W.sit >= 1]; W = W[W.sit < 1].copy()
     for k, c in CALL.items():                                         # share of the position group
         if c['share'] is None or k not in set(W.key): continue
@@ -306,6 +309,41 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
         h, m = map(int, r.gametime.split(':')); return f"{r.weekday} {(h - 1) % 12 + 1}:{m:02d} {'PM' if h >= 12 else 'AM'}"
     # missed last week: season regulars who didn't play prevw and aren't in the table
     sa = real.groupby(['key', 'team']).agg(ppg=('dk', 'mean'), gp=('dk', 'size'), last=('week', 'max'), name=('player_display_name', 'last'), pos=('pos', 'last')).reset_index()
+    lastw = cols[0]
+    def why(x):
+        lp = EP.get((x.key, lastw))
+        if x.fb: return dict(kind='nosheet')
+        cb = CB[x.pos]; xf = x.x if x.x == x.x else x.old; yf = x.ytd if x.ytd == x.ytd else x.old
+        d = dict(tt=(cb[0] + cb[1] + cb[3]) * (x.old - x.old_raw), opp=cb[1] * (xf - x.old), vac=cb[2] * x.vac, season=cb[3] * (yf - x.old),
+                 call=x.proj - x.proj0)
+        base = x.old_raw if lp is None or lp != lp else lp
+        d['sheets'] = x.proj - base - sum(d.values())          # sheet blend vs last sheet, plus the fit's own shrink
+        d = {k: round(float(v), 1) for k, v in d.items()}
+        d.update(kind='back' if x.ret else 'sheet', base=round(float(base), 1), vs=int(lastw) if lp == lp and lp is not None else None)
+        return d
+    LBL = dict(tt='team total', opp="last week's opportunity", vac='vacated work', season='season average', call='your call', sheets=f'Wk{int(cols[1]) if len(cols) > 1 else int(lastw)} sheet blend')
+    SUF = {'jr', 'jr.', 'sr', 'sr.', 'ii', 'iii', 'iv', 'v'}
+    def short(n):
+        w = [x for x in n.split(' ') if x.lower() not in SUF]
+        return w[-1] if len(w) > 1 else n
+    def team_note(t, d, ttd):
+        lines = []
+        if ttd is not None and abs(ttd) >= 0.5:
+            lines.append(f"Implied {TT[(t, prevw)]:.1f} → {TT[(t, T)]:.1f} ({ttd:+.1f}) moves the group {'up' if ttd > 0 else 'down'}.")
+        mv = []
+        for x in d.head(8).itertuples():
+            w = x.why
+            if w.get('kind') != 'sheet' or w.get('vs') is None: continue
+            tot = x.proj - w['base']
+            if abs(tot) < 1: continue
+            k = max(('opp', 'vac', 'season', 'call', 'tt', 'sheets'), key=lambda c: w[c] * (1 if tot > 0 else -1))
+            lb = ('teammates back' if w[k] < 0 else 'vacated work') if k == 'vac' else LBL[k]
+            mv.append((abs(tot), f"{short(x.name)} {tot:+.1f} ({lb} {w[k]:+.1f})"))
+        if mv: lines.append('Biggest moves: ' + ', '.join(m for _, m in sorted(mv, reverse=True)[:3]) + '.')
+        bk = [x.name for x in d.itertuples() if x.ret]
+        if bk: lines.append('Back: ' + ', '.join(bk) + ' (no Wk' + str(int(lastw)) + ' sheet; uses his older sheets).')
+        return ' '.join(lines)
+    W['why'] = [why(x) for x in W.itertuples()]
     games = []; stale = 0
     for r in gT.itertuples():
         a, h = r.away_team, r.home_team; tot = TT[(a, T)] + TT[(h, T)]; sp = TT[(a, T)] - TT[(h, T)]   # >0: away favored
@@ -319,10 +357,11 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
             if t not in played_prev: ms = ms.iloc[0:0]
             miss_ = [dict(name=m.name, pos=m.pos, ppg=round(m.ppg, 1), last=int(m.last)) for m in ms.sort_values('ppg', ascending=False).itertuples()]
             pl = [dict(name=x.name, pos=x.pos, proj=num(x.proj), ceil=num(x.ceil), sit=round(float(x.sit), 2), back=bool(x.ret), nosheet=bool(x.fb),
-                       season=num(x.ytd), last=actual(x.key, t), etr=[num(EP.get((x.key, w))) for w in cols]) for x in d.itertuples()]
+                       season=num(x.ytd), last=actual(x.key, t), etr=[num(EP.get((x.key, w))) for w in cols], why=x.why) for x in d.itertuples()]
             gm['teams'].append(dict(team=t, spread=round(TT[(a if t == h else h, T)] - TT[(t, T)], 1),
                                     implied=round(TT[(t, T)], 1), implied_prev=num(TT.get((t, prevw))) if t in played_prev else None,
-                                    season=num(PPG.get(t)), out=outn, missed=miss_, players=pl))
+                                    season=num(PPG.get(t)), out=outn, missed=miss_, players=pl,
+                                    why=team_note(t, d, (TT[(t, T)] - TT[(t, prevw)]) if t in played_prev and (t, prevw) in TT else None)))
         games.append(gm)
     miss12 = [w for w in range(min(ew), T) if w not in ew]
     meta = dict(week=T, prev=prevw, built=datetime.now(ET).strftime('%Y-%m-%d %H:%M ET'), status='draft for review',
