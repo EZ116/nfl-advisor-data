@@ -40,4 +40,5 @@ jobs:
           git config user.email "br-build@users.noreply.github.com"
           git add br/g
           git commit -m "Battle Royale per-slate data rebuilt" || exit 0
-          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && exit 0; sleep $((i*7)); done; exit 1
+          # two rebuilds of the same slate can finish close together: this run's files win (-X theirs keeps the commit being replayed); a failed rebase is aborted before the retry
+          for i in 1 2 3 4 5; do if git pull --rebase -X theirs origin main && git push origin main; then exit 0; fi; git rebase --abort 2>/dev/null || true; sleep $((i*7)); done; exit 1
