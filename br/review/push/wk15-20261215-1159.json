@@ -1,0 +1,88 @@
+{
+ "week": 15,
+ "made": "2026-12-15T16:59:43.325Z",
+ "edits": [
+  {
+   "team": "SEA",
+   "player": "AJ Barner",
+   "proj": 8
+  },
+  {
+   "team": "CHI",
+   "player": "D'Andre Swift",
+   "proj": 14.8,
+   "sit_pct": 35
+  },
+  {
+   "team": "CHI",
+   "player": "Kyle Monangai",
+   "proj": 13
+  },
+  {
+   "team": "CHI",
+   "player": "Sam Roush",
+   "proj": 5.5
+  },
+  {
+   "team": "BUF",
+   "player": "DJ Moore",
+   "proj": 14
+  },
+  {
+   "team": "BUF",
+   "player": "Khalil Shakir",
+   "proj": 11.5
+  },
+  {
+   "team": "DET",
+   "player": "Jahmyr Gibbs",
+   "proj": 27,
+   "sit_pct": 5
+  },
+  {
+   "team": "DET",
+   "player": "Jameson Williams",
+   "proj": 13
+  },
+  {
+   "team": "MIN",
+   "player": "Justin Jefferson",
+   "proj": 21.5
+  },
+  {
+   "team": "MIN",
+   "player": "Kirk Cousins",
+   "proj": 18.5
+  },
+  {
+   "team": "NE",
+   "player": "Tommy DeVito",
+   "sit_pct": 50
+  },
+  {
+   "team": "NE",
+   "player": "Romeo Doubs",
+   "proj": 8
+  },
+  {
+   "team": "NE",
+   "player": "Mack Hollins",
+   "proj": 8
+  },
+  {
+   "team": "KC",
+   "player": "Emmett Johnson",
+   "proj": 7.5
+  },
+  {
+   "team": "KC",
+   "player": "Josh Downs",
+   "proj": 13
+  },
+  {
+   "team": "KC",
+   "player": "Cyrus Allen",
+   "proj": 6
+  }
+ ]
+}
