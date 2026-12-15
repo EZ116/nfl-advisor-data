@@ -1,16 +1,23 @@
 {
  "meta": {
   "week": 15,
-  "built": "2026-12-15",
+  "prev": 14,
+  "built": "2026-12-15 10:22 ET",
   "status": "draft for review",
-  "lines": "FanDuel via VegasInsider (Dec 14-15); JAX/HOU spread set to HOU -3.5 by Eric",
-  "method": "Last 2 ETR sheets scaled by team total change, blended with last week's opportunity, vacated work and season average (fit per position on Weeks 8-14, miss vs later ETR 1.26).",
+  "lines": "All lines from your lines.csv.",
+  "stale_lines": 0,
+  "method": "Last 2 ETR sheets scaled by team total change, blended with last week's opportunity, vacated work and season average. Fit per position on 716 player-weeks (Weeks 8-14); miss vs the later ETR sheet 1.27 pts, leave-one-week-out.",
   "etr_cols": [
    14,
    13,
    11
   ],
-  "note": "No ETR Week 12 sheet exists, so the third ETR column is Week 11. JAX/PIT Week 14 uses the DK Monday Showdown projections."
+  "note": "No ETR sheet on file for Week 12. Sit calls from calls.csv: 26.",
+  "sheets": {
+   "14": "etr/2026-12-13.csv",
+   "13": "etr/2026-12-06.csv",
+   "11": "etr/2026-11-22.csv"
+  }
  },
  "games": [
   {
@@ -20,28 +27,34 @@
    "total": 49.5,
    "fav": "SF",
    "spread": 11.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "SF",
      "spread": -11.5,
      "implied": 30.5,
-     "implied14": 25.5,
+     "implied_prev": 25.5,
      "season": 30.5,
-     "out": [],
+     "out": [
+      "Luke Farrell"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "Brock Purdy",
        "pos": "QB",
-       "proj": 23.5,
-       "ceil": 35.7,
+       "proj": 23.4,
+       "ceil": 35.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 23.7,
-       "wk14": 19.5,
-       "etr14": 20.8,
-       "etr13": 21.6,
-       "etr11": null
+       "last": 19.5,
+       "etr": [
+        20.8,
+        21.6,
+        null
+       ]
       },
       {
        "name": "Christian McCaffrey",
@@ -52,24 +65,28 @@
        "back": false,
        "nosheet": false,
        "season": 22.2,
-       "wk14": 13.6,
-       "etr14": 20.2,
-       "etr13": 22.4,
-       "etr11": null
+       "last": 13.6,
+       "etr": [
+        20.2,
+        22.4,
+        null
+       ]
       },
       {
        "name": "Mike Evans",
        "pos": "WR",
        "proj": 14.2,
-       "ceil": 27.6,
+       "ceil": 27.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 13.6,
-       "wk14": 2.8,
-       "etr14": 14.2,
-       "etr13": 16.0,
-       "etr11": null
+       "last": 2.8,
+       "etr": [
+        14.2,
+        16.0,
+        null
+       ]
       },
       {
        "name": "George Kittle",
@@ -80,10 +97,12 @@
        "back": false,
        "nosheet": false,
        "season": 14.3,
-       "wk14": 11.0,
-       "etr14": 12.2,
-       "etr13": 14.3,
-       "etr11": null
+       "last": 11.0,
+       "etr": [
+        12.2,
+        14.3,
+        null
+       ]
       },
       {
        "name": "Deebo Samuel Sr.",
@@ -94,10 +113,12 @@
        "back": false,
        "nosheet": false,
        "season": 14.0,
-       "wk14": 14.2,
-       "etr14": 8.9,
-       "etr13": null,
-       "etr11": null
+       "last": 14.2,
+       "etr": [
+        8.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Keenan Allen",
@@ -108,52 +129,60 @@
        "back": false,
        "nosheet": false,
        "season": 10.1,
-       "wk14": 5.9,
-       "etr14": 8.6,
-       "etr13": 9.0,
-       "etr11": null
+       "last": 5.9,
+       "etr": [
+        8.6,
+        9.0,
+        null
+       ]
       },
       {
        "name": "Kaelon Black",
        "pos": "RB",
-       "proj": 5.7,
-       "ceil": 13.5,
+       "proj": 5.6,
+       "ceil": 13.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.7,
-       "wk14": 13.0,
-       "etr14": 4.1,
-       "etr13": 6.5,
-       "etr11": null
+       "last": 13.0,
+       "etr": [
+        4.1,
+        6.5,
+        null
+       ]
       },
       {
        "name": "Jordan Watkins",
        "pos": "WR",
-       "proj": 4.4,
-       "ceil": 12.8,
+       "proj": 4.3,
+       "ceil": 12.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.9,
-       "wk14": 0.0,
-       "etr14": 3.0,
-       "etr13": 5.7,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        3.0,
+        5.7,
+        null
+       ]
       },
       {
        "name": "Kyle Juszczyk",
        "pos": "RB",
-       "proj": 2.8,
-       "ceil": 8.8,
+       "proj": 2.7,
+       "ceil": 8.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": null,
-       "wk14": 9.1,
-       "etr14": 1.9,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.9,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -161,93 +190,115 @@
      "team": "LAC",
      "spread": 11.5,
      "implied": 19.0,
-     "implied14": 20.2,
+     "implied_prev": 20.2,
      "season": 17.8,
-     "out": [],
+     "out": [
+      "Tre' Harris"
+     ],
+     "missed": [
+      {
+       "name": "Kimani Vidal",
+       "pos": "RB",
+       "ppg": 6.2,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Justin Herbert",
        "pos": "QB",
-       "proj": 16.2,
-       "ceil": 24.9,
+       "proj": 16.1,
+       "ceil": 24.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 14.4,
-       "wk14": 33.6,
-       "etr14": 17.2,
-       "etr13": 14.3,
-       "etr11": 17.2
-      },
-      {
-       "name": "Omarion Hampton",
-       "pos": "RB",
-       "proj": 13.5,
-       "ceil": 24.5,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 10.9,
-       "wk14": 12.9,
-       "etr14": 14.4,
-       "etr13": 13.5,
-       "etr11": 14.0
+       "last": 33.6,
+       "etr": [
+        17.2,
+        14.3,
+        17.2
+       ]
       },
       {
        "name": "Ladd McConkey",
        "pos": "WR",
        "proj": 13.4,
-       "ceil": 25.0,
+       "ceil": 25.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.6,
-       "wk14": 18.0,
-       "etr14": 14.1,
-       "etr13": 10.7,
-       "etr11": 9.0
+       "last": 18.0,
+       "etr": [
+        14.1,
+        10.7,
+        9.0
+       ]
+      },
+      {
+       "name": "Omarion Hampton",
+       "pos": "RB",
+       "proj": 13.4,
+       "ceil": 24.3,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 10.9,
+       "last": 12.9,
+       "etr": [
+        14.4,
+        13.5,
+        14.0
+       ]
       },
       {
        "name": "Quentin Johnston",
        "pos": "WR",
        "proj": 7.2,
-       "ceil": 16.8,
+       "ceil": 16.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.0,
-       "wk14": 27.6,
-       "etr14": 5.9,
-       "etr13": 5.3,
-       "etr11": 6.3
+       "last": 27.6,
+       "etr": [
+        5.9,
+        5.3,
+        6.3
+       ]
       },
       {
        "name": "David Njoku",
        "pos": "TE",
-       "proj": 6.0,
-       "ceil": 12.8,
+       "proj": 5.9,
+       "ceil": 12.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.0,
-       "wk14": 4.4,
-       "etr14": 6.4,
-       "etr13": 3.4,
-       "etr11": 3.7
+       "last": 4.4,
+       "etr": [
+        6.4,
+        3.4,
+        3.7
+       ]
       },
       {
        "name": "Keaton Mitchell",
        "pos": "RB",
-       "proj": 5.5,
-       "ceil": 11.5,
+       "proj": 5.4,
+       "ceil": 11.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.6,
-       "wk14": 0.0,
-       "etr14": 6.5,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        6.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Charlie Kolar",
@@ -258,38 +309,44 @@
        "back": false,
        "nosheet": false,
        "season": 3.1,
-       "wk14": 1.8,
-       "etr14": 3.5,
-       "etr13": 3.9,
-       "etr11": 5.2
+       "last": 1.8,
+       "etr": [
+        3.5,
+        3.9,
+        5.2
+       ]
       },
       {
        "name": "Oronde Gadsden II",
        "pos": "TE",
-       "proj": 3.1,
-       "ceil": 9.9,
+       "proj": 3.0,
+       "ceil": 9.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.5,
-       "wk14": 10.3,
-       "etr14": 1.6,
-       "etr13": 3.3,
-       "etr11": 3.6
+       "last": 10.3,
+       "etr": [
+        1.6,
+        3.3,
+        3.6
+       ]
       },
       {
        "name": "Derius Davis",
        "pos": "WR",
-       "proj": 1.3,
-       "ceil": 4.9,
+       "proj": 1.2,
+       "ceil": 4.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
-       "season": 1.0,
-       "wk14": 2.4,
-       "etr14": 1.0,
-       "etr13": null,
-       "etr11": null
+       "season": 1.1,
+       "last": 2.4,
+       "etr": [
+        1.0,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -302,42 +359,55 @@
    "total": 39.5,
    "fav": "SEA",
    "spread": 10.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "SEA",
      "spread": -10.5,
      "implied": 25.0,
-     "implied14": 24.5,
+     "implied_prev": 24.5,
      "season": 24.2,
      "out": [],
+     "missed": [
+      {
+       "name": "Jadarian Price",
+       "pos": "RB",
+       "ppg": 7.0,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Jaxon Smith-Njigba",
        "pos": "WR",
        "proj": 23.1,
-       "ceil": 38.6,
+       "ceil": 38.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 28.3,
-       "wk14": 45.1,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 45.1,
+       "etr": [
+        22.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Zach Charbonnet",
        "pos": "RB",
-       "proj": 17.2,
-       "ceil": 29.8,
+       "proj": 17.1,
+       "ceil": 29.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 13.6,
-       "wk14": 16.9,
-       "etr14": 18.1,
-       "etr13": null,
-       "etr11": null
+       "last": 16.9,
+       "etr": [
+        18.1,
+        null,
+        null
+       ]
       },
       {
        "name": "Sam Darnold",
@@ -348,108 +418,124 @@
        "back": false,
        "nosheet": false,
        "season": 18.8,
-       "wk14": 29.4,
-       "etr14": 15.5,
-       "etr13": null,
-       "etr11": null
+       "last": 29.4,
+       "etr": [
+        15.5,
+        null,
+        null
+       ]
       },
       {
        "name": "AJ Barner",
        "pos": "TE",
-       "proj": 7.4,
-       "ceil": 14.9,
+       "proj": 7.3,
+       "ceil": 14.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.1,
-       "wk14": 2.0,
-       "etr14": 8.5,
-       "etr13": null,
-       "etr11": null
+       "last": 2.0,
+       "etr": [
+        8.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Emanuel Wilson",
        "pos": "RB",
-       "proj": 7.3,
-       "ceil": 16.5,
+       "proj": 7.2,
+       "ceil": 16.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 10.8,
-       "wk14": 7.2,
-       "etr14": 4.9,
-       "etr13": null,
-       "etr11": null
+       "last": 7.2,
+       "etr": [
+        4.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Cooper Kupp",
        "pos": "WR",
-       "proj": 6.1,
-       "ceil": 13.8,
+       "proj": 6.0,
+       "ceil": 13.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.0,
-       "wk14": 7.2,
-       "etr14": 6.0,
-       "etr13": null,
-       "etr11": null
+       "last": 7.2,
+       "etr": [
+        6.0,
+        null,
+        null
+       ]
       },
       {
        "name": "Rashid Shaheed",
        "pos": "WR",
-       "proj": 5.6,
-       "ceil": 12.6,
+       "proj": 5.5,
+       "ceil": 12.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.8,
-       "wk14": 3.7,
-       "etr14": 6.2,
-       "etr13": null,
-       "etr11": null
+       "last": 3.7,
+       "etr": [
+        6.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Tory Horton",
        "pos": "WR",
-       "proj": 2.8,
-       "ceil": 8.8,
+       "proj": 2.7,
+       "ceil": 8.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.2,
-       "wk14": 0.0,
-       "etr14": 2.2,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        2.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Eric Saubert",
        "pos": "TE",
-       "proj": 1.7,
-       "ceil": 6.0,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 1.3,
-       "wk14": 2.0,
-       "etr14": 1.2,
-       "etr13": null,
-       "etr11": null
-      },
-      {
-       "name": "Velus Jones Jr.",
-       "pos": "RB",
-       "proj": 1.7,
+       "proj": 1.6,
        "ceil": 5.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "season": 1.3,
+       "last": 2.0,
+       "etr": [
+        1.2,
+        null,
+        null
+       ]
+      },
+      {
+       "name": "Velus Jones Jr.",
+       "pos": "RB",
+       "proj": 1.6,
+       "ceil": 5.4,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
        "season": 1.1,
-       "wk14": -0.1,
-       "etr14": 1.1,
-       "etr13": null,
-       "etr11": null
+       "last": -0.1,
+       "etr": [
+        1.1,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -457,23 +543,33 @@
      "team": "PHI",
      "spread": 10.5,
      "implied": 14.5,
-     "implied14": 22.2,
+     "implied_prev": 22.2,
      "season": 18.8,
      "out": [],
+     "missed": [
+      {
+       "name": "Dallas Goedert",
+       "pos": "TE",
+       "ppg": 9.0,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "DeVonta Smith",
        "pos": "WR",
-       "proj": 14.9,
-       "ceil": 26.6,
+       "proj": 14.8,
+       "ceil": 26.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 17.9,
-       "wk14": 0.0,
-       "etr14": 17.8,
-       "etr13": 16.4,
-       "etr11": 14.1
+       "last": 0.0,
+       "etr": [
+        17.8,
+        16.4,
+        14.1
+       ]
       },
       {
        "name": "Joe Milton III",
@@ -484,38 +580,44 @@
        "back": false,
        "nosheet": false,
        "season": 14.0,
-       "wk14": 3.0,
-       "etr14": 17.5,
-       "etr13": 18.3,
-       "etr11": 15.5
+       "last": 3.0,
+       "etr": [
+        17.5,
+        18.3,
+        15.5
+       ]
       },
       {
        "name": "Saquon Barkley",
        "pos": "RB",
-       "proj": 9.5,
-       "ceil": 18.4,
+       "proj": 9.4,
+       "ceil": 18.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.6,
-       "wk14": 6.1,
-       "etr14": 11.9,
-       "etr13": 12.0,
-       "etr11": 13.2
+       "last": 6.1,
+       "etr": [
+        11.9,
+        12.0,
+        13.2
+       ]
       },
       {
        "name": "Makai Lemon",
        "pos": "WR",
        "proj": 7.7,
-       "ceil": 15.5,
+       "ceil": 15.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.1,
-       "wk14": 8.7,
-       "etr14": 8.5,
-       "etr13": 10.0,
-       "etr11": 7.8
+       "last": 8.7,
+       "etr": [
+        8.5,
+        10.0,
+        7.8
+       ]
       },
       {
        "name": "Darius Cooper",
@@ -526,94 +628,108 @@
        "back": false,
        "nosheet": false,
        "season": 6.3,
-       "wk14": 2.2,
-       "etr14": 7.6,
-       "etr13": 6.8,
-       "etr11": 5.3
-      },
-      {
-       "name": "Tank Bigsby",
-       "pos": "RB",
-       "proj": 3.5,
-       "ceil": 8.7,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 3.7,
-       "wk14": 0.5,
-       "etr14": 3.3,
-       "etr13": null,
-       "etr11": null
+       "last": 2.2,
+       "etr": [
+        7.6,
+        6.8,
+        5.3
+       ]
       },
       {
        "name": "Zach Ertz",
        "pos": "TE",
        "proj": 3.4,
-       "ceil": 10.1,
+       "ceil": 10.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.6,
-       "wk14": 8.0,
-       "etr14": 2.3,
-       "etr13": 4.1,
-       "etr11": null
+       "last": 8.0,
+       "etr": [
+        2.3,
+        4.1,
+        null
+       ]
       },
       {
        "name": "Eli Stowers",
        "pos": "TE",
        "proj": 3.4,
-       "ceil": 8.0,
+       "ceil": 7.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.6,
-       "wk14": 0.0,
-       "etr14": 4.4,
-       "etr13": 2.6,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        4.4,
+        2.6,
+        null
+       ]
+      },
+      {
+       "name": "Tank Bigsby",
+       "pos": "RB",
+       "proj": 3.3,
+       "ceil": 8.3,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 3.7,
+       "last": 0.5,
+       "etr": [
+        3.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Will Shipley",
        "pos": "RB",
-       "proj": 3.3,
-       "ceil": 8.0,
+       "proj": 3.1,
+       "ceil": 7.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.2,
-       "wk14": 0.0,
-       "etr14": 3.9,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        3.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Elijah Moore",
        "pos": "WR",
-       "proj": 1.9,
-       "ceil": 6.7,
+       "proj": 1.8,
+       "ceil": 6.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.0,
-       "wk14": 0.6,
-       "etr14": 1.4,
-       "etr13": 2.4,
-       "etr11": null
+       "last": 0.6,
+       "etr": [
+        1.4,
+        2.4,
+        null
+       ]
       },
       {
        "name": "Grant Calcaterra",
        "pos": "TE",
-       "proj": 1.4,
-       "ceil": 4.8,
+       "proj": 1.3,
+       "ceil": 4.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 0.5,
-       "wk14": 1.6,
-       "etr14": 1.2,
-       "etr13": null,
-       "etr11": null
+       "last": 1.6,
+       "etr": [
+        1.2,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -626,128 +742,157 @@
    "total": 56.5,
    "fav": "BUF",
    "spread": 2.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "CHI",
      "spread": 2.5,
      "implied": 27.0,
-     "implied14": 28.0,
+     "implied_prev": 28.0,
      "season": 27.5,
      "out": [
-      "Stephen Carlson"
+      "Jahdae Walker",
+      "Qadir Ismail",
+      "Roschon Johnson",
+      "Stephen Carlson",
+      "Zavion Thomas"
+     ],
+     "missed": [
+      {
+       "name": "Colston Loveland",
+       "pos": "TE",
+       "ppg": 8.8,
+       "last": 12
+      }
      ],
      "players": [
       {
        "name": "Caleb Williams",
        "pos": "QB",
-       "proj": 18.8,
-       "ceil": 28.6,
+       "proj": 18.9,
+       "ceil": 28.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 20.4,
-       "wk14": 17.9,
-       "etr14": 19.0,
-       "etr13": 17.4,
-       "etr11": 21.2
+       "last": 17.9,
+       "etr": [
+        19.0,
+        17.4,
+        21.2
+       ]
       },
       {
        "name": "D'Andre Swift",
        "pos": "RB",
        "proj": 15.9,
-       "ceil": 37.2,
+       "ceil": 37.1,
        "sit": 0.0,
        "back": true,
        "nosheet": false,
        "season": 17.0,
-       "wk14": "DNP",
-       "etr14": null,
-       "etr13": 13.6,
-       "etr11": 16.1
+       "last": "DNP",
+       "etr": [
+        null,
+        13.6,
+        16.1
+       ]
       },
       {
        "name": "Luther Burden III",
        "pos": "WR",
-       "proj": 14.6,
-       "ceil": 27.0,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 13.4,
-       "wk14": 14.1,
-       "etr14": 14.3,
-       "etr13": 14.1,
-       "etr11": 15.7
-      },
-      {
-       "name": "Rome Odunze",
-       "pos": "WR",
-       "proj": 13.5,
+       "proj": 14.5,
        "ceil": 26.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "season": 13.4,
+       "last": 14.1,
+       "etr": [
+        14.3,
+        14.1,
+        15.7
+       ]
+      },
+      {
+       "name": "Rome Odunze",
+       "pos": "WR",
+       "proj": 13.4,
+       "ceil": 26.6,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
        "season": 12.9,
-       "wk14": 10.3,
-       "etr14": 12.9,
-       "etr13": 10.7,
-       "etr11": 11.0
+       "last": 10.3,
+       "etr": [
+        12.9,
+        10.7,
+        11.0
+       ]
       },
       {
        "name": "Kyle Monangai",
        "pos": "RB",
-       "proj": 13.2,
-       "ceil": 23.3,
+       "proj": 11.7,
+       "ceil": 20.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 13.4,
-       "wk14": 16.2,
-       "etr14": 17.6,
-       "etr13": 7.4,
-       "etr11": 10.5
+       "last": 16.2,
+       "etr": [
+        17.6,
+        7.4,
+        10.5
+       ]
       },
       {
        "name": "Kalif Raymond",
        "pos": "WR",
        "proj": 7.4,
-       "ceil": 16.5,
+       "ceil": 16.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.4,
-       "wk14": 15.5,
-       "etr14": 5.7,
-       "etr13": 6.7,
-       "etr11": 6.1
-      },
-      {
-       "name": "Salvon Ahmed",
-       "pos": "RB",
-       "proj": 5.6,
-       "ceil": 11.1,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 4.4,
-       "wk14": 3.0,
-       "etr14": 7.9,
-       "etr13": null,
-       "etr11": null
+       "last": 15.5,
+       "etr": [
+        5.7,
+        6.7,
+        6.1
+       ]
       },
       {
        "name": "Sam Roush",
        "pos": "TE",
        "proj": 4.8,
-       "ceil": 11.4,
+       "ceil": 11.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.5,
-       "wk14": 3.8,
-       "etr14": 4.8,
-       "etr13": 5.7,
-       "etr11": 2.8
+       "last": 3.8,
+       "etr": [
+        4.8,
+        5.7,
+        2.8
+       ]
+      },
+      {
+       "name": "Salvon Ahmed",
+       "pos": "RB",
+       "proj": 4.8,
+       "ceil": 9.4,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 4.4,
+       "last": 3.0,
+       "etr": [
+        7.9,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -755,37 +900,42 @@
      "team": "BUF",
      "spread": -2.5,
      "implied": 29.5,
-     "implied14": 27.0,
+     "implied_prev": 27.0,
      "season": 30.0,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Josh Allen",
        "pos": "QB",
-       "proj": 24.2,
-       "ceil": 36.9,
+       "proj": 24.1,
+       "ceil": 36.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 24.5,
-       "wk14": 36.1,
-       "etr14": null,
-       "etr13": 22.9,
-       "etr11": 23.7
+       "last": 36.1,
+       "etr": [
+        null,
+        22.9,
+        23.7
+       ]
       },
       {
        "name": "James Cook III",
        "pos": "RB",
        "proj": 19.2,
-       "ceil": 33.4,
+       "ceil": 33.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 20.6,
-       "wk14": 26.7,
-       "etr14": null,
-       "etr13": 19.1,
-       "etr11": 18.8
+       "last": 26.7,
+       "etr": [
+        null,
+        19.1,
+        18.8
+       ]
       },
       {
        "name": "DJ Moore",
@@ -796,10 +946,12 @@
        "back": false,
        "nosheet": false,
        "season": 12.5,
-       "wk14": 21.0,
-       "etr14": null,
-       "etr13": 13.6,
-       "etr11": 13.5
+       "last": 21.0,
+       "etr": [
+        null,
+        13.6,
+        13.5
+       ]
       },
       {
        "name": "Khalil Shakir",
@@ -810,10 +962,12 @@
        "back": false,
        "nosheet": false,
        "season": 11.6,
-       "wk14": 21.3,
-       "etr14": null,
-       "etr13": 10.2,
-       "etr11": 10.6
+       "last": 21.3,
+       "etr": [
+        null,
+        10.2,
+        10.6
+       ]
       },
       {
        "name": "Dalton Kincaid",
@@ -824,38 +978,44 @@
        "back": false,
        "nosheet": false,
        "season": 10.2,
-       "wk14": 7.8,
-       "etr14": null,
-       "etr13": 9.4,
-       "etr11": null
+       "last": 7.8,
+       "etr": [
+        null,
+        9.4,
+        null
+       ]
       },
       {
        "name": "Keon Coleman",
        "pos": "WR",
-       "proj": 6.7,
-       "ceil": 17.3,
+       "proj": 6.6,
+       "ceil": 17.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.9,
-       "wk14": 2.5,
-       "etr14": null,
-       "etr13": 5.4,
-       "etr11": 8.4
+       "last": 2.5,
+       "etr": [
+        null,
+        5.4,
+        8.4
+       ]
       },
       {
        "name": "Dawson Knox",
        "pos": "TE",
        "proj": 3.8,
-       "ceil": 9.7,
+       "ceil": 9.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.0,
-       "wk14": 2.6,
-       "etr14": null,
-       "etr13": 3.1,
-       "etr11": 6.9
+       "last": 2.6,
+       "etr": [
+        null,
+        3.1,
+        6.9
+       ]
       }
      ]
     }
@@ -868,14 +1028,19 @@
    "total": 55.5,
    "fav": "CIN",
    "spread": 3.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "CIN",
      "spread": -3.5,
      "implied": 29.5,
-     "implied14": 23.5,
+     "implied_prev": 23.5,
      "season": 27.5,
-     "out": [],
+     "out": [
+      "Andrei Iosivas",
+      "Drew Sample"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "Joe Burrow",
@@ -886,10 +1051,12 @@
        "back": false,
        "nosheet": false,
        "season": 24.6,
-       "wk14": 15.7,
-       "etr14": 21.5,
-       "etr13": 16.6,
-       "etr11": null
+       "last": 15.7,
+       "etr": [
+        21.5,
+        16.6,
+        null
+       ]
       },
       {
        "name": "Ja'Marr Chase",
@@ -900,10 +1067,12 @@
        "back": false,
        "nosheet": false,
        "season": 20.0,
-       "wk14": 15.0,
-       "etr14": 21.1,
-       "etr13": 17.7,
-       "etr11": null
+       "last": 15.0,
+       "etr": [
+        21.1,
+        17.7,
+        null
+       ]
       },
       {
        "name": "Tee Higgins",
@@ -914,80 +1083,92 @@
        "back": false,
        "nosheet": false,
        "season": 18.2,
-       "wk14": 7.6,
-       "etr14": 14.6,
-       "etr13": null,
-       "etr11": null
+       "last": 7.6,
+       "etr": [
+        14.6,
+        null,
+        null
+       ]
       },
       {
        "name": "Chase Brown",
        "pos": "RB",
-       "proj": 15.6,
-       "ceil": 27.6,
+       "proj": 15.5,
+       "ceil": 27.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 13.5,
-       "wk14": 21.0,
-       "etr14": 13.3,
-       "etr13": 13.8,
-       "etr11": null
+       "last": 21.0,
+       "etr": [
+        13.3,
+        13.8,
+        null
+       ]
       },
       {
        "name": "Samaje Perine",
        "pos": "RB",
-       "proj": 8.9,
-       "ceil": 17.8,
+       "proj": 8.8,
+       "ceil": 17.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.8,
-       "wk14": 3.1,
-       "etr14": 8.2,
-       "etr13": 9.0,
-       "etr11": null
+       "last": 3.1,
+       "etr": [
+        8.2,
+        9.0,
+        null
+       ]
       },
       {
        "name": "Jack Endries",
        "pos": "TE",
        "proj": 4.7,
-       "ceil": 11.6,
+       "ceil": 11.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.2,
-       "wk14": 3.4,
-       "etr14": 4.0,
-       "etr13": 4.6,
-       "etr11": null
+       "last": 3.4,
+       "etr": [
+        4.0,
+        4.6,
+        null
+       ]
       },
       {
        "name": "Dohnte Meyers",
        "pos": "WR",
-       "proj": 3.0,
-       "ceil": 9.6,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 4.6,
-       "wk14": 1.6,
-       "etr14": 1.6,
-       "etr13": 3.1,
-       "etr11": null
-      },
-      {
-       "name": "Colbie Young",
-       "pos": "WR",
-       "proj": 2.6,
+       "proj": 2.9,
        "ceil": 9.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "season": 4.6,
+       "last": 1.6,
+       "etr": [
+        1.6,
+        3.1,
+        null
+       ]
+      },
+      {
+       "name": "Colbie Young",
+       "pos": "WR",
+       "proj": 2.5,
+       "ceil": 8.9,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
        "season": 3.6,
-       "wk14": 1.1,
-       "etr14": 1.4,
-       "etr13": 3.1,
-       "etr11": null
+       "last": 1.1,
+       "etr": [
+        1.4,
+        3.1,
+        null
+       ]
       }
      ]
     },
@@ -995,9 +1176,19 @@
      "team": "CAR",
      "spread": 3.5,
      "implied": 26.0,
-     "implied14": 25.8,
+     "implied_prev": 25.8,
      "season": 27.8,
-     "out": [],
+     "out": [
+      "John Metchie III"
+     ],
+     "missed": [
+      {
+       "name": "Darren Waller",
+       "pos": "TE",
+       "ppg": 8.6,
+       "last": 13
+      }
+     ],
      "players": [
       {
        "name": "Chuba Hubbard",
@@ -1008,38 +1199,44 @@
        "back": false,
        "nosheet": false,
        "season": 24.5,
-       "wk14": 42.5,
-       "etr14": 23.0,
-       "etr13": 18.7,
-       "etr11": 20.6
+       "last": 42.5,
+       "etr": [
+        23.0,
+        18.7,
+        20.6
+       ]
       },
       {
        "name": "Bryce Young",
        "pos": "QB",
        "proj": 18.4,
-       "ceil": 28.6,
+       "ceil": 28.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 20.0,
-       "wk14": 31.2,
-       "etr14": 18.3,
-       "etr13": 13.7,
-       "etr11": 17.7
+       "last": 31.2,
+       "etr": [
+        18.3,
+        13.7,
+        17.7
+       ]
       },
       {
        "name": "Tetairoa McMillan",
        "pos": "WR",
        "proj": 15.4,
-       "ceil": 28.8,
+       "ceil": 28.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 16.3,
-       "wk14": 18.1,
-       "etr14": 15.6,
-       "etr13": 12.9,
-       "etr11": 14.7
+       "last": 18.1,
+       "etr": [
+        15.6,
+        12.9,
+        14.7
+       ]
       },
       {
        "name": "Jalen Coker",
@@ -1050,52 +1247,60 @@
        "back": false,
        "nosheet": false,
        "season": 12.5,
-       "wk14": 17.0,
-       "etr14": 13.3,
-       "etr13": 11.2,
-       "etr11": 11.6
+       "last": 17.0,
+       "etr": [
+        13.3,
+        11.2,
+        11.6
+       ]
       },
       {
        "name": "Tommy Tremble",
        "pos": "TE",
-       "proj": 8.1,
-       "ceil": 16.7,
+       "proj": 8.0,
+       "ceil": 16.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.0,
-       "wk14": 25.7,
-       "etr14": 7.6,
-       "etr13": 5.7,
-       "etr11": 5.2
+       "last": 25.7,
+       "etr": [
+        7.6,
+        5.7,
+        5.2
+       ]
       },
       {
        "name": "Jonathon Brooks",
        "pos": "RB",
-       "proj": 5.9,
-       "ceil": 14.0,
+       "proj": 5.8,
+       "ceil": 13.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.8,
-       "wk14": 14.9,
-       "etr14": 4.3,
-       "etr13": null,
-       "etr11": null
+       "last": 14.9,
+       "etr": [
+        4.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Mitchell Evans",
        "pos": "TE",
        "proj": 5.1,
-       "ceil": 11.5,
+       "ceil": 11.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.6,
-       "wk14": 1.9,
-       "etr14": 5.7,
-       "etr13": 3.9,
-       "etr11": 3.0
+       "last": 1.9,
+       "etr": [
+        5.7,
+        3.9,
+        3.0
+       ]
       },
       {
        "name": "Ja'Tavion Sanders",
@@ -1106,24 +1311,28 @@
        "back": false,
        "nosheet": false,
        "season": 0.0,
-       "wk14": 0.0,
-       "etr14": 2.7,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        2.7,
+        null,
+        null
+       ]
       },
       {
        "name": "Brycen Tremayne",
        "pos": "WR",
-       "proj": 1.7,
-       "ceil": 6.1,
+       "proj": 1.6,
+       "ceil": 5.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 1.6,
-       "wk14": 0.0,
-       "etr14": 1.4,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.4,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -1136,84 +1345,109 @@
    "total": 42.5,
    "fav": "GB",
    "spread": 13.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "MIA",
      "spread": 13.5,
      "implied": 14.5,
-     "implied14": 11.5,
+     "implied_prev": 11.5,
      "season": 15.5,
      "out": [],
+     "missed": [
+      {
+       "name": "Ollie Gordon II",
+       "pos": "RB",
+       "ppg": 12.2,
+       "last": 13
+      },
+      {
+       "name": "Malik Washington",
+       "pos": "WR",
+       "ppg": 9.1,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Kyle McCord",
        "pos": "QB",
-       "proj": 11.9,
-       "ceil": 20.6,
+       "proj": 11.8,
+       "ceil": 20.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.3,
-       "wk14": 21.1,
-       "etr14": 8.9,
-       "etr13": null,
-       "etr11": 11.7
+       "last": 21.1,
+       "etr": [
+        8.9,
+        null,
+        11.7
+       ]
       },
       {
        "name": "Caleb Douglas",
        "pos": "WR",
-       "proj": 10.7,
-       "ceil": 20.5,
+       "proj": 10.6,
+       "ceil": 20.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 10.7,
-       "wk14": 12.4,
-       "etr14": 10.5,
-       "etr13": 8.6,
-       "etr11": 10.7
+       "last": 12.4,
+       "etr": [
+        10.5,
+        8.6,
+        10.7
+       ]
       },
       {
        "name": "Jaylen Wright",
        "pos": "RB",
-       "proj": 9.0,
-       "ceil": 16.1,
+       "proj": 8.9,
+       "ceil": 15.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.4,
-       "wk14": 14.7,
-       "etr14": 9.4,
-       "etr13": null,
-       "etr11": null
+       "last": 14.7,
+       "etr": [
+        9.4,
+        null,
+        null
+       ]
       },
       {
        "name": "Greg Dulcich",
        "pos": "TE",
        "proj": 7.4,
-       "ceil": 14.4,
+       "ceil": 14.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.1,
-       "wk14": 7.4,
-       "etr14": 6.8,
-       "etr13": 6.1,
-       "etr11": 7.2
+       "last": 7.4,
+       "etr": [
+        6.8,
+        6.1,
+        7.2
+       ]
       },
       {
        "name": "Kaytron Allen",
        "pos": "RB",
-       "proj": 6.6,
-       "ceil": 13.5,
+       "proj": 6.5,
+       "ceil": 13.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.1,
-       "wk14": 7.5,
-       "etr14": 5.9,
-       "etr13": null,
-       "etr11": null
+       "last": 7.5,
+       "etr": [
+        5.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Chris Bell",
@@ -1224,10 +1458,12 @@
        "back": false,
        "nosheet": false,
        "season": 4.4,
-       "wk14": 6.1,
-       "etr14": 4.9,
-       "etr13": 4.6,
-       "etr11": 4.8
+       "last": 6.1,
+       "etr": [
+        4.9,
+        4.6,
+        4.8
+       ]
       },
       {
        "name": "Kevin Coleman Jr.",
@@ -1238,38 +1474,44 @@
        "back": false,
        "nosheet": false,
        "season": 4.0,
-       "wk14": 11.1,
-       "etr14": 4.2,
-       "etr13": 3.9,
-       "etr11": 1.9
+       "last": 11.1,
+       "etr": [
+        4.2,
+        3.9,
+        1.9
+       ]
       },
       {
        "name": "Jalen Tolbert",
        "pos": "WR",
        "proj": 3.5,
-       "ceil": 10.3,
+       "ceil": 10.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.1,
-       "wk14": 9.6,
-       "etr14": 1.8,
-       "etr13": null,
-       "etr11": null
+       "last": 9.6,
+       "etr": [
+        1.8,
+        null,
+        null
+       ]
       },
       {
        "name": "Will Kacmarek",
        "pos": "TE",
-       "proj": 2.3,
-       "ceil": 6.8,
+       "proj": 2.2,
+       "ceil": 6.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 1.3,
-       "wk14": 3.6,
-       "etr14": 1.6,
-       "etr13": null,
-       "etr11": null
+       "last": 3.6,
+       "etr": [
+        1.6,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -1277,10 +1519,18 @@
      "team": "GB",
      "spread": -13.5,
      "implied": 28.0,
-     "implied14": 24.5,
+     "implied_prev": 24.5,
      "season": 23.8,
      "out": [
       "Tucker Kraft"
+     ],
+     "missed": [
+      {
+       "name": "MarShawn Lloyd",
+       "pos": "RB",
+       "ppg": 6.2,
+       "last": 12
+      }
      ],
      "players": [
       {
@@ -1292,24 +1542,28 @@
        "back": false,
        "nosheet": false,
        "season": 21.8,
-       "wk14": 29.3,
-       "etr14": null,
-       "etr13": 20.4,
-       "etr11": null
+       "last": 29.3,
+       "etr": [
+        null,
+        20.4,
+        null
+       ]
       },
       {
        "name": "Christian Watson",
        "pos": "WR",
        "proj": 19.4,
-       "ceil": 36.1,
+       "ceil": 36.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 19.5,
-       "wk14": 16.8,
-       "etr14": null,
-       "etr13": 16.7,
-       "etr11": null
+       "last": 16.8,
+       "etr": [
+        null,
+        16.7,
+        null
+       ]
       },
       {
        "name": "Matthew Golden",
@@ -1320,52 +1574,60 @@
        "back": false,
        "nosheet": false,
        "season": 19.0,
-       "wk14": 25.4,
-       "etr14": null,
-       "etr13": 15.9,
-       "etr11": null
+       "last": 25.4,
+       "etr": [
+        null,
+        15.9,
+        null
+       ]
       },
       {
        "name": "Josh Jacobs",
        "pos": "RB",
-       "proj": 17.0,
-       "ceil": 30.2,
+       "proj": 16.9,
+       "ceil": 30.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 14.5,
-       "wk14": 18.1,
-       "etr14": null,
-       "etr13": 16.9,
-       "etr11": null
+       "last": 18.1,
+       "etr": [
+        null,
+        16.9,
+        null
+       ]
       },
       {
        "name": "Savion Williams",
        "pos": "WR",
        "proj": 8.1,
-       "ceil": 17.6,
+       "ceil": 17.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.6,
-       "wk14": 9.2,
-       "etr14": null,
-       "etr13": 7.3,
-       "etr11": null
+       "last": 9.2,
+       "etr": [
+        null,
+        7.3,
+        null
+       ]
       },
       {
        "name": "Bo Melton",
        "pos": "WR",
        "proj": 2.2,
-       "ceil": 6.9,
+       "ceil": 6.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 1.8,
-       "wk14": 2.5,
-       "etr14": null,
-       "etr13": 2.0,
-       "etr11": null
+       "last": 2.5,
+       "etr": [
+        null,
+        2.0,
+        null
+       ]
       }
      ]
     }
@@ -1378,182 +1640,215 @@
    "total": 44.5,
    "fav": "HOU",
    "spread": 3.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "JAX",
      "spread": 3.5,
      "implied": 20.5,
-     "implied14": 21.5,
+     "implied_prev": 21.5,
      "season": 27.7,
      "out": [],
+     "missed": [
+      {
+       "name": "Chris Rodriguez Jr.",
+       "pos": "RB",
+       "ppg": 7.1,
+       "last": 13
+      }
+     ],
      "players": [
       {
        "name": "Trevor Lawrence",
        "pos": "QB",
-       "proj": 15.7,
-       "ceil": 24.4,
+       "proj": 15.6,
+       "ceil": 24.3,
        "sit": 0.75,
        "back": false,
        "nosheet": false,
        "season": 18.8,
-       "wk14": 9.2,
-       "etr14": null,
-       "etr13": 15.3,
-       "etr11": 19.8
+       "last": 9.2,
+       "etr": [
+        15.0,
+        15.3,
+        19.8
+       ]
       },
       {
        "name": "Parker Washington",
        "pos": "WR",
-       "proj": 14.7,
-       "ceil": 34.6,
+       "proj": 14.6,
+       "ceil": 34.4,
        "sit": 0.0,
        "back": true,
        "nosheet": false,
        "season": 16.5,
-       "wk14": "DNP",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 15.6
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        15.6
+       ]
       },
       {
        "name": "Bhayshul Tuten",
        "pos": "RB",
-       "proj": 14.6,
-       "ceil": 34.2,
+       "proj": 14.5,
+       "ceil": 33.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.7,
-       "wk14": 13.9,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 16.9
+       "last": 13.9,
+       "etr": [
+        12.8,
+        null,
+        16.9
+       ]
       },
       {
        "name": "Jakobi Meyers",
        "pos": "WR",
-       "proj": 12.2,
-       "ceil": 22.0,
+       "proj": 11.9,
+       "ceil": 21.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.4,
-       "wk14": 23.8,
-       "etr14": null,
-       "etr13": 13.6,
-       "etr11": 10.6
+       "last": 23.8,
+       "etr": [
+        13.2,
+        13.6,
+        10.6
+       ]
       },
       {
        "name": "Josh Cameron",
        "pos": "WR",
-       "proj": 7.2,
-       "ceil": 14.4,
+       "proj": 7.0,
+       "ceil": 14.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.2,
-       "wk14": 9.9,
-       "etr14": null,
-       "etr13": 9.5,
-       "etr11": 3.6
+       "last": 9.9,
+       "etr": [
+        8.3,
+        9.5,
+        3.6
+       ]
       },
       {
        "name": "Brenton Strange",
        "pos": "TE",
-       "proj": 6.6,
-       "ceil": 12.9,
+       "proj": 6.2,
+       "ceil": 12.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.0,
-       "wk14": 0.0,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 8.8
+       "last": 0.0,
+       "etr": [
+        8.2,
+        null,
+        8.8
+       ]
       },
       {
        "name": "J.K. Dobbins",
        "pos": "RB",
-       "proj": 5.1,
-       "ceil": 12.6,
+       "proj": 5.0,
+       "ceil": 12.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.7,
-       "wk14": 10.7,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 4.9
+       "last": 10.7,
+       "etr": [
+        3.0,
+        null,
+        4.9
+       ]
       },
       {
        "name": "Travis Hunter",
        "pos": "WR",
-       "proj": 4.7,
-       "ceil": 10.5,
+       "proj": 4.5,
+       "ceil": 10.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": null,
-       "wk14": 0.0,
-       "etr14": null,
-       "etr13": 5.3,
-       "etr11": 3.2
+       "last": 0.0,
+       "etr": [
+        5.0,
+        5.3,
+        3.2
+       ]
       },
       {
        "name": "Brian Thomas Jr.",
        "pos": "WR",
-       "proj": 4.3,
-       "ceil": 11.0,
+       "proj": 4.2,
+       "ceil": 10.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.3,
-       "wk14": 2.0,
-       "etr14": null,
-       "etr13": 5.3,
-       "etr11": 4.1
+       "last": 2.0,
+       "etr": [
+        3.9,
+        5.3,
+        4.1
+       ]
       },
       {
        "name": "Nate Boerkircher",
        "pos": "TE",
-       "proj": 3.2,
-       "ceil": 9.0,
+       "proj": 3.0,
+       "ceil": 8.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.1,
-       "wk14": 2.7,
-       "etr14": null,
-       "etr13": 6.3,
-       "etr11": 3.7
+       "last": 2.7,
+       "etr": [
+        2.4,
+        6.3,
+        3.7
+       ]
       },
       {
        "name": "Ameer Abdullah",
        "pos": "RB",
-       "proj": 3.1,
-       "ceil": 6.2,
+       "proj": 2.9,
+       "ceil": 5.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.4,
-       "wk14": 0.0,
-       "etr14": null,
-       "etr13": 6.8,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        2.2,
+        6.8,
+        null
+       ]
       },
       {
        "name": "LeQuint Allen Jr.",
        "pos": "RB",
-       "proj": 1.8,
-       "ceil": 5.3,
+       "proj": 1.7,
+       "ceil": 4.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 0.8,
-       "wk14": 2.1,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 2.1,
+       "etr": [
+        1.3,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -1561,37 +1856,52 @@
      "team": "HOU",
      "spread": -3.5,
      "implied": 24.0,
-     "implied14": 23.8,
+     "implied_prev": 23.8,
      "season": 24.2,
-     "out": [],
+     "out": [
+      "Emari Demercado",
+      "Foster Moreau"
+     ],
+     "missed": [
+      {
+       "name": "David Montgomery",
+       "pos": "RB",
+       "ppg": 9.8,
+       "last": 13
+      }
+     ],
      "players": [
       {
        "name": "C.J. Stroud",
        "pos": "QB",
        "proj": 20.3,
-       "ceil": 30.7,
+       "ceil": 30.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 21.4,
-       "wk14": 14.3,
-       "etr14": 20.3,
-       "etr13": null,
-       "etr11": null
+       "last": 14.3,
+       "etr": [
+        20.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Nico Collins",
        "pos": "WR",
        "proj": 15.8,
-       "ceil": 29.1,
+       "ceil": 29.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.7,
-       "wk14": 15.3,
-       "etr14": 15.9,
-       "etr13": null,
-       "etr11": null
+       "last": 15.3,
+       "etr": [
+        15.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Woody Marks",
@@ -1602,94 +1912,108 @@
        "back": false,
        "nosheet": false,
        "season": 8.6,
-       "wk14": 8.5,
-       "etr14": 13.7,
-       "etr13": null,
-       "etr11": null
+       "last": 8.5,
+       "etr": [
+        13.7,
+        null,
+        null
+       ]
       },
       {
        "name": "Xavier Hutchinson",
        "pos": "WR",
-       "proj": 10.0,
-       "ceil": 20.1,
+       "proj": 10.1,
+       "ceil": 20.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.0,
-       "wk14": 16.7,
-       "etr14": 9.4,
-       "etr13": null,
-       "etr11": null
-      },
-      {
-       "name": "Tank Dell",
-       "pos": "WR",
-       "proj": 8.6,
-       "ceil": 17.8,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 9.0,
-       "wk14": 6.0,
-       "etr14": 8.7,
-       "etr13": null,
-       "etr11": null
+       "last": 16.7,
+       "etr": [
+        9.4,
+        null,
+        null
+       ]
       },
       {
        "name": "Marvin Harrison Jr.",
        "pos": "WR",
        "proj": 8.6,
-       "ceil": 18.4,
+       "ceil": 18.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.1,
-       "wk14": 8.8,
-       "etr14": 8.6,
-       "etr13": null,
-       "etr11": null
+       "last": 8.8,
+       "etr": [
+        8.6,
+        null,
+        null
+       ]
+      },
+      {
+       "name": "Tank Dell",
+       "pos": "WR",
+       "proj": 8.6,
+       "ceil": 17.7,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 9.0,
+       "last": 6.0,
+       "etr": [
+        8.7,
+        null,
+        null
+       ]
       },
       {
        "name": "Dalton Schultz",
        "pos": "TE",
        "proj": 7.9,
-       "ceil": 16.8,
+       "ceil": 16.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.0,
-       "wk14": 6.1,
-       "etr14": 6.6,
-       "etr13": null,
-       "etr11": null
+       "last": 6.1,
+       "etr": [
+        6.6,
+        null,
+        null
+       ]
       },
       {
        "name": "Jawhar Jordan",
        "pos": "RB",
-       "proj": 7.2,
-       "ceil": 17.2,
+       "proj": 7.1,
+       "ceil": 17.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.3,
-       "wk14": 6.6,
-       "etr14": 4.3,
-       "etr13": null,
-       "etr11": null
+       "last": 6.6,
+       "etr": [
+        4.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Marlin Klein",
        "pos": "TE",
-       "proj": 4.3,
-       "ceil": 11.4,
+       "proj": 4.2,
+       "ceil": 11.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.1,
-       "wk14": 2.3,
-       "etr14": 3.4,
-       "etr13": null,
-       "etr11": null
+       "last": 2.3,
+       "etr": [
+        3.4,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -1702,14 +2026,29 @@
    "total": 39.5,
    "fav": "NYG",
    "spread": 2.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "CLE",
      "spread": 2.5,
      "implied": 18.5,
-     "implied14": 20.5,
+     "implied_prev": 20.5,
      "season": 19.6,
      "out": [],
+     "missed": [
+      {
+       "name": "Deshaun Watson",
+       "pos": "QB",
+       "ppg": 17.3,
+       "last": 12
+      },
+      {
+       "name": "Quinshon Judkins",
+       "pos": "RB",
+       "ppg": 11.6,
+       "last": 13
+      }
+     ],
      "players": [
       {
        "name": "Shedeur Sanders",
@@ -1720,24 +2059,28 @@
        "back": false,
        "nosheet": false,
        "season": 20.4,
-       "wk14": 15.7,
-       "etr14": 16.2,
-       "etr13": 12.6,
-       "etr11": null
+       "last": 15.7,
+       "etr": [
+        16.2,
+        12.6,
+        null
+       ]
       },
       {
        "name": "Dylan Sampson",
        "pos": "RB",
-       "proj": 11.8,
-       "ceil": 20.8,
+       "proj": 11.7,
+       "ceil": 20.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.9,
-       "wk14": 16.1,
-       "etr14": 13.4,
-       "etr13": 8.3,
-       "etr11": null
+       "last": 16.1,
+       "etr": [
+        13.4,
+        8.3,
+        null
+       ]
       },
       {
        "name": "Harold Fannin Jr.",
@@ -1748,10 +2091,12 @@
        "back": false,
        "nosheet": false,
        "season": 12.5,
-       "wk14": 16.5,
-       "etr14": 10.8,
-       "etr13": 9.6,
-       "etr11": null
+       "last": 16.5,
+       "etr": [
+        10.8,
+        9.6,
+        null
+       ]
       },
       {
        "name": "KC Concepcion Jr.",
@@ -1762,80 +2107,92 @@
        "back": false,
        "nosheet": false,
        "season": 11.5,
-       "wk14": 16.9,
-       "etr14": 10.0,
-       "etr13": 9.3,
-       "etr11": null
+       "last": 16.9,
+       "etr": [
+        10.0,
+        9.3,
+        null
+       ]
       },
       {
        "name": "Raheim Sanders",
        "pos": "RB",
-       "proj": 8.3,
-       "ceil": 16.8,
+       "proj": 8.2,
+       "ceil": 16.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.2,
-       "wk14": 25.7,
-       "etr14": 7.5,
-       "etr13": null,
-       "etr11": null
+       "last": 25.7,
+       "etr": [
+        7.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Denzel Boston",
        "pos": "WR",
        "proj": 8.2,
-       "ceil": 17.2,
+       "ceil": 17.1,
        "sit": 0.5,
        "back": false,
        "nosheet": false,
        "season": 9.3,
-       "wk14": 3.2,
-       "etr14": 9.2,
-       "etr13": 6.8,
-       "etr11": null
+       "last": 3.2,
+       "etr": [
+        9.2,
+        6.8,
+        null
+       ]
       },
       {
        "name": "Jerry Jeudy",
        "pos": "WR",
-       "proj": 5.4,
-       "ceil": 13.3,
+       "proj": 5.3,
+       "ceil": 13.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.7,
-       "wk14": 4.5,
-       "etr14": 4.6,
-       "etr13": 4.2,
-       "etr11": null
+       "last": 4.5,
+       "etr": [
+        4.6,
+        4.2,
+        null
+       ]
       },
       {
        "name": "Tylan Wallace",
        "pos": "WR",
-       "proj": 1.6,
-       "ceil": 5.7,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 2.1,
-       "wk14": 1.5,
-       "etr14": 1.1,
-       "etr13": null,
-       "etr11": null
-      },
-      {
-       "name": "Blake Whiteheart",
-       "pos": "TE",
        "proj": 1.5,
        "ceil": 5.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "season": 2.1,
+       "last": 1.5,
+       "etr": [
+        1.1,
+        null,
+        null
+       ]
+      },
+      {
+       "name": "Blake Whiteheart",
+       "pos": "TE",
+       "proj": 1.4,
+       "ceil": 5.1,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
        "season": 1.5,
-       "wk14": 0.0,
-       "etr14": 1.1,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.1,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -1843,9 +2200,10 @@
      "team": "NYG",
      "spread": -2.5,
      "implied": 21.0,
-     "implied14": 15.0,
+     "implied_prev": 15.0,
      "season": 22.5,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "J.J. McCarthy",
@@ -1856,150 +2214,172 @@
        "back": false,
        "nosheet": false,
        "season": 13.7,
-       "wk14": 13.1,
-       "etr14": 13.0,
-       "etr13": 16.0,
-       "etr11": 16.6
+       "last": 13.1,
+       "etr": [
+        13.0,
+        16.0,
+        16.6
+       ]
       },
       {
        "name": "Malik Nabers",
        "pos": "WR",
-       "proj": 15.1,
-       "ceil": 27.6,
+       "proj": 15.2,
+       "ceil": 27.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.3,
-       "wk14": 13.6,
-       "etr14": 14.0,
-       "etr13": 13.3,
-       "etr11": 16.4
+       "last": 13.6,
+       "etr": [
+        14.0,
+        13.3,
+        16.4
+       ]
       },
       {
        "name": "Isaiah Likely",
        "pos": "TE",
        "proj": 13.7,
-       "ceil": 25.4,
+       "ceil": 25.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.9,
-       "wk14": 19.6,
-       "etr14": 10.7,
-       "etr13": 12.5,
-       "etr11": 12.9
+       "last": 19.6,
+       "etr": [
+        10.7,
+        12.5,
+        12.9
+       ]
       },
       {
        "name": "Cam Skattebo",
        "pos": "RB",
-       "proj": 11.0,
-       "ceil": 20.9,
+       "proj": 10.9,
+       "ceil": 20.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.2,
-       "wk14": 6.2,
-       "etr14": 8.9,
-       "etr13": null,
-       "etr11": 15.7
+       "last": 6.2,
+       "etr": [
+        8.9,
+        null,
+        15.7
+       ]
       },
       {
        "name": "Malachi Fields",
        "pos": "WR",
        "proj": 8.1,
-       "ceil": 17.2,
+       "ceil": 17.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.6,
-       "wk14": 0.0,
-       "etr14": 7.1,
-       "etr13": 9.4,
-       "etr11": 7.0
-      },
-      {
-       "name": "Tyrone Tracy Jr.",
-       "pos": "RB",
-       "proj": 5.1,
-       "ceil": 11.4,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 4.4,
-       "wk14": 2.2,
-       "etr14": 4.1,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        7.1,
+        9.4,
+        7.0
+       ]
       },
       {
        "name": "Jameis Winston",
        "pos": "QB",
        "proj": 5.1,
-       "ceil": 18.9,
+       "ceil": 19.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 13.6,
-       "wk14": -0.9,
-       "etr14": 1.7,
-       "etr13": null,
-       "etr11": null
+       "last": -0.9,
+       "etr": [
+        1.7,
+        null,
+        null
+       ]
+      },
+      {
+       "name": "Tyrone Tracy Jr.",
+       "pos": "RB",
+       "proj": 5.0,
+       "ceil": 11.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 4.4,
+       "last": 2.2,
+       "etr": [
+        4.1,
+        null,
+        null
+       ]
       },
       {
        "name": "Devin Singletary",
        "pos": "RB",
-       "proj": 4.9,
-       "ceil": 14.1,
+       "proj": 4.8,
+       "ceil": 13.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.7,
-       "wk14": 1.3,
-       "etr14": 1.7,
-       "etr13": 13.4,
-       "etr11": null
+       "last": 1.3,
+       "etr": [
+        1.7,
+        13.4,
+        null
+       ]
       },
       {
        "name": "Darnell Mooney",
        "pos": "WR",
-       "proj": 4.5,
-       "ceil": 10.6,
+       "proj": 4.4,
+       "ceil": 10.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.0,
-       "wk14": 0.0,
-       "etr14": 4.2,
-       "etr13": 5.2,
-       "etr11": 4.5
+       "last": 0.0,
+       "etr": [
+        4.2,
+        5.2,
+        4.5
+       ]
       },
       {
        "name": "Xavier Gipson",
        "pos": "WR",
-       "proj": 2.9,
-       "ceil": 9.2,
+       "proj": 2.7,
+       "ceil": 8.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.0,
-       "wk14": 3.1,
-       "etr14": 1.2,
-       "etr13": null,
-       "etr11": null
+       "last": 3.1,
+       "etr": [
+        1.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Thomas Fidone II",
        "pos": "TE",
-       "proj": 1.9,
-       "ceil": 6.0,
+       "proj": 1.8,
+       "ceil": 5.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 1.4,
-       "wk14": 0.0,
-       "etr14": 1.4,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.4,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -2012,42 +2392,57 @@
    "total": 39.5,
    "fav": "PIT",
    "spread": 2.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "BAL",
      "spread": 2.5,
      "implied": 18.5,
-     "implied14": 23.0,
+     "implied_prev": 23.0,
      "season": 22.8,
-     "out": [],
+     "out": [
+      "Matt Hibner"
+     ],
+     "missed": [
+      {
+       "name": "Rashod Bateman",
+       "pos": "WR",
+       "ppg": 6.4,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Zay Flowers",
        "pos": "WR",
-       "proj": 17.4,
-       "ceil": 29.9,
+       "proj": 17.8,
+       "ceil": 30.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 17.8,
-       "wk14": 22.8,
-       "etr14": 19.9,
-       "etr13": null,
-       "etr11": 17.4
+       "last": 22.8,
+       "etr": [
+        19.9,
+        null,
+        17.4
+       ]
       },
       {
        "name": "Jacoby Brissett",
        "pos": "QB",
        "proj": 14.9,
-       "ceil": 23.6,
+       "ceil": 23.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.7,
-       "wk14": 25.5,
-       "etr14": 17.1,
-       "etr13": null,
-       "etr11": 16.4
+       "last": 25.5,
+       "etr": [
+        17.1,
+        null,
+        16.4
+       ]
       },
       {
        "name": "Derrick Henry",
@@ -2058,52 +2453,60 @@
        "back": false,
        "nosheet": false,
        "season": 15.9,
-       "wk14": 8.6,
-       "etr14": 15.3,
-       "etr13": null,
-       "etr11": 15.5
+       "last": 8.6,
+       "etr": [
+        15.3,
+        null,
+        15.5
+       ]
       },
       {
        "name": "Justice Hill",
        "pos": "RB",
-       "proj": 8.5,
-       "ceil": 16.1,
+       "proj": 8.4,
+       "ceil": 15.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.9,
-       "wk14": 12.9,
-       "etr14": 9.2,
-       "etr13": null,
-       "etr11": 7.7
+       "last": 12.9,
+       "etr": [
+        9.2,
+        null,
+        7.7
+       ]
       },
       {
        "name": "Mark Andrews",
        "pos": "TE",
-       "proj": 6.6,
-       "ceil": 13.3,
+       "proj": 6.7,
+       "ceil": 13.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.6,
-       "wk14": 2.9,
-       "etr14": 7.9,
-       "etr13": null,
-       "etr11": 9.0
+       "last": 2.9,
+       "etr": [
+        7.9,
+        null,
+        9.0
+       ]
       },
       {
        "name": "Ja'Kobi Lane",
        "pos": "WR",
-       "proj": 6.2,
-       "ceil": 13.9,
+       "proj": 6.4,
+       "ceil": 14.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.4,
-       "wk14": 11.0,
-       "etr14": 6.5,
-       "etr13": null,
-       "etr11": 7.9
+       "last": 11.0,
+       "etr": [
+        6.5,
+        null,
+        7.9
+       ]
       },
       {
        "name": "Josh Cuevas",
@@ -2114,52 +2517,44 @@
        "back": false,
        "nosheet": false,
        "season": 5.6,
-       "wk14": 18.5,
-       "etr14": 3.4,
-       "etr13": null,
-       "etr11": 3.7
+       "last": 18.5,
+       "etr": [
+        3.4,
+        null,
+        3.7
+       ]
       },
       {
        "name": "Devontez Walker",
        "pos": "WR",
        "proj": 4.3,
-       "ceil": 12.0,
+       "ceil": 12.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.6,
-       "wk14": 2.4,
-       "etr14": 4.0,
-       "etr13": null,
-       "etr11": null
-      },
-      {
-       "name": "Matt Hibner",
-       "pos": "TE",
-       "proj": 3.3,
-       "ceil": 8.2,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": null,
-       "wk14": "DNP",
-       "etr14": 3.6,
-       "etr13": null,
-       "etr11": null
+       "last": 2.4,
+       "etr": [
+        4.0,
+        null,
+        null
+       ]
       },
       {
        "name": "Elijah Sarratt",
        "pos": "WR",
-       "proj": 1.1,
-       "ceil": 4.8,
+       "proj": 1.0,
+       "ceil": 4.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
-       "season": 1.2,
-       "wk14": 0.0,
-       "etr14": 1.0,
-       "etr13": null,
-       "etr11": null
+       "season": 1.1,
+       "last": 0.0,
+       "etr": [
+        1.0,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -2167,23 +2562,26 @@
      "team": "PIT",
      "spread": -2.5,
      "implied": 21.0,
-     "implied14": 16.0,
+     "implied_prev": 16.0,
      "season": 20.2,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Jaylen Warren",
        "pos": "RB",
-       "proj": 16.0,
-       "ceil": 27.9,
+       "proj": 15.9,
+       "ceil": 27.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.0,
-       "wk14": 9.4,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 16.1
+       "last": 9.4,
+       "etr": [
+        14.0,
+        null,
+        16.1
+       ]
       },
       {
        "name": "Mason Rudolph",
@@ -2194,10 +2592,12 @@
        "back": false,
        "nosheet": false,
        "season": 11.1,
-       "wk14": 8.8,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 8.8,
+       "etr": [
+        10.5,
+        null,
+        null
+       ]
       },
       {
        "name": "DK Metcalf",
@@ -2208,108 +2608,124 @@
        "back": false,
        "nosheet": false,
        "season": 10.2,
-       "wk14": 12.1,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 11.3
+       "last": 12.1,
+       "etr": [
+        8.9,
+        null,
+        11.3
+       ]
       },
       {
        "name": "Rico Dowdle",
        "pos": "RB",
-       "proj": 8.4,
+       "proj": 8.3,
        "ceil": 16.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.0,
-       "wk14": 4.5,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 9.5
+       "last": 4.5,
+       "etr": [
+        7.1,
+        null,
+        9.5
+       ]
       },
       {
        "name": "Pat Freiermuth",
        "pos": "TE",
        "proj": 7.1,
-       "ceil": 15.0,
+       "ceil": 15.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.4,
-       "wk14": 9.2,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 6.8
+       "last": 9.2,
+       "etr": [
+        5.6,
+        null,
+        6.8
+       ]
       },
       {
        "name": "Germie Bernard",
        "pos": "WR",
        "proj": 7.1,
-       "ceil": 14.8,
+       "ceil": 14.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.6,
-       "wk14": 5.6,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 8.7
+       "last": 5.6,
+       "etr": [
+        5.8,
+        null,
+        8.7
+       ]
       },
       {
        "name": "Darnell Washington",
        "pos": "TE",
-       "proj": 5.0,
-       "ceil": 11.9,
+       "proj": 4.9,
+       "ceil": 11.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.4,
-       "wk14": 1.6,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 5.9
+       "last": 1.6,
+       "etr": [
+        3.7,
+        null,
+        5.9
+       ]
       },
       {
        "name": "Roman Wilson",
        "pos": "WR",
-       "proj": 3.8,
-       "ceil": 12.6,
+       "proj": 3.7,
+       "ceil": 12.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.1,
-       "wk14": 3.0,
-       "etr14": null,
-       "etr13": null,
-       "etr11": 5.6
+       "last": 3.0,
+       "etr": [
+        1.5,
+        null,
+        5.6
+       ]
       },
       {
        "name": "Michael Pittman Jr.",
        "pos": "WR",
-       "proj": 3.7,
-       "ceil": 9.6,
+       "proj": 3.6,
+       "ceil": 9.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.0,
-       "wk14": 1.7,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 1.7,
+       "etr": [
+        3.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Max Hurleman",
        "pos": "WR",
-       "proj": 3.6,
-       "ceil": 9.8,
+       "proj": 3.5,
+       "ceil": 9.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.4,
-       "wk14": 0.0,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        2.4,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -2322,28 +2738,39 @@
    "total": 43.5,
    "fav": "TB",
    "spread": 6.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "NO",
      "spread": 6.5,
      "implied": 18.5,
-     "implied14": 19.8,
+     "implied_prev": 19.8,
      "season": 21.5,
      "out": [],
+     "missed": [
+      {
+       "name": "Tyler Shough",
+       "pos": "QB",
+       "ppg": 18.1,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Spencer Rattler",
        "pos": "QB",
-       "proj": 16.4,
-       "ceil": 25.7,
+       "proj": 16.2,
+       "ceil": 25.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 25.0,
-       "wk14": 35.9,
-       "etr14": 14.7,
-       "etr13": 15.8,
-       "etr11": null
+       "last": 35.9,
+       "etr": [
+        14.7,
+        15.8,
+        null
+       ]
       },
       {
        "name": "Chris Olave",
@@ -2354,38 +2781,44 @@
        "back": false,
        "nosheet": false,
        "season": 18.0,
-       "wk14": 30.6,
-       "etr14": 14.2,
-       "etr13": 14.8,
-       "etr11": 14.8
+       "last": 30.6,
+       "etr": [
+        14.2,
+        14.8,
+        14.8
+       ]
       },
       {
        "name": "Travis Etienne Jr.",
        "pos": "RB",
        "proj": 11.6,
-       "ceil": 21.9,
+       "ceil": 21.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.0,
-       "wk14": 14.9,
-       "etr14": 11.5,
-       "etr13": 11.9,
-       "etr11": 10.0
+       "last": 14.9,
+       "etr": [
+        11.5,
+        11.9,
+        10.0
+       ]
       },
       {
        "name": "Devaughn Vele",
        "pos": "WR",
-       "proj": 8.4,
-       "ceil": 17.4,
+       "proj": 8.3,
+       "ceil": 17.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 10.6,
-       "wk14": 6.1,
-       "etr14": 7.8,
-       "etr13": 7.5,
-       "etr11": 5.6
+       "last": 6.1,
+       "etr": [
+        7.8,
+        7.5,
+        5.6
+       ]
       },
       {
        "name": "Jordyn Tyson",
@@ -2396,80 +2829,92 @@
        "back": false,
        "nosheet": false,
        "season": 8.5,
-       "wk14": 11.6,
-       "etr14": 8.2,
-       "etr13": 10.1,
-       "etr11": 13.6
+       "last": 11.6,
+       "etr": [
+        8.2,
+        10.1,
+        13.6
+       ]
       },
       {
        "name": "Audric Estime",
        "pos": "RB",
-       "proj": 6.5,
-       "ceil": 13.6,
+       "proj": 6.4,
+       "ceil": 13.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.9,
-       "wk14": 0.8,
-       "etr14": 6.8,
-       "etr13": null,
-       "etr11": null
+       "last": 0.8,
+       "etr": [
+        6.8,
+        null,
+        null
+       ]
       },
       {
        "name": "Juwan Johnson",
        "pos": "TE",
-       "proj": 6.2,
-       "ceil": 14.6,
+       "proj": 6.1,
+       "ceil": 14.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.2,
-       "wk14": 13.0,
-       "etr14": 4.5,
-       "etr13": 5.9,
-       "etr11": 6.1
+       "last": 13.0,
+       "etr": [
+        4.5,
+        5.9,
+        6.1
+       ]
       },
       {
        "name": "Alvin Kamara",
        "pos": "RB",
-       "proj": 4.9,
-       "ceil": 13.0,
+       "proj": 4.8,
+       "ceil": 12.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.5,
-       "wk14": 1.5,
-       "etr14": 3.2,
-       "etr13": 3.6,
-       "etr11": 7.4
+       "last": 1.5,
+       "etr": [
+        3.2,
+        3.6,
+        7.4
+       ]
       },
       {
        "name": "Noah Fant",
        "pos": "TE",
-       "proj": 3.8,
-       "ceil": 9.0,
+       "proj": 3.7,
+       "ceil": 8.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.7,
-       "wk14": 0.0,
-       "etr14": 4.2,
-       "etr13": 2.7,
-       "etr11": 2.8
+       "last": 0.0,
+       "etr": [
+        4.2,
+        2.7,
+        2.8
+       ]
       },
       {
        "name": "Oscar Delp",
        "pos": "TE",
-       "proj": 1.6,
-       "ceil": 5.5,
+       "proj": 1.5,
+       "ceil": 5.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 1.1,
-       "wk14": 2.2,
-       "etr14": 1.1,
-       "etr13": null,
-       "etr11": null
+       "last": 2.2,
+       "etr": [
+        1.1,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -2477,9 +2922,23 @@
      "team": "TB",
      "spread": -6.5,
      "implied": 25.0,
-     "implied14": 20.5,
+     "implied_prev": 20.5,
      "season": 22.8,
      "out": [],
+     "missed": [
+      {
+       "name": "Kenny Gainwell",
+       "pos": "RB",
+       "ppg": 7.5,
+       "last": 12
+      },
+      {
+       "name": "Chris Godwin Jr.",
+       "pos": "WR",
+       "ppg": 6.5,
+       "last": 13
+      }
+     ],
      "players": [
       {
        "name": "Bucky Irving",
@@ -2490,10 +2949,12 @@
        "back": false,
        "nosheet": false,
        "season": 19.4,
-       "wk14": 9.8,
-       "etr14": 21.7,
-       "etr13": 23.0,
-       "etr11": 17.1
+       "last": 9.8,
+       "etr": [
+        21.7,
+        23.0,
+        17.1
+       ]
       },
       {
        "name": "Baker Mayfield",
@@ -2504,10 +2965,12 @@
        "back": false,
        "nosheet": false,
        "season": 17.6,
-       "wk14": 31.2,
-       "etr14": 15.3,
-       "etr13": 15.3,
-       "etr11": 16.3
+       "last": 31.2,
+       "etr": [
+        15.3,
+        15.3,
+        16.3
+       ]
       },
       {
        "name": "Emeka Egbuka",
@@ -2518,38 +2981,44 @@
        "back": false,
        "nosheet": false,
        "season": 11.1,
-       "wk14": 8.9,
-       "etr14": 11.6,
-       "etr13": 10.9,
-       "etr11": 12.4
+       "last": 8.9,
+       "etr": [
+        11.6,
+        10.9,
+        12.4
+       ]
       },
       {
        "name": "Cade Otton",
        "pos": "TE",
-       "proj": 8.8,
-       "ceil": 17.5,
+       "proj": 8.7,
+       "ceil": 17.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.4,
-       "wk14": 21.5,
-       "etr14": 7.8,
-       "etr13": 7.4,
-       "etr11": 8.7
+       "last": 21.5,
+       "etr": [
+        7.8,
+        7.4,
+        8.7
+       ]
       },
       {
        "name": "Ted Hurst III",
        "pos": "WR",
        "proj": 8.7,
-       "ceil": 18.9,
+       "ceil": 19.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.9,
-       "wk14": 25.5,
-       "etr14": 7.4,
-       "etr13": 6.0,
-       "etr11": null
+       "last": 25.5,
+       "etr": [
+        7.4,
+        6.0,
+        null
+       ]
       },
       {
        "name": "Jalen McMillan",
@@ -2560,52 +3029,60 @@
        "back": false,
        "nosheet": false,
        "season": 3.7,
-       "wk14": 11.2,
-       "etr14": 6.1,
-       "etr13": 1.6,
-       "etr11": null
+       "last": 11.2,
+       "etr": [
+        6.1,
+        1.6,
+        null
+       ]
       },
       {
        "name": "Tez Johnson",
        "pos": "WR",
        "proj": 4.6,
-       "ceil": 11.7,
+       "ceil": 11.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.1,
-       "wk14": 3.4,
-       "etr14": 4.0,
-       "etr13": null,
-       "etr11": 6.6
+       "last": 3.4,
+       "etr": [
+        4.0,
+        null,
+        6.6
+       ]
       },
       {
        "name": "Sean Tucker",
        "pos": "RB",
-       "proj": 3.3,
-       "ceil": 10.4,
+       "proj": 3.2,
+       "ceil": 10.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.0,
-       "wk14": 2.4,
-       "etr14": 1.8,
-       "etr13": 5.3,
-       "etr11": null
+       "last": 2.4,
+       "etr": [
+        1.8,
+        5.3,
+        null
+       ]
       },
       {
        "name": "Josh Williams",
        "pos": "RB",
-       "proj": 3.2,
-       "ceil": 9.1,
+       "proj": 3.0,
+       "ceil": 8.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.6,
-       "wk14": 7.7,
-       "etr14": 2.0,
-       "etr13": null,
-       "etr11": null
+       "last": 7.7,
+       "etr": [
+        2.0,
+        null,
+        null
+       ]
       },
       {
        "name": "Bauer Sharp",
@@ -2616,10 +3093,12 @@
        "back": false,
        "nosheet": false,
        "season": 1.5,
-       "wk14": 4.8,
-       "etr14": 2.5,
-       "etr13": null,
-       "etr11": null
+       "last": 4.8,
+       "etr": [
+        2.5,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -2632,14 +3111,18 @@
    "total": 48.5,
    "fav": "TEN",
    "spread": 1.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "IND",
      "spread": 1.5,
      "implied": 23.5,
-     "implied14": 19.2,
+     "implied_prev": 19.2,
      "season": 20.6,
-     "out": [],
+     "out": [
+      "Drew Ogletree"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "Jonathan Taylor",
@@ -2650,94 +3133,108 @@
        "back": false,
        "nosheet": false,
        "season": 18.4,
-       "wk14": 26.5,
-       "etr14": 18.8,
-       "etr13": null,
-       "etr11": null
+       "last": 26.5,
+       "etr": [
+        18.8,
+        null,
+        null
+       ]
       },
       {
        "name": "Anthony Richardson Sr.",
        "pos": "QB",
-       "proj": 20.9,
-       "ceil": 32.5,
+       "proj": 20.8,
+       "ceil": 32.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 22.5,
-       "wk14": 26.5,
-       "etr14": 17.6,
-       "etr13": null,
-       "etr11": null
+       "last": 26.5,
+       "etr": [
+        17.6,
+        null,
+        null
+       ]
       },
       {
        "name": "Tyler Warren",
        "pos": "TE",
-       "proj": 11.2,
-       "ceil": 20.8,
+       "proj": 11.3,
+       "ceil": 21.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.9,
-       "wk14": 6.4,
-       "etr14": 10.7,
-       "etr13": null,
-       "etr11": null
+       "last": 6.4,
+       "etr": [
+        10.7,
+        null,
+        null
+       ]
       },
       {
        "name": "Laquon Treadwell",
        "pos": "WR",
-       "proj": 6.1,
-       "ceil": 14.0,
+       "proj": 6.2,
+       "ceil": 14.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.7,
-       "wk14": 10.6,
-       "etr14": 5.2,
-       "etr13": null,
-       "etr11": null
+       "last": 10.6,
+       "etr": [
+        5.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Anthony Gould",
        "pos": "WR",
-       "proj": 5.4,
-       "ceil": 12.4,
+       "proj": 5.5,
+       "ceil": 12.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.3,
-       "wk14": 11.4,
-       "etr14": 5.4,
-       "etr13": null,
-       "etr11": null
+       "last": 11.4,
+       "etr": [
+        5.4,
+        null,
+        null
+       ]
       },
       {
        "name": "Ashton Dulin",
        "pos": "WR",
        "proj": 4.4,
-       "ceil": 10.9,
+       "ceil": 11.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.5,
-       "wk14": 3.8,
-       "etr14": 4.3,
-       "etr13": null,
-       "etr11": null
+       "last": 3.8,
+       "etr": [
+        4.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Deion Burks",
        "pos": "WR",
        "proj": 3.7,
-       "ceil": 9.2,
+       "ceil": 9.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 1.6,
-       "wk14": 1.3,
-       "etr14": 4.1,
-       "etr13": null,
-       "etr11": null
+       "last": 1.3,
+       "etr": [
+        4.1,
+        null,
+        null
+       ]
       },
       {
        "name": "Quez Watkins",
@@ -2748,38 +3245,28 @@
        "back": false,
        "nosheet": false,
        "season": 4.9,
-       "wk14": 11.1,
-       "etr14": 1.5,
-       "etr13": null,
-       "etr11": null
+       "last": 11.1,
+       "etr": [
+        1.5,
+        null,
+        null
+       ]
       },
       {
        "name": "DJ Giddens",
        "pos": "RB",
-       "proj": 2.6,
-       "ceil": 8.3,
+       "proj": 2.5,
+       "ceil": 8.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.2,
-       "wk14": 1.8,
-       "etr14": 1.5,
-       "etr13": null,
-       "etr11": null
-      },
-      {
-       "name": "Drew Ogletree",
-       "pos": "TE",
-       "proj": 1.5,
-       "ceil": 5.6,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": null,
-       "wk14": "DNP",
-       "etr14": 1.0,
-       "etr13": null,
-       "etr11": null
+       "last": 1.8,
+       "etr": [
+        1.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Harrison Bryant",
@@ -2790,24 +3277,28 @@
        "back": false,
        "nosheet": false,
        "season": null,
-       "wk14": 0.0,
-       "etr14": 1.0,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.0,
+        null,
+        null
+       ]
       },
       {
        "name": "Pharaoh Brown",
        "pos": "TE",
-       "proj": 1.4,
-       "ceil": 5.0,
+       "proj": 1.3,
+       "ceil": 4.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
-       "season": 0.8,
-       "wk14": 0.0,
-       "etr14": 1.0,
-       "etr13": null,
-       "etr11": null
+       "season": 0.9,
+       "last": 0.0,
+       "etr": [
+        1.0,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -2815,93 +3306,115 @@
      "team": "TEN",
      "spread": -1.5,
      "implied": 25.0,
-     "implied14": 22.0,
+     "implied_prev": 22.0,
      "season": 20.6,
-     "out": [],
+     "out": [
+      "Nick Singleton"
+     ],
+     "missed": [
+      {
+       "name": "Chimere Dike",
+       "pos": "WR",
+       "ppg": 5.1,
+       "last": 12
+      }
+     ],
      "players": [
+      {
+       "name": "Tony Pollard",
+       "pos": "RB",
+       "proj": 20.3,
+       "ceil": 34.5,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 16.5,
+       "last": 24.8,
+       "etr": [
+        18.1,
+        18.7,
+        19.3
+       ]
+      },
       {
        "name": "Cam Ward",
        "pos": "QB",
        "proj": 19.8,
-       "ceil": 30.3,
+       "ceil": 30.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 17.3,
-       "wk14": 21.5,
-       "etr14": 19.1,
-       "etr13": 13.8,
-       "etr11": 19.1
-      },
-      {
-       "name": "Tony Pollard",
-       "pos": "RB",
-       "proj": 19.4,
-       "ceil": 33.0,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 16.5,
-       "wk14": 24.8,
-       "etr14": 18.1,
-       "etr13": 18.7,
-       "etr11": 19.3
+       "last": 21.5,
+       "etr": [
+        19.1,
+        13.8,
+        19.1
+       ]
       },
       {
        "name": "Carnell Tate",
        "pos": "WR",
-       "proj": 18.2,
-       "ceil": 31.8,
+       "proj": 18.3,
+       "ceil": 31.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 16.5,
-       "wk14": 26.2,
-       "etr14": 19.0,
-       "etr13": 12.6,
-       "etr11": 15.9
+       "last": 26.2,
+       "etr": [
+        19.0,
+        12.6,
+        15.9
+       ]
       },
       {
        "name": "Elic Ayomanor",
        "pos": "WR",
        "proj": 7.6,
-       "ceil": 16.6,
+       "ceil": 16.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.8,
-       "wk14": 7.9,
-       "etr14": 7.4,
-       "etr13": 7.8,
-       "etr11": 10.5
-      },
-      {
-       "name": "Gunnar Helm",
-       "pos": "TE",
-       "proj": 7.5,
-       "ceil": 15.8,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 5.5,
-       "wk14": 14.3,
-       "etr14": 6.3,
-       "etr13": 6.2,
-       "etr11": 7.5
+       "last": 7.9,
+       "etr": [
+        7.4,
+        7.8,
+        10.5
+       ]
       },
       {
        "name": "Xavier Restrepo",
        "pos": "WR",
        "proj": 7.4,
-       "ceil": 14.3,
+       "ceil": 14.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.5,
-       "wk14": 5.9,
-       "etr14": 9.2,
-       "etr13": 3.9,
-       "etr11": 2.9
+       "last": 5.9,
+       "etr": [
+        9.2,
+        3.9,
+        2.9
+       ]
+      },
+      {
+       "name": "Gunnar Helm",
+       "pos": "TE",
+       "proj": 7.4,
+       "ceil": 15.6,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 5.5,
+       "last": 14.3,
+       "etr": [
+        6.3,
+        6.2,
+        7.5
+       ]
       },
       {
        "name": "Calvin Ridley",
@@ -2912,38 +3425,28 @@
        "back": false,
        "nosheet": false,
        "season": 3.9,
-       "wk14": 0.0,
-       "etr14": 4.1,
-       "etr13": 4.3,
-       "etr11": 2.1
+       "last": 0.0,
+       "etr": [
+        4.1,
+        4.3,
+        2.1
+       ]
       },
       {
        "name": "Daniel Bellinger",
        "pos": "TE",
-       "proj": 4.1,
-       "ceil": 9.6,
+       "proj": 4.0,
+       "ceil": 9.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.6,
-       "wk14": 1.3,
-       "etr14": 4.1,
-       "etr13": 3.3,
-       "etr11": 4.0
-      },
-      {
-       "name": "Nick Singleton",
-       "pos": "RB",
-       "proj": 2.9,
-       "ceil": 6.8,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": null,
-       "wk14": "DNP",
-       "etr14": 2.0,
-       "etr13": null,
-       "etr11": null
+       "last": 1.3,
+       "etr": [
+        4.1,
+        3.3,
+        4.0
+       ]
       }
      ]
     }
@@ -2956,14 +3459,26 @@
    "total": 41.5,
    "fav": "WAS",
    "spread": 5.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "ATL",
      "spread": 5.5,
      "implied": 18.0,
-     "implied14": 17.0,
+     "implied_prev": 17.0,
      "season": 18.5,
-     "out": [],
+     "out": [
+      "Jam Miller",
+      "Olamide Zaccheaus"
+     ],
+     "missed": [
+      {
+       "name": "Michael Penix Jr.",
+       "pos": "QB",
+       "ppg": 14.1,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Bijan Robinson",
@@ -2974,10 +3489,12 @@
        "back": false,
        "nosheet": false,
        "season": 20.4,
-       "wk14": 14.4,
-       "etr14": 23.3,
-       "etr13": 24.7,
-       "etr11": null
+       "last": 14.4,
+       "etr": [
+        23.3,
+        24.7,
+        null
+       ]
       },
       {
        "name": "Drake London",
@@ -2988,24 +3505,28 @@
        "back": false,
        "nosheet": false,
        "season": 16.9,
-       "wk14": 29.6,
-       "etr14": 12.7,
-       "etr13": 18.9,
-       "etr11": null
+       "last": 29.6,
+       "etr": [
+        12.7,
+        18.9,
+        null
+       ]
       },
       {
        "name": "Andy Dalton",
        "pos": "QB",
-       "proj": 12.6,
-       "ceil": 20.8,
+       "proj": 12.5,
+       "ceil": 20.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.2,
-       "wk14": 18.0,
-       "etr14": 10.8,
-       "etr13": null,
-       "etr11": null
+       "last": 18.0,
+       "etr": [
+        10.8,
+        null,
+        null
+       ]
       },
       {
        "name": "Kyle Pitts Sr.",
@@ -3016,66 +3537,76 @@
        "back": false,
        "nosheet": false,
        "season": 7.5,
-       "wk14": 6.8,
-       "etr14": 6.5,
-       "etr13": 9.8,
-       "etr11": null
+       "last": 6.8,
+       "etr": [
+        6.5,
+        9.8,
+        null
+       ]
       },
       {
        "name": "Jahan Dotson",
        "pos": "WR",
-       "proj": 5.8,
-       "ceil": 13.8,
+       "proj": 5.7,
+       "ceil": 13.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.8,
-       "wk14": 1.7,
-       "etr14": 4.9,
-       "etr13": null,
-       "etr11": null
+       "last": 1.7,
+       "etr": [
+        4.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Zachariah Branch",
        "pos": "WR",
        "proj": 4.3,
-       "ceil": 9.9,
+       "ceil": 10.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.9,
-       "wk14": 5.2,
-       "etr14": 4.3,
-       "etr13": 4.4,
-       "etr11": null
+       "last": 5.2,
+       "etr": [
+        4.3,
+        4.4,
+        null
+       ]
       },
       {
        "name": "Khalil Herbert",
        "pos": "RB",
-       "proj": 3.1,
-       "ceil": 9.7,
+       "proj": 3.0,
+       "ceil": 9.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.0,
-       "wk14": 5.9,
-       "etr14": 1.5,
-       "etr13": null,
-       "etr11": null
+       "last": 5.9,
+       "etr": [
+        1.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Austin Hooper",
        "pos": "TE",
-       "proj": 2.2,
-       "ceil": 7.6,
+       "proj": 2.1,
+       "ceil": 7.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.9,
-       "wk14": 0.0,
-       "etr14": 1.1,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.1,
+        null,
+        null
+       ]
       },
       {
        "name": "Charlie Woerner",
@@ -3086,10 +3617,12 @@
        "back": false,
        "nosheet": false,
        "season": 1.8,
-       "wk14": 2.5,
-       "etr14": 1.2,
-       "etr13": null,
-       "etr11": null
+       "last": 2.5,
+       "etr": [
+        1.2,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -3097,65 +3630,90 @@
      "team": "WAS",
      "spread": -5.5,
      "implied": 23.5,
-     "implied14": 20.8,
+     "implied_prev": 20.8,
      "season": 22.1,
-     "out": [],
+     "out": [
+      "Ben Sinnott",
+      "Dyami Brown"
+     ],
+     "missed": [
+      {
+       "name": "Marcus Mariota",
+       "pos": "QB",
+       "ppg": 16.6,
+       "last": 13
+      },
+      {
+       "name": "Antonio Williams",
+       "pos": "WR",
+       "ppg": 9.5,
+       "last": 12
+      }
+     ],
      "players": [
       {
        "name": "Jayden Daniels",
        "pos": "QB",
        "proj": 20.2,
-       "ceil": 30.7,
+       "ceil": 30.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 18.5,
-       "wk14": 14.7,
-       "etr14": 19.4,
-       "etr13": 17.9,
-       "etr11": null
+       "last": 14.7,
+       "etr": [
+        19.4,
+        17.9,
+        null
+       ]
       },
       {
        "name": "Stefon Diggs",
        "pos": "WR",
        "proj": 13.8,
-       "ceil": 25.7,
+       "ceil": 25.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.3,
-       "wk14": 8.8,
-       "etr14": 13.7,
-       "etr13": 12.2,
-       "etr11": null
+       "last": 8.8,
+       "etr": [
+        13.7,
+        12.2,
+        null
+       ]
       },
       {
        "name": "Jacory Croskey-Merritt",
        "pos": "RB",
-       "proj": 13.4,
-       "ceil": 25.2,
+       "proj": 13.3,
+       "ceil": 25.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.7,
-       "wk14": 17.4,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 17.4,
+       "etr": [
+        12.0,
+        11.8,
+        null
+       ]
       },
       {
        "name": "Chig Okonkwo",
        "pos": "TE",
-       "proj": 10.7,
-       "ceil": 20.1,
+       "proj": 10.8,
+       "ceil": 20.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.0,
-       "wk14": 4.2,
-       "etr14": 11.2,
-       "etr13": 10.2,
-       "etr11": null
+       "last": 4.2,
+       "etr": [
+        11.2,
+        10.2,
+        null
+       ]
       },
       {
        "name": "Treylon Burks",
@@ -3166,52 +3724,60 @@
        "back": false,
        "nosheet": false,
        "season": 6.3,
-       "wk14": 0.0,
-       "etr14": 8.1,
-       "etr13": 7.3,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        8.1,
+        7.3,
+        null
+       ]
       },
       {
        "name": "Austin Ekeler",
        "pos": "RB",
-       "proj": 7.2,
-       "ceil": 14.5,
+       "proj": 7.1,
+       "ceil": 14.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.8,
-       "wk14": 9.8,
-       "etr14": 6.9,
-       "etr13": 7.3,
-       "etr11": null
+       "last": 9.8,
+       "etr": [
+        6.9,
+        7.3,
+        null
+       ]
       },
       {
        "name": "Rachaad White",
        "pos": "RB",
-       "proj": 4.6,
-       "ceil": 13.6,
+       "proj": 4.5,
+       "ceil": 13.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 7.0,
-       "wk14": 3.5,
-       "etr14": 2.2,
-       "etr13": 4.0,
-       "etr11": null
+       "last": 3.5,
+       "etr": [
+        2.2,
+        4.0,
+        null
+       ]
       },
       {
        "name": "Van Jefferson",
        "pos": "WR",
-       "proj": 3.7,
-       "ceil": 10.2,
+       "proj": 3.6,
+       "ceil": 9.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.4,
-       "wk14": 1.4,
-       "etr14": 3.2,
-       "etr13": 2.3,
-       "etr11": null
+       "last": 1.4,
+       "etr": [
+        3.2,
+        2.3,
+        null
+       ]
       }
      ]
     }
@@ -3224,14 +3790,16 @@
    "total": 43.5,
    "fav": "NYJ",
    "spread": 3.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "NYJ",
      "spread": -3.5,
      "implied": 23.5,
-     "implied14": 20.2,
+     "implied_prev": 20.2,
      "season": 20.5,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Geno Smith",
@@ -3242,66 +3810,76 @@
        "back": false,
        "nosheet": false,
        "season": 14.7,
-       "wk14": 13.4,
-       "etr14": 13.7,
-       "etr13": null,
-       "etr11": 15.2
+       "last": 13.4,
+       "etr": [
+        13.7,
+        null,
+        15.2
+       ]
       },
       {
        "name": "Garrett Wilson",
        "pos": "WR",
        "proj": 13.9,
-       "ceil": 26.4,
+       "ceil": 26.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 14.0,
-       "wk14": 9.6,
-       "etr14": 12.5,
-       "etr13": null,
-       "etr11": 16.3
+       "last": 9.6,
+       "etr": [
+        12.5,
+        null,
+        16.3
+       ]
       },
       {
        "name": "Breece Hall",
        "pos": "RB",
        "proj": 13.9,
-       "ceil": 25.8,
+       "ceil": 25.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.7,
-       "wk14": 8.6,
-       "etr14": 11.9,
-       "etr13": null,
-       "etr11": 13.7
+       "last": 8.6,
+       "etr": [
+        11.9,
+        null,
+        13.7
+       ]
       },
       {
        "name": "Braelon Allen",
        "pos": "RB",
        "proj": 11.6,
-       "ceil": 22.6,
+       "ceil": 22.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.3,
-       "wk14": 8.3,
-       "etr14": 9.8,
-       "etr13": null,
-       "etr11": 8.3
+       "last": 8.3,
+       "etr": [
+        9.8,
+        null,
+        8.3
+       ]
       },
       {
        "name": "Omar Cooper Jr.",
        "pos": "WR",
-       "proj": 10.5,
-       "ceil": 21.4,
+       "proj": 10.4,
+       "ceil": 21.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 14.7,
-       "wk14": 4.9,
-       "etr14": 8.6,
-       "etr13": null,
-       "etr11": null
+       "last": 4.9,
+       "etr": [
+        8.6,
+        null,
+        null
+       ]
       },
       {
        "name": "Adonai Mitchell",
@@ -3312,10 +3890,12 @@
        "back": false,
        "nosheet": false,
        "season": 9.8,
-       "wk14": 7.1,
-       "etr14": 7.2,
-       "etr13": null,
-       "etr11": 10.5
+       "last": 7.1,
+       "etr": [
+        7.2,
+        null,
+        10.5
+       ]
       },
       {
        "name": "Mason Taylor",
@@ -3326,38 +3906,44 @@
        "back": false,
        "nosheet": false,
        "season": 7.5,
-       "wk14": 9.4,
-       "etr14": 5.4,
-       "etr13": null,
-       "etr11": 6.0
+       "last": 9.4,
+       "etr": [
+        5.4,
+        null,
+        6.0
+       ]
       },
       {
        "name": "Kenyon Sadiq",
        "pos": "TE",
-       "proj": 5.4,
-       "ceil": 12.6,
+       "proj": 5.3,
+       "ceil": 12.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.6,
-       "wk14": 4.4,
-       "etr14": 4.6,
-       "etr13": null,
-       "etr11": 7.0
+       "last": 4.4,
+       "etr": [
+        4.6,
+        null,
+        7.0
+       ]
       },
       {
        "name": "Isaiah Williams",
        "pos": "WR",
-       "proj": 2.1,
-       "ceil": 7.0,
+       "proj": 2.0,
+       "ceil": 6.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.2,
-       "wk14": 0.0,
-       "etr14": 1.2,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.2,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -3365,37 +3951,26 @@
      "team": "ARI",
      "spread": 3.5,
      "implied": 20.0,
-     "implied14": null,
+     "implied_prev": null,
      "season": 19.0,
      "out": [],
+     "missed": [],
      "players": [
-      {
-       "name": "Jeremiyah Love",
-       "pos": "RB",
-       "proj": 15.5,
-       "ceil": 36.3,
-       "sit": 0.0,
-       "back": true,
-       "nosheet": false,
-       "season": 8.9,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
-      },
       {
        "name": "Kedon Slovis",
        "pos": "QB",
-       "proj": 15.5,
-       "ceil": 24.2,
+       "proj": 15.4,
+       "ceil": 24.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 26.4,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 11.7,
-       "etr11": null
+       "last": "bye",
+       "etr": [
+        null,
+        11.7,
+        null
+       ]
       },
       {
        "name": "Trey McBride",
@@ -3406,66 +3981,92 @@
        "back": false,
        "nosheet": false,
        "season": 17.1,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 14.4,
-       "etr11": 13.9
+       "last": "bye",
+       "etr": [
+        null,
+        14.4,
+        13.9
+       ]
+      },
+      {
+       "name": "Jeremiyah Love",
+       "pos": "RB",
+       "proj": 14.3,
+       "ceil": 33.5,
+       "sit": 0.0,
+       "back": true,
+       "nosheet": false,
+       "season": 8.9,
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        null
+       ]
       },
       {
        "name": "Harrison Wallace III",
        "pos": "WR",
-       "proj": 9.2,
-       "ceil": 21.6,
+       "proj": 9.1,
+       "ceil": 21.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 10.5,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 7.4,
-       "etr11": null
+       "last": "bye",
+       "etr": [
+        null,
+        7.4,
+        null
+       ]
       },
       {
        "name": "Tyler Allgeier",
        "pos": "RB",
-       "proj": 8.6,
-       "ceil": 20.1,
+       "proj": 8.0,
+       "ceil": 18.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 10.7,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 14.4,
-       "etr11": 7.5
+       "last": "bye",
+       "etr": [
+        null,
+        14.4,
+        7.5
+       ]
       },
       {
        "name": "Simi Fehoko",
        "pos": "WR",
-       "proj": 5.4,
-       "ceil": 12.7,
+       "proj": 5.3,
+       "ceil": 12.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.2,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 7.3,
-       "etr11": 3.8
+       "last": "bye",
+       "etr": [
+        null,
+        7.3,
+        3.8
+       ]
       },
       {
        "name": "Reggie Virgil",
        "pos": "WR",
-       "proj": 5.0,
-       "ceil": 11.8,
+       "proj": 4.9,
+       "ceil": 11.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.2,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 2.0,
-       "etr11": 3.5
+       "last": "bye",
+       "etr": [
+        null,
+        2.0,
+        3.5
+       ]
       },
       {
        "name": "Elijah Higgins",
@@ -3476,24 +4077,28 @@
        "back": false,
        "nosheet": false,
        "season": 3.8,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 3.6,
-       "etr11": 3.7
+       "last": "bye",
+       "etr": [
+        null,
+        3.6,
+        3.7
+       ]
       },
       {
        "name": "Evan Hull",
        "pos": "RB",
-       "proj": 1.7,
-       "ceil": 4.0,
+       "proj": 1.5,
+       "ceil": 3.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 0.6,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": 2.7,
-       "etr11": null
+       "last": "bye",
+       "etr": [
+        null,
+        2.7,
+        null
+       ]
       }
      ]
     }
@@ -3506,112 +4111,130 @@
    "total": 51.5,
    "fav": "LAR",
    "spread": 3.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "DAL",
      "spread": 3.5,
      "implied": 24.0,
-     "implied14": null,
+     "implied_prev": null,
      "season": 29.6,
-     "out": [],
+     "out": [
+      "KaVontae Turpin"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "CeeDee Lamb",
        "pos": "WR",
-       "proj": 21.4,
-       "ceil": 50.3,
+       "proj": 21.3,
+       "ceil": 50.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 24.0,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 23.5
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        23.5
+       ]
       },
       {
        "name": "Dak Prescott",
        "pos": "QB",
-       "proj": 19.5,
+       "proj": 19.6,
        "ceil": 30.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 22.9,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 24.1
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        24.1
+       ]
       },
       {
        "name": "Javonte Williams",
        "pos": "RB",
-       "proj": 16.8,
-       "ceil": 39.3,
+       "proj": 16.7,
+       "ceil": 39.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 18.6,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 20.1
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        20.1
+       ]
       },
       {
        "name": "George Pickens",
        "pos": "WR",
-       "proj": 15.2,
-       "ceil": 35.7,
+       "proj": 15.1,
+       "ceil": 35.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 16.5,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 17.5
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        17.5
+       ]
       },
       {
        "name": "Ryan Flournoy",
        "pos": "WR",
-       "proj": 9.3,
-       "ceil": 21.9,
+       "proj": 9.2,
+       "ceil": 21.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.4,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 10.4
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        10.4
+       ]
       },
       {
        "name": "Brevyn Spann-Ford",
        "pos": "TE",
        "proj": 5.1,
-       "ceil": 15.1,
+       "ceil": 15.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.6,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        6.2
+       ]
       },
       {
        "name": "Luke Schoonmaker",
        "pos": "TE",
-       "proj": 2.6,
-       "ceil": 7.7,
+       "proj": 2.5,
+       "ceil": 7.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.1,
-       "wk14": "bye",
-       "etr14": null,
-       "etr13": null,
-       "etr11": 2.6
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        2.6
+       ]
       }
      ]
     },
@@ -3619,9 +4242,10 @@
      "team": "LAR",
      "spread": -3.5,
      "implied": 27.5,
-     "implied14": 21.0,
+     "implied_prev": 21.0,
      "season": 22.8,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Blake Corum",
@@ -3632,24 +4256,28 @@
        "back": false,
        "nosheet": false,
        "season": 13.7,
-       "wk14": 12.1,
-       "etr14": 18.7,
-       "etr13": null,
-       "etr11": null
+       "last": 12.1,
+       "etr": [
+        18.7,
+        null,
+        null
+       ]
       },
       {
        "name": "Matthew Stafford",
        "pos": "QB",
        "proj": 16.7,
-       "ceil": 27.3,
+       "ceil": 27.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.9,
-       "wk14": 7.0,
-       "etr14": 13.5,
-       "etr13": null,
-       "etr11": null
+       "last": 7.0,
+       "etr": [
+        13.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Kyren Williams",
@@ -3660,24 +4288,28 @@
        "back": false,
        "nosheet": false,
        "season": 14.5,
-       "wk14": 3.5,
-       "etr14": 10.2,
-       "etr13": null,
-       "etr11": null
+       "last": 3.5,
+       "etr": [
+        10.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Konata Mumpfield",
        "pos": "WR",
-       "proj": 9.7,
-       "ceil": 19.4,
+       "proj": 9.8,
+       "ceil": 19.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.9,
-       "wk14": 9.7,
-       "etr14": 10.7,
-       "etr13": null,
-       "etr11": null
+       "last": 9.7,
+       "etr": [
+        10.7,
+        null,
+        null
+       ]
       },
       {
        "name": "Tyler Higbee",
@@ -3688,10 +4320,12 @@
        "back": false,
        "nosheet": false,
        "season": 7.2,
-       "wk14": 6.7,
-       "etr14": 8.4,
-       "etr13": null,
-       "etr11": null
+       "last": 6.7,
+       "etr": [
+        8.4,
+        null,
+        null
+       ]
       },
       {
        "name": "Colby Parkinson",
@@ -3702,38 +4336,44 @@
        "back": false,
        "nosheet": false,
        "season": 5.1,
-       "wk14": 8.3,
-       "etr14": 7.2,
-       "etr13": null,
-       "etr11": null
+       "last": 8.3,
+       "etr": [
+        7.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Max Klare",
        "pos": "TE",
-       "proj": 4.5,
-       "ceil": 11.4,
+       "proj": 4.4,
+       "ceil": 11.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
-       "season": 5.4,
-       "wk14": 2.1,
-       "etr14": 3.8,
-       "etr13": null,
-       "etr11": null
+       "season": 5.3,
+       "last": 2.1,
+       "etr": [
+        3.8,
+        null,
+        null
+       ]
       },
       {
        "name": "Tutu Atwell",
        "pos": "WR",
        "proj": 4.4,
-       "ceil": 13.4,
+       "ceil": 13.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.9,
-       "wk14": 7.8,
-       "etr14": 2.5,
-       "etr13": null,
-       "etr11": null
+       "last": 7.8,
+       "etr": [
+        2.5,
+        null,
+        null
+       ]
       },
       {
        "name": "CJ Daniels",
@@ -3744,24 +4384,28 @@
        "back": false,
        "nosheet": false,
        "season": 2.1,
-       "wk14": 3.0,
-       "etr14": 2.5,
-       "etr13": null,
-       "etr11": null
+       "last": 3.0,
+       "etr": [
+        2.5,
+        null,
+        null
+       ]
       },
       {
        "name": "Xavier Smith",
        "pos": "WR",
-       "proj": 3.1,
-       "ceil": 8.4,
+       "proj": 3.0,
+       "ceil": 8.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.6,
-       "wk14": 3.2,
-       "etr14": 3.1,
-       "etr13": null,
-       "etr11": null
+       "last": 3.2,
+       "etr": [
+        3.1,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -3774,98 +4418,112 @@
    "total": 44.5,
    "fav": "DEN",
    "spread": 6.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "DEN",
      "spread": -6.5,
      "implied": 25.5,
-     "implied14": 23.2,
+     "implied_prev": 23.2,
      "season": 23.5,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Bo Nix",
        "pos": "QB",
        "proj": 17.8,
-       "ceil": 27.5,
+       "ceil": 27.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.2,
-       "wk14": 21.2,
-       "etr14": 17.3,
-       "etr13": 17.2,
-       "etr11": 18.7
+       "last": 21.2,
+       "etr": [
+        17.3,
+        17.2,
+        18.7
+       ]
       },
       {
        "name": "Jonah Coleman",
        "pos": "RB",
        "proj": 16.5,
-       "ceil": 28.8,
+       "ceil": 28.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.9,
-       "wk14": 10.9,
-       "etr14": 16.6,
-       "etr13": 19.7,
-       "etr11": 19.9
+       "last": 10.9,
+       "etr": [
+        16.6,
+        19.7,
+        19.9
+       ]
       },
       {
        "name": "RJ Harvey",
        "pos": "RB",
-       "proj": 11.3,
-       "ceil": 21.7,
+       "proj": 11.2,
+       "ceil": 21.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.5,
-       "wk14": 15.1,
-       "etr14": 10.2,
-       "etr13": 9.0,
-       "etr11": null
+       "last": 15.1,
+       "etr": [
+        10.2,
+        9.0,
+        null
+       ]
       },
       {
        "name": "Pat Bryant",
        "pos": "WR",
-       "proj": 10.1,
-       "ceil": 20.6,
+       "proj": 10.0,
+       "ceil": 20.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.7,
-       "wk14": 17.9,
-       "etr14": 9.1,
-       "etr13": 6.6,
-       "etr11": 7.8
+       "last": 17.9,
+       "etr": [
+        9.1,
+        6.6,
+        7.8
+       ]
       },
       {
        "name": "Jaylen Waddle",
        "pos": "WR",
        "proj": 10.0,
-       "ceil": 19.8,
+       "ceil": 19.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.6,
-       "wk14": 9.7,
-       "etr14": 10.3,
-       "etr13": 10.7,
-       "etr11": 12.6
+       "last": 9.7,
+       "etr": [
+        10.3,
+        10.7,
+        12.6
+       ]
       },
       {
        "name": "Courtland Sutton",
        "pos": "WR",
        "proj": 6.5,
-       "ceil": 15.3,
+       "ceil": 15.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.9,
-       "wk14": 5.5,
-       "etr14": 5.7,
-       "etr13": 7.7,
-       "etr11": 9.6
+       "last": 5.5,
+       "etr": [
+        5.7,
+        7.7,
+        9.6
+       ]
       },
       {
        "name": "Evan Engram",
@@ -3876,10 +4534,12 @@
        "back": false,
        "nosheet": false,
        "season": 4.9,
-       "wk14": 3.7,
-       "etr14": 5.3,
-       "etr13": 5.4,
-       "etr11": 6.0
+       "last": 3.7,
+       "etr": [
+        5.3,
+        5.4,
+        6.0
+       ]
       },
       {
        "name": "Marvin Mims Jr.",
@@ -3890,66 +4550,76 @@
        "back": false,
        "nosheet": false,
        "season": 3.0,
-       "wk14": 0.0,
-       "etr14": 3.1,
-       "etr13": null,
-       "etr11": 4.0
+       "last": 0.0,
+       "etr": [
+        3.1,
+        null,
+        4.0
+       ]
       },
       {
        "name": "Adam Trautman",
        "pos": "TE",
-       "proj": 2.9,
-       "ceil": 8.8,
+       "proj": 2.8,
+       "ceil": 8.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.1,
-       "wk14": 5.9,
-       "etr14": 2.0,
-       "etr13": 2.0,
-       "etr11": null
+       "last": 5.9,
+       "etr": [
+        2.0,
+        2.0,
+        null
+       ]
       },
       {
        "name": "Nate Adkins",
        "pos": "TE",
        "proj": 2.8,
-       "ceil": 8.7,
+       "ceil": 8.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.5,
-       "wk14": 1.4,
-       "etr14": 2.1,
-       "etr13": null,
-       "etr11": null
-      },
-      {
-       "name": "Tyler Badie",
-       "pos": "RB",
-       "proj": 2.2,
-       "ceil": 7.5,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 2.6,
-       "wk14": 0.0,
-       "etr14": 1.4,
-       "etr13": null,
-       "etr11": null
+       "last": 1.4,
+       "etr": [
+        2.1,
+        null,
+        null
+       ]
       },
       {
        "name": "Troy Franklin",
        "pos": "WR",
        "proj": 2.2,
-       "ceil": 7.1,
+       "ceil": 7.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 2.3,
-       "wk14": 4.7,
-       "etr14": 1.9,
-       "etr13": null,
-       "etr11": 2.0
+       "last": 4.7,
+       "etr": [
+        1.9,
+        null,
+        2.0
+       ]
+      },
+      {
+       "name": "Tyler Badie",
+       "pos": "RB",
+       "proj": 2.1,
+       "ceil": 7.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 2.6,
+       "last": 0.0,
+       "etr": [
+        1.4,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -3957,23 +4627,26 @@
      "team": "LV",
      "spread": 6.5,
      "implied": 19.0,
-     "implied14": 23.2,
+     "implied_prev": 23.2,
      "season": 23.8,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Ashton Jeanty",
        "pos": "RB",
-       "proj": 15.7,
-       "ceil": 27.3,
+       "proj": 15.6,
+       "ceil": 27.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 15.9,
-       "wk14": 12.5,
-       "etr14": 15.6,
-       "etr13": null,
-       "etr11": 12.8
+       "last": 12.5,
+       "etr": [
+        15.6,
+        null,
+        12.8
+       ]
       },
       {
        "name": "Fernando Mendoza",
@@ -3984,24 +4657,28 @@
        "back": false,
        "nosheet": false,
        "season": 15.0,
-       "wk14": 10.3,
-       "etr14": 17.3,
-       "etr13": null,
-       "etr11": 12.6
+       "last": 10.3,
+       "etr": [
+        17.3,
+        null,
+        12.6
+       ]
       },
       {
        "name": "Brock Bowers",
        "pos": "TE",
        "proj": 14.5,
-       "ceil": 26.4,
+       "ceil": 26.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 18.8,
-       "wk14": 8.5,
-       "etr14": 16.3,
-       "etr13": null,
-       "etr11": null
+       "last": 8.5,
+       "etr": [
+        16.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Tre Tucker",
@@ -4012,80 +4689,92 @@
        "back": false,
        "nosheet": false,
        "season": 11.3,
-       "wk14": 19.7,
-       "etr14": 8.4,
-       "etr13": null,
-       "etr11": 8.4
+       "last": 19.7,
+       "etr": [
+        8.4,
+        null,
+        8.4
+       ]
       },
       {
        "name": "Michael Mayer",
        "pos": "TE",
        "proj": 7.8,
-       "ceil": 16.3,
+       "ceil": 16.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.6,
-       "wk14": 5.7,
-       "etr14": 6.9,
-       "etr13": null,
-       "etr11": 10.2
+       "last": 5.7,
+       "etr": [
+        6.9,
+        null,
+        10.2
+       ]
       },
       {
        "name": "Mike Washington Jr.",
        "pos": "RB",
-       "proj": 5.3,
-       "ceil": 11.6,
+       "proj": 5.2,
+       "ceil": 11.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.1,
-       "wk14": 5.8,
-       "etr14": 5.9,
-       "etr13": null,
-       "etr11": null
+       "last": 5.8,
+       "etr": [
+        5.9,
+        null,
+        null
+       ]
       },
       {
        "name": "Jack Bech",
        "pos": "WR",
-       "proj": 5.2,
-       "ceil": 12.3,
+       "proj": 5.1,
+       "ceil": 12.1,
        "sit": 0.5,
        "back": false,
        "nosheet": false,
        "season": 7.5,
-       "wk14": 7.4,
-       "etr14": 4.6,
-       "etr13": null,
-       "etr11": 4.5
+       "last": 7.4,
+       "etr": [
+        4.6,
+        null,
+        4.5
+       ]
       },
       {
        "name": "Jalen Nailor",
        "pos": "WR",
-       "proj": 4.2,
-       "ceil": 11.2,
+       "proj": 4.1,
+       "ceil": 11.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.7,
-       "wk14": 1.7,
-       "etr14": 3.5,
-       "etr13": null,
-       "etr11": 5.1
+       "last": 1.7,
+       "etr": [
+        3.5,
+        null,
+        5.1
+       ]
       },
       {
        "name": "Connor Heyward",
        "pos": "RB",
-       "proj": 1.8,
-       "ceil": 6.4,
+       "proj": 1.7,
+       "ceil": 5.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": null,
-       "wk14": 1.7,
-       "etr14": 1.3,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.3,
+        null,
+        null
+       ]
       }
      ]
     }
@@ -4098,14 +4787,19 @@
    "total": 45.5,
    "fav": "MIN",
    "spread": 3.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "DET",
      "spread": 3.5,
      "implied": 21.0,
-     "implied14": 31.5,
+     "implied_prev": 31.5,
      "season": 28.8,
-     "out": [],
+     "out": [
+      "Brock Wright",
+      "Tyler Conklin"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "Jahmyr Gibbs",
@@ -4116,10 +4810,12 @@
        "back": true,
        "nosheet": false,
        "season": 31.1,
-       "wk14": "DNP",
-       "etr14": null,
-       "etr13": 30.3,
-       "etr11": 26.4
+       "last": "DNP",
+       "etr": [
+        null,
+        30.3,
+        26.4
+       ]
       },
       {
        "name": "Amon-Ra St. Brown",
@@ -4130,38 +4826,44 @@
        "back": false,
        "nosheet": false,
        "season": 20.5,
-       "wk14": 25.2,
-       "etr14": null,
-       "etr13": null,
-       "etr11": null
+       "last": 25.2,
+       "etr": [
+        23.3,
+        20.9,
+        21.0
+       ]
       },
       {
        "name": "Jared Goff",
        "pos": "QB",
-       "proj": 17.3,
-       "ceil": 26.0,
+       "proj": 17.2,
+       "ceil": 25.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 20.5,
-       "wk14": 25.8,
-       "etr14": 22.4,
-       "etr13": 21.2,
-       "etr11": 19.0
+       "last": 25.8,
+       "etr": [
+        22.4,
+        21.2,
+        19.0
+       ]
       },
       {
        "name": "Jameson Williams",
        "pos": "WR",
        "proj": 13.9,
-       "ceil": 26.9,
+       "ceil": 26.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 14.5,
-       "wk14": 34.5,
-       "etr14": 15.0,
-       "etr13": 13.2,
-       "etr11": 12.5
+       "last": 34.5,
+       "etr": [
+        15.0,
+        13.2,
+        12.5
+       ]
       },
       {
        "name": "Sam LaPorta",
@@ -4172,52 +4874,60 @@
        "back": false,
        "nosheet": false,
        "season": 10.0,
-       "wk14": 5.8,
-       "etr14": 13.0,
-       "etr13": 11.0,
-       "etr11": 9.8
-      },
-      {
-       "name": "Sione Vaki",
-       "pos": "RB",
-       "proj": 8.1,
-       "ceil": 13.8,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 3.9,
-       "wk14": 6.4,
-       "etr14": 19.0,
-       "etr13": null,
-       "etr11": null
+       "last": 5.8,
+       "etr": [
+        13.0,
+        11.0,
+        9.8
+       ]
       },
       {
        "name": "Isiah Pacheco",
        "pos": "RB",
-       "proj": 6.6,
-       "ceil": 13.9,
+       "proj": 5.1,
+       "ceil": 10.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.7,
-       "wk14": 8.7,
-       "etr14": 7.3,
-       "etr13": null,
-       "etr11": null
+       "last": 8.7,
+       "etr": [
+        7.3,
+        null,
+        null
+       ]
       },
       {
        "name": "Isaac TeSlaa",
        "pos": "WR",
-       "proj": 4.6,
-       "ceil": 11.5,
+       "proj": 4.5,
+       "ceil": 11.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.5,
-       "wk14": 1.2,
-       "etr14": 5.5,
-       "etr13": 5.1,
-       "etr11": 4.8
+       "last": 1.2,
+       "etr": [
+        5.5,
+        5.1,
+        4.8
+       ]
+      },
+      {
+       "name": "Sione Vaki",
+       "pos": "RB",
+       "proj": 4.4,
+       "ceil": 7.5,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "season": 3.9,
+       "last": 6.4,
+       "etr": [
+        19.0,
+        null,
+        null
+       ]
       }
      ]
     },
@@ -4225,23 +4935,28 @@
      "team": "MIN",
      "spread": -3.5,
      "implied": 24.5,
-     "implied14": 22.0,
+     "implied_prev": 22.0,
      "season": 19.5,
-     "out": [],
+     "out": [
+      "Gavin Bartholomew"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "Justin Jefferson",
        "pos": "WR",
-       "proj": 20.3,
-       "ceil": 34.0,
+       "proj": 20.4,
+       "ceil": 34.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 16.7,
-       "wk14": 15.3,
-       "etr14": null,
-       "etr13": 21.1,
-       "etr11": null
+       "last": 15.3,
+       "etr": [
+        null,
+        21.1,
+        null
+       ]
       },
       {
        "name": "Kirk Cousins",
@@ -4252,52 +4967,60 @@
        "back": false,
        "nosheet": false,
        "season": 18.2,
-       "wk14": 7.5,
-       "etr14": null,
-       "etr13": 18.4,
-       "etr11": null
+       "last": 7.5,
+       "etr": [
+        null,
+        18.4,
+        null
+       ]
       },
       {
        "name": "T.J. Hockenson",
        "pos": "TE",
        "proj": 11.9,
-       "ceil": 22.4,
+       "ceil": 22.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.6,
-       "wk14": 9.8,
-       "etr14": null,
-       "etr13": 12.6,
-       "etr11": null
+       "last": 9.8,
+       "etr": [
+        null,
+        12.6,
+        null
+       ]
       },
       {
        "name": "Aaron Jones Sr.",
        "pos": "RB",
        "proj": 11.3,
-       "ceil": 21.6,
+       "ceil": 21.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 11.9,
-       "wk14": 9.7,
-       "etr14": null,
-       "etr13": 10.8,
-       "etr11": null
+       "last": 9.7,
+       "etr": [
+        null,
+        10.8,
+        null
+       ]
       },
       {
        "name": "Jordan Mason",
        "pos": "RB",
-       "proj": 10.2,
-       "ceil": 20.1,
+       "proj": 10.1,
+       "ceil": 20.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.2,
-       "wk14": 11.0,
-       "etr14": null,
-       "etr13": 10.8,
-       "etr11": null
+       "last": 11.0,
+       "etr": [
+        null,
+        10.8,
+        null
+       ]
       },
       {
        "name": "Jordan Addison",
@@ -4308,24 +5031,28 @@
        "back": false,
        "nosheet": false,
        "season": 7.8,
-       "wk14": 10.0,
-       "etr14": null,
-       "etr13": 10.5,
-       "etr11": null
+       "last": 10.0,
+       "etr": [
+        null,
+        10.5,
+        null
+       ]
       },
       {
        "name": "Tai Felton",
        "pos": "WR",
        "proj": 3.2,
-       "ceil": 9.2,
+       "ceil": 9.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 3.7,
-       "wk14": 0.0,
-       "etr14": null,
-       "etr13": 2.3,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        null,
+        2.3,
+        null
+       ]
       }
      ]
     }
@@ -4338,112 +5065,131 @@
    "total": 38.5,
    "fav": "KC",
    "spread": 10.5,
+   "line_src": "your line",
    "teams": [
     {
      "team": "NE",
      "spread": 10.5,
      "implied": 14.0,
-     "implied14": 17.5,
+     "implied_prev": 17.5,
      "season": 22.4,
-     "out": [],
+     "out": [
+      "Eli Raridon",
+      "Kyle Williams"
+     ],
+     "missed": [],
      "players": [
       {
        "name": "Rhamondre Stevenson",
        "pos": "RB",
        "proj": 13.9,
-       "ceil": 23.8,
+       "ceil": 23.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 14.3,
-       "wk14": 7.5,
-       "etr14": null,
-       "etr13": 15.8,
-       "etr11": null
+       "last": 7.5,
+       "etr": [
+        null,
+        15.8,
+        null
+       ]
       },
       {
        "name": "Tommy DeVito",
        "pos": "QB",
-       "proj": 11.9,
-       "ceil": 19.1,
+       "proj": 11.8,
+       "ceil": 18.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 12.6,
-       "wk14": 4.8,
-       "etr14": null,
-       "etr13": 13.4,
-       "etr11": null
+       "last": 4.8,
+       "etr": [
+        null,
+        13.4,
+        null
+       ]
       },
       {
        "name": "Mack Hollins",
        "pos": "WR",
-       "proj": 8.4,
-       "ceil": 17.4,
+       "proj": 8.6,
+       "ceil": 17.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.2,
-       "wk14": 3.4,
-       "etr14": null,
-       "etr13": 7.3,
-       "etr11": null
+       "last": 3.4,
+       "etr": [
+        null,
+        7.3,
+        null
+       ]
       },
       {
        "name": "DeMario Douglas",
        "pos": "WR",
-       "proj": 7.3,
-       "ceil": 15.2,
+       "proj": 7.6,
+       "ceil": 15.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 9.7,
-       "wk14": 8.1,
-       "etr14": null,
-       "etr13": 6.5,
-       "etr11": null
+       "last": 8.1,
+       "etr": [
+        null,
+        6.5,
+        null
+       ]
       },
       {
        "name": "Hunter Henry",
        "pos": "TE",
-       "proj": 7.3,
-       "ceil": 15.1,
+       "proj": 7.5,
+       "ceil": 15.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.6,
-       "wk14": 7.3,
-       "etr14": null,
-       "etr13": 7.0,
-       "etr11": null
+       "last": 7.3,
+       "etr": [
+        null,
+        7.0,
+        null
+       ]
       },
       {
        "name": "Romeo Doubs",
        "pos": "WR",
        "proj": 7.2,
-       "ceil": 15.9,
+       "ceil": 15.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.9,
-       "wk14": 9.4,
-       "etr14": null,
-       "etr13": 5.9,
-       "etr11": null
+       "last": 9.4,
+       "etr": [
+        null,
+        5.9,
+        null
+       ]
       },
       {
        "name": "Efton Chism III",
        "pos": "WR",
-       "proj": 2.4,
-       "ceil": 8.2,
+       "proj": 2.8,
+       "ceil": 9.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 5.2,
-       "wk14": 0.0,
-       "etr14": null,
-       "etr13": 1.0,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        null,
+        1.0,
+        null
+       ]
       }
      ]
     },
@@ -4451,37 +5197,42 @@
      "team": "KC",
      "spread": -10.5,
      "implied": 24.5,
-     "implied14": 26.0,
+     "implied_prev": 26.0,
      "season": 24.5,
      "out": [],
+     "missed": [],
      "players": [
       {
        "name": "Kenneth Walker III",
        "pos": "RB",
-       "proj": 21.1,
-       "ceil": 35.7,
+       "proj": 21.0,
+       "ceil": 35.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 24.1,
-       "wk14": 10.5,
-       "etr14": 21.2,
-       "etr13": null,
-       "etr11": null
+       "last": 10.5,
+       "etr": [
+        21.2,
+        null,
+        null
+       ]
       },
       {
        "name": "Patrick Mahomes",
        "pos": "QB",
        "proj": 20.0,
-       "ceil": 29.5,
+       "ceil": 29.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 20.1,
-       "wk14": 16.9,
-       "etr14": 21.6,
-       "etr13": null,
-       "etr11": 21.1
+       "last": 16.9,
+       "etr": [
+        21.6,
+        null,
+        21.1
+       ]
       },
       {
        "name": "Travis Kelce",
@@ -4492,80 +5243,92 @@
        "back": false,
        "nosheet": false,
        "season": 13.6,
-       "wk14": 26.0,
-       "etr14": 12.3,
-       "etr13": null,
-       "etr11": 10.7
+       "last": 26.0,
+       "etr": [
+        12.3,
+        null,
+        10.7
+       ]
       },
       {
        "name": "Rashee Rice",
        "pos": "WR",
        "proj": 11.0,
-       "ceil": 21.2,
+       "ceil": 21.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 10.9,
-       "wk14": 5.5,
-       "etr14": 11.8,
-       "etr13": null,
-       "etr11": 13.4
+       "last": 5.5,
+       "etr": [
+        11.8,
+        null,
+        13.4
+       ]
       },
       {
        "name": "Josh Downs",
        "pos": "WR",
        "proj": 10.6,
-       "ceil": 20.7,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "season": 8.8,
-       "wk14": 3.7,
-       "etr14": 12.2,
-       "etr13": null,
-       "etr11": 10.5
-      },
-      {
-       "name": "Emmett Johnson",
-       "pos": "RB",
-       "proj": 9.4,
        "ceil": 20.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "season": 8.8,
+       "last": 3.7,
+       "etr": [
+        12.2,
+        null,
+        10.5
+       ]
+      },
+      {
+       "name": "Emmett Johnson",
+       "pos": "RB",
+       "proj": 9.3,
+       "ceil": 20.4,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
        "season": 11.9,
-       "wk14": 0.4,
-       "etr14": 6.9,
-       "etr13": null,
-       "etr11": 24.2
+       "last": 0.4,
+       "etr": [
+        6.9,
+        null,
+        24.2
+       ]
       },
       {
        "name": "Mike Gesicki",
        "pos": "TE",
-       "proj": 6.5,
-       "ceil": 15.1,
+       "proj": 6.4,
+       "ceil": 14.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 8.8,
-       "wk14": 5.9,
-       "etr14": 5.6,
-       "etr13": 7.6,
-       "etr11": null
+       "last": 5.9,
+       "etr": [
+        5.6,
+        7.6,
+        null
+       ]
       },
       {
        "name": "Xavier Worthy",
        "pos": "WR",
-       "proj": 5.8,
-       "ceil": 14.0,
+       "proj": 5.7,
+       "ceil": 13.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 6.7,
-       "wk14": 0.0,
-       "etr14": 5.5,
-       "etr13": null,
-       "etr11": 6.8
+       "last": 0.0,
+       "etr": [
+        5.5,
+        null,
+        6.8
+       ]
       },
       {
        "name": "Noah Gray",
@@ -4576,38 +5339,44 @@
        "back": false,
        "nosheet": false,
        "season": 4.7,
-       "wk14": 5.4,
-       "etr14": 4.8,
-       "etr13": null,
-       "etr11": 3.9
+       "last": 5.4,
+       "etr": [
+        4.8,
+        null,
+        3.9
+       ]
       },
       {
        "name": "Cyrus Allen",
        "pos": "WR",
        "proj": 4.4,
-       "ceil": 11.2,
+       "ceil": 11.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 4.3,
-       "wk14": 10.8,
-       "etr14": 4.3,
-       "etr13": null,
-       "etr11": 4.0
+       "last": 10.8,
+       "etr": [
+        4.3,
+        null,
+        4.0
+       ]
       },
       {
        "name": "Jake Briningstool",
        "pos": "TE",
-       "proj": 1.4,
-       "ceil": 4.9,
+       "proj": 1.3,
+       "ceil": 4.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
        "season": 0.8,
-       "wk14": 0.0,
-       "etr14": 1.2,
-       "etr13": null,
-       "etr11": null
+       "last": 0.0,
+       "etr": [
+        1.2,
+        null,
+        null
+       ]
       }
      ]
     }

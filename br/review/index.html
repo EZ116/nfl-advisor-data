@@ -35,6 +35,7 @@ main{padding:14px 16px;max-width:1500px;margin:0 auto}
 .imp{font-weight:700;font-size:15px}
 .pill{padding:1px 7px;border-radius:10px;font-size:12px;background:#f1f3f6;white-space:nowrap}
 .out{font-size:11px;color:var(--muted);width:100%}
+.stale{font-size:11px;padding:1px 6px;border-radius:8px;background:var(--dn1)}.mine{font-size:11px;color:var(--muted)}
 .appr{margin-left:auto}
 .appr.done{background:var(--ok);color:#fff;border-color:var(--ok)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -62,7 +63,7 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
 </head>
 <body>
 <header>
-  <h1 id="title">Battle Royale · Week 15 early projection review</h1>
+  <h1 id="title">Battle Royale · early projection review</h1>
   <div class="sub" id="meta"></div>
   <div class="bar">
     <span class="chip on" data-day="all">All</span><span class="chip" data-day="Thursday">Thu</span><span class="chip" data-day="Saturday">Sat</span><span class="chip" data-day="Sunday">Sun</span><span class="chip" data-day="Monday">Mon</span>
@@ -75,14 +76,13 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
   </div>
 </header>
 <main>
-  <p class="legend">Team totals: <span class="u2">big up (3+)</span><span class="u1">up</span><span class="d1">down</span><span class="d2">big down (3+)</span> versus Week 14 and versus the team's season scoring average. Player cells: Week 14 actual shaded against that week's ETR number; New shaded against the average of the ETR columns. Projections are full (if he plays); sit % has its own column (blank means no call). Click New or sit % to edit; changes stay in this browser until you download or copy them.</p>
+  <p class="legend">Team totals: <span class="u2">big up (3+)</span><span class="u1">up</span><span class="d1">down</span><span class="d2">big down (3+)</span> versus last week and versus the team's season scoring average. Player cells: last week's actual shaded against that week's ETR number; New shaded against the average of the ETR columns. Projections are full (if he plays); sit % has its own column (blank means no call). Click New or Sit % to edit; to make a sit call stick for the weekly build, add it to br/review/calls.csv; changes stay in this browser until you download or copy them.</p>
   <div id="games"></div>
 </main>
 <footer id="foot"></footer>
 <script>
 const TC={ARI:'#97233F',ATL:'#A71930',BAL:'#241773',BUF:'#00338D',CAR:'#0085CA',CHI:'#0B162A',CIN:'#FB4F14',CLE:'#311D00',DAL:'#003594',DEN:'#FB4F14',DET:'#0076B6',GB:'#203731',HOU:'#03202F',IND:'#002C5F',JAX:'#006778',KC:'#E31837',LAC:'#0080C6',LAR:'#003594',LV:'#000000',MIA:'#008E97',MIN:'#4F2683',NE:'#002244',NO:'#D3BC8D',NYG:'#0B2265',NYJ:'#125740',PHI:'#004C54',PIT:'#FFB612',SEA:'#002244',SF:'#AA0000',TB:'#D50A0A',TEN:'#4B92DB',WAS:'#5A1414'};
-const KEY='br-review-wk15';
-let S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');
+let KEY, S={approved:{},edits:{}};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));prog()};
 let D,day='all';
 const f1=v=>v==null?'':(typeof v==='number'?v.toFixed(1):v);
@@ -93,29 +93,30 @@ const arw=d=>d==null?'':(Math.abs(d)<0.5?'=':(d>0?(d>=3?'▲▲':'▲'):(d<=-3?'
 const pcls=(a,b,thr)=>{if(a==null||b==null||typeof a!=='number')return'';const r=(a-b)/Math.max(b,4);return Math.abs(r)<thr?'':(r>0?(r>2*thr?'u2':'u1'):(r<-2*thr?'d2':'d1'))};
 function prog(){const n=Object.values(S.approved).filter(Boolean).length;document.getElementById('prog').textContent=`${n} of 32 teams approved`}
 function teamHTML(t){
-  const d14=t.implied14==null?null:t.implied-t.implied14, ds=t.implied-t.season, ap=S.approved[t.team];
+  const PW=D.meta.prev, EC=D.meta.etr_cols;
+  const d14=t.implied_prev==null?null:t.implied-t.implied_prev, ds=t.implied-t.season, ap=S.approved[t.team];
   let h=`<div class="team" data-team="${t.team}"><div class="thead" style="--tc:${TC[t.team]||'#888'}">
   <span class="tname">${t.team}</span><span class="imp ${cls(d14==null?ds:d14)}">${arw(d14==null?ds:d14)} ${t.implied.toFixed(1)}</span>
   <span class="pill">${spr(t.spread)}</span>
-  <span class="pill ${cls(d14)}">vs Wk14 ${t.implied14==null?'bye':t.implied14.toFixed(1)+' '+arw(d14)+' '+sgn(d14)}</span>
+  <span class="pill ${cls(d14)}">vs Wk${PW} ${t.implied_prev==null?'bye':t.implied_prev.toFixed(1)+' '+arw(d14)+' '+sgn(d14)}</span>
   <span class="pill ${cls(ds)}">vs season ${t.season.toFixed(1)} ${arw(ds)} ${sgn(ds)}</span>
   <button class="btn appr ${ap?'done':''}" data-appr="${t.team}">${ap?'Approved':'Approve'}</button>
-  ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}</div>
-  <table><thead><tr><th>Player</th><th>New</th><th>Sit %</th><th>Season</th><th>Wk14 actual</th><th>ETR 14</th><th>ETR 13</th><th>ETR 11</th></tr></thead><tbody>`;
+  ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}${t.missed&&t.missed.length?`<span class="out">Missed Wk${PW}, not in table: ${t.missed.map(m=>`${m.name} ${m.pos} (${m.ppg} ppg, last Wk${m.last})`).join(', ')}</span>`:''}</div>
+  <table><thead><tr><th>Player</th><th>New</th><th>Sit %</th><th>Season</th><th>Wk${PW} actual</th>${EC.map(w=>`<th>ETR ${w}</th>`).join('')}</tr></thead><tbody>`;
   t.players.forEach((p,i)=>{
     const k=t.team+'|'+p.name, e=S.edits[k]||{}, pj=e.proj!=null?e.proj:p.proj, st=e.sit!=null?e.sit:Math.round(p.sit*100);
-    const etr=[p.etr14,p.etr13,p.etr11].filter(x=>x!=null), ea=etr.length?etr.reduce((a,b)=>a+b)/etr.length:null;
+    const etr=p.etr.filter(x=>x!=null), ea=etr.length?etr.reduce((a,b)=>a+b)/etr.length:null;
     const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'');
-    const w=p.wk14, wc=typeof w==='number'?pcls(w,p.etr14,.25):'';
+    const w=p.last, wc=typeof w==='number'?pcls(w,p.etr[0],.25):'';
     h+=`<tr class="${i>=6?'xtra':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
     <td class="new ${pcls(pj,ea,.12)}"><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}"></td><td class="sitc"><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}"></td>
-    <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td><td>${f1(p.etr14)}</td><td>${f1(p.etr13)}</td><td>${f1(p.etr11)}</td></tr>`});
+    <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td>${p.etr.map(x=>`<td>${f1(x)}</td>`).join('')}</tr>`});
   h+=`</tbody></table>${t.players.length>6?`<span class="more" data-more>Show ${t.players.length-6} more</span>`:''}</div>`;
   return h}
 function render(){
   const q=document.getElementById('q').value.trim().toLowerCase(), all=document.getElementById('all').checked;
   document.getElementById('games').innerHTML=D.games.filter(g=>day==='all'||g.kick.startsWith(day)).map(g=>
-   `<div class="game"><div class="gline"><b>${g.away} @ ${g.home}</b><span class="k">${g.kick}</span><span>${g.fav} −${g.spread}</span><span>Total ${g.total}</span></div><div class="teams">${g.teams.map(teamHTML).join('')}</div></div>`).join('');
+   `<div class="game"><div class="gline"><b>${g.away} @ ${g.home}</b><span class="k">${g.kick}</span><span>${g.fav} −${g.spread}</span><span>Total ${g.total}</span>${g.line_src==='nflverse'?'<span class="stale" title="From nflverse; can lag FanDuel. Set your own in br/review/lines.csv.">nflverse line, check it</span>':'<span class="mine">your line</span>'}</div><div class="teams">${g.teams.map(teamHTML).join('')}</div></div>`).join('');
   document.querySelectorAll('tr.xtra').forEach(r=>r.classList.toggle('hidden',!all&&!q));
   document.querySelectorAll('[data-more]').forEach(m=>m.classList.toggle('hidden',all||!!q));
   if(q){document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('hidden',!r.dataset.name.includes(q)))}
@@ -132,11 +133,14 @@ document.addEventListener('change',e=>{const i=e.target;if(!i.dataset.k)return;c
   if(!Object.keys(S.edits[i.dataset.k]).length)delete S.edits[i.dataset.k];save();render()});
 document.getElementById('q').addEventListener('input',render);document.getElementById('all').addEventListener('change',render);
 document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
-document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify(changes(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='br_review_wk15_changes.json';a.click()};
+document.getElementById('dl').onclick=()=>{const b=new Blob([JSON.stringify(changes(),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`br_review_wk${D.meta.week}_changes.json`;a.click()};
 document.getElementById('reset').onclick=()=>{if(confirm('Clear your approvals and edits in this browser?')){S={approved:{},edits:{}};save();render()}};
-fetch('wk15.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
+const wk=new URLSearchParams(location.search).get('wk');
+(wk?Promise.resolve({file:`wk${wk}.json`}):fetch('latest.json',{cache:'no-store'}).then(r=>r.json())).then(l=>fetch(l.file,{cache:'no-store'})).then(r=>r.json()).then(d=>{D=d;
+  KEY=`br-review-wk${d.meta.week}`; S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');
+  document.getElementById('title').textContent=`Battle Royale · Week ${d.meta.week} early projection review`; document.title=`BR Week ${d.meta.week} review`;
   document.getElementById('meta').textContent=`Built ${d.meta.built} · ${d.meta.status} · Lines: ${d.meta.lines}`;
-  document.getElementById('foot').textContent=`${d.meta.method} ${d.meta.note} This page reads br/review/wk15.json only; it does not change sheet.tsv or the sim.`;
+  document.getElementById('foot').textContent=`${d.meta.method} ${d.meta.note} This page reads br/review/wk${d.meta.week}.json only; it does not change sheet.tsv or the sim.`;
   render()});
 </script>
 </body>

@@ -1,0 +1,43 @@
+name: Battle Royale early projections
+# Builds next week's early projection review (br/review/wkNN.json + latest.json).
+# Reads br/input/sheet.tsv but never writes br/input/, so it cannot start a Battle Royale rebuild.
+on:
+  push:
+    branches: [main]
+    paths: ['br/input/sheet.tsv', 'br/review/calls.csv', 'br/review/lines.csv', 'br/early/**', '.github/workflows/br-early.yml']
+  schedule:
+    - cron: '0 14 * * 2'   # Tuesday 9 AM ET
+    - cron: '0 2 * * 3'    # Tuesday 9 PM ET, in case nflverse stats were late
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Week to build (blank = next week)'
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: br-early
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas
+      - name: Archive the pasted sheet and build
+        env:
+          WEEK: ${{ github.event.inputs.week }}
+        run: python br/early/early.py --archive ${WEEK:+--week "$WEEK"}
+      - name: Publish
+        run: |
+          git config user.name "br-early"
+          git config user.email "br-early@users.noreply.github.com"
+          git add br/early/sheets br/review/latest.json br/review/wk*.json
+          git commit -m "Battle Royale early projections rebuilt" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && exit 0; sleep $((i*7)); done; exit 1
