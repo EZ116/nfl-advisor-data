@@ -50,10 +50,9 @@ td.new{font-weight:700}
 td.new input{width:46px;text-align:right;font:inherit;font-weight:700;border:1px solid transparent;border-radius:4px;background:transparent;padding:1px 3px}
 td.new input:hover,td.new input:focus{border-color:var(--line);background:#fff}
 td.new input.edited{border-color:var(--ok);background:#fff}
-.sit{font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
-.sit input{width:30px;font-size:10px;text-align:right;border:1px solid transparent;background:transparent;color:var(--muted)}
-.sit input:hover,.sit input:focus{border-color:var(--line);background:#fff}
-.sit input.edited{border-color:var(--ok);color:var(--ink)}
+.sitc input{width:40px;font-size:12px;font-family:inherit;text-align:right;border:1px solid transparent;background:transparent;color:var(--muted)}
+.sitc input:hover,.sitc input:focus{border-color:var(--line);background:#fff}
+.sitc input.edited{border-color:var(--ok);color:var(--ink)}
 .u1{background:var(--up1)}.u2{background:var(--up2)}.d1{background:var(--dn1)}.d2{background:var(--dn2)}
 .dim{color:#a0a6b0}
 .more{font-size:11px;color:var(--ok);cursor:pointer;margin-top:4px;display:inline-block}
@@ -76,7 +75,7 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
   </div>
 </header>
 <main>
-  <p class="legend">Team totals: <span class="u2">big up (3+)</span><span class="u1">up</span><span class="d1">down</span><span class="d2">big down (3+)</span> versus Week 14 and versus the team's season scoring average. Player cells: Week 14 actual shaded against that week's ETR number; New shaded against the average of the ETR columns. Projections are full (if he plays); sit % is shown beside them. Click New or sit % to edit; changes stay in this browser until you download or copy them.</p>
+  <p class="legend">Team totals: <span class="u2">big up (3+)</span><span class="u1">up</span><span class="d1">down</span><span class="d2">big down (3+)</span> versus Week 14 and versus the team's season scoring average. Player cells: Week 14 actual shaded against that week's ETR number; New shaded against the average of the ETR columns. Projections are full (if he plays); sit % has its own column (blank means no call). Click New or sit % to edit; changes stay in this browser until you download or copy them.</p>
   <div id="games"></div>
 </main>
 <footer id="foot"></footer>
@@ -102,14 +101,14 @@ function teamHTML(t){
   <span class="pill ${cls(ds)}">vs season ${t.season.toFixed(1)} ${arw(ds)} ${sgn(ds)}</span>
   <button class="btn appr ${ap?'done':''}" data-appr="${t.team}">${ap?'Approved':'Approve'}</button>
   ${t.out.length?`<span class="out">Out: ${t.out.join(', ')}</span>`:''}</div>
-  <table><thead><tr><th>Player</th><th>New</th><th>Season</th><th>Wk14 actual</th><th>ETR 14</th><th>ETR 13</th><th>ETR 11</th></tr></thead><tbody>`;
+  <table><thead><tr><th>Player</th><th>New</th><th>Sit %</th><th>Season</th><th>Wk14 actual</th><th>ETR 14</th><th>ETR 13</th><th>ETR 11</th></tr></thead><tbody>`;
   t.players.forEach((p,i)=>{
     const k=t.team+'|'+p.name, e=S.edits[k]||{}, pj=e.proj!=null?e.proj:p.proj, st=e.sit!=null?e.sit:Math.round(p.sit*100);
     const etr=[p.etr14,p.etr13,p.etr11].filter(x=>x!=null), ea=etr.length?etr.reduce((a,b)=>a+b)/etr.length:null;
     const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'');
     const w=p.wk14, wc=typeof w==='number'?pcls(w,p.etr14,.25):'';
     h+=`<tr class="${i>=6?'xtra':''}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>
-    <td class="new ${pcls(pj,ea,.12)}"><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}"><span class="sit"><input data-k="${k}" data-f="sit" value="${st||''}" placeholder="–" class="${e.sit!=null?'edited':''}">%</span></td>
+    <td class="new ${pcls(pj,ea,.12)}"><input data-k="${k}" data-f="proj" value="${pj.toFixed(1)}" class="${e.proj!=null?'edited':''}"></td><td class="sitc"><input data-k="${k}" data-f="sit" value="${st?st+'%':''}" class="${e.sit!=null?'edited':''}"></td>
     <td>${f1(p.season)}</td><td class="${wc} ${typeof w==='string'?'dim':''}">${f1(w)}</td><td>${f1(p.etr14)}</td><td>${f1(p.etr13)}</td><td>${f1(p.etr11)}</td></tr>`});
   h+=`</tbody></table>${t.players.length>6?`<span class="more" data-more>Show ${t.players.length-6} more</span>`:''}</div>`;
   return h}
