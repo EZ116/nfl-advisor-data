@@ -21,14 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 300
       - name: Apply the newest push if its week's pool is loaded
         run: python3 br/early/push.py
       - name: Commit and rebuild Battle Royale
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add br/review/push/status.json br/input/sheet.tsv br/input/build.json
+          for f in br/review/push/status.json br/input/sheet.tsv br/input/build.json; do [ -e "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
           git -c user.name="br-push" -c user.email="actions@users.noreply.github.com" commit -m "Push to BR: $(python3 -c "import json;print(json.load(open('br/review/push/status.json'))['note'])")"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
