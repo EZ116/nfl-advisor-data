@@ -38,10 +38,10 @@ _tid={}
 for p in G['players']:
     k=byk.get((nz(p.get('displayName','')),p.get('_pos')))
     if k and p.get('teamId') is not None:_tid[p['teamId']]=k['t']
-for p,nm in _bq:   # a QB on a slate team with no projection (a backup): 1.0 projected, 8.0 ceiling
+for p,nm in _bq:   # a QB on a slate team with no sheet row (third string, injured): 0.1 projected, 1.0 ceiling; real backups go in the sheet
     t=_tid.get(p.get('teamId'))
     if t:
-        tm=next(x for x in rows if x['t']==t);x=dict(n=nm,p='QB',t=t,o=tm['o'],m='1.0',ce='8.0');rows.append(x);byk[(nz(nm),'QB')]=x
+        tm=next(x for x in rows if x['t']==t);x=dict(n=nm,p='QB',t=t,o=tm['o'],m='0.1',ce='1.0');rows.append(x);byk[(nz(nm),'QB')]=x
         for q in pool:
             if q[0]==p['playerId']:q[3]=t
         miss.remove(nm)
