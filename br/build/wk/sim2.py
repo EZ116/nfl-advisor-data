@@ -21,6 +21,7 @@ def byp(g):ix=np.where(grp==g)[0];return list(ix[np.argsort(-mu[ix])])
 O={g:byp(g) for g in range(4)};taken=set(O[0][:T]+O[1][:T]+O[2][:2*T]+O[3][:T])
 rest=sorted([i for i in range(P) if grp[i]>0 and i not in taken],key=lambda i:-mu[i])[:12];taken|=set(rest)
 REP={g:[i for i in O[g] if i not in taken][:3] for g in range(4)}
+REP={g:(v if len(v)>=2 else list(O[g][-3:])) for g,v in REP.items()}   # small slates (e.g. 4 starting QBs for 6 seats): the field takes every one, so replacement = the last few at that position
 fx=sorted(REP[1]+REP[2],key=lambda i:-mu[i])[:3];REP[1]=fx;REP[2]=fx
 repl=np.array([mu[REP[g]].mean() for g in range(4)])
 print('repl',repl.round(2),{g:[PL[i]['name'] for i in REP[g]] for g in REP},'drafted by pos',[sum(1 for i in taken if grp[i]==g) for g in range(4)])

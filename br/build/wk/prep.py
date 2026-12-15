@@ -29,7 +29,7 @@ pa2=pa2/np.maximum(_na,1);pa=pa2.mean(0);_okp=_na>=60
 print('prize added: odd vs even slates corr',round(float(np.corrcoef(pa2[0][_okp],pa2[1][_okp])[0,1]),3),'players',int(_okp.sum()))
 t1a=np.where(_na>0,100*t1a/np.maximum(_na,1),np.nan)
 # Ranking value: prize added where the field drafts him often enough to measure it; for the rest, the straight-line fit of prize added on Upside among the measured players.
-_fit=np.polyfit(uv[_okp],pa[_okp],1);pv=np.where(_okp,pa,np.polyval(_fit,uv));print('prize added ~ %.2f + %.2f x upside (r %.2f)'%(_fit[1],_fit[0],np.corrcoef(uv[_okp],pa[_okp])[0,1]))
+pa=np.nan_to_num(pa);_fit=np.polyfit(uv[_okp],pa[_okp],1) if _okp.sum()>=3 and np.isfinite(uv[_okp]).all() and np.ptp(uv[_okp])>0 else np.array([0.0,float(pa[_okp].mean()) if _okp.any() else 0.0]);pv=np.where(_okp,pa,np.polyval(_fit,uv));print('prize added ~ %.2f + %.2f x upside (r %.2f)'%(_fit[1],_fit[0],np.corrcoef(uv[_okp],pa[_okp])[0,1]))
 pl=[dict(n=PL[j]['name'],p=str(pos[j]),t=str(team[j]),o=PL[j]['opp'],adp=float(adp[j]),proj=float(mu[j]),ce=float(ce[j]),vorp=round(float(vorp[j]),1),uv=round(float(uv[j]),2),t1a=(None if (np.isnan(t1a[j]) or _na[j]<60) else round(float(t1a[j]),2)),pa=(None if _na[j]<60 else round(float(pa[j]),2)),pv=round(float(pv[j]),2),opt=round(float(100*opt[j]),1),t1=round(float(100*t1[j]/n[j]),2) if n[j]>=100 else None,dr=round(float(100*n[j]/ROOMS),0)) for j in range(P)]
 enc=lambda a:base64.b64encode(np.ascontiguousarray(a).astype('<u2').tobytes()).decode()
 pts=np.clip(np.round(PTS[:NS].T*10),0,65535)            # [player][sim]
