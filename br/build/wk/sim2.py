@@ -129,14 +129,13 @@ def draft(hero=None,tpl=None,bonus=0):
         avail[j]=False;cnt[s,grp[j]]+=1;ros[s].append(j);pk[s].append(k)
     return ros,pk
 def score(R):
-    R=np.asarray(R);G=grp[R];c=np.stack([(G==g).sum(1) for g in range(4)],1)
-    dm=np.zeros(G.shape,bool)
-    for g in (1,2,3):dm|=(G==g)&(c[:,g]>MIN[g])[:,None]
-    dm&=(c[:,0]==1)[:,None];out=np.zeros((N,len(R)),np.float32)
-    for a in range(0,len(R),300):
-        V=PTS[:,R[a:a+300]];q=G[a:a+300]==0
-        dr=np.where(dm[a:a+300],V,1e9).min(2);dr=np.where(dr>1e8,0,dr)
-        out[:,a:a+300]=np.where(q,V,-1).max(2)+np.where(q,0,V).sum(2)-dr
+    # Slots: QB, RB, WR, WR, TE, FLEX (RB/WR/TE), bench. An empty slot scores 0 (a roster with no QB does not play a 6th skill player).
+    R=np.asarray(R);G=grp[R];out=np.zeros((N,len(R)),np.float32)
+    for a in range(0,len(R),150):
+        V=PTS[:,R[a:a+150]];g=G[a:a+150][None]
+        top=lambda m,k:-np.sort(-np.where(g==m,V,0),axis=2)[:,:,:k]
+        q=top(0,1)[...,0];r=top(1,2);w=top(2,3);t=top(3,2)
+        out[:,a:a+150]=q+r[...,0]+w[...,0]+w[...,1]+t[...,0]+np.maximum(np.maximum(r[...,1],w[...,2]),t[...,1])
     return out
 ROOMS=6000//T;FR=[];FP=[]   # 6,000 field rosters whatever the room size
 for _ in range(ROOMS):
