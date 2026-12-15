@@ -56,7 +56,13 @@ with open(W+'/sheet.tsv','w') as f:
         if x['t'] in teams:f.write('\t'.join([x['n'],x['p'],x['t'],x['o'],x['m'],x['ce'],'Main'])+'\n')
 json.dump([dict(name=n,pos=p,team=t,opp=opp[t][0],home=opp[t][1],status='None',rank=999,id=i) for i,n,p,t in pool if t in opp],open(W+'/tools/slate_ours.json','w'))
 sc=100 if max((p.get('draftPercentage') or 0) for p in G['players'])<=1 else 1
-json.dump({'adp':{str(p['playerId']):[p['averageDraftPosition'],(p.get('draftPercentage') or 0)*sc] for p in G['players'] if (p.get('averageDraftPosition') or 0)>0}},open(W+'/adp.json','w'))
+_AD={str(p['playerId']):[p['averageDraftPosition'],(p.get('draftPercentage') or 0)*sc] for p in G['players'] if (p.get('averageDraftPosition') or 0)>0}
+# Early in a slate DraftKings has ADP for only some players: the rest of the slate's matched players go after them, in projection order, so the field can still take them.
+_mx=max([v[0] for v in _AD.values()] or [0]);_pr={(nz(x['n']),x['p']):float(x['m'] or 0) for x in rows}
+_rest=sorted([q for q in pool if str(q[0]) not in _AD and q[3] in opp],key=lambda q:-_pr.get((nz(q[1]),q[2]),0))
+for _i,q in enumerate(_rest):_AD[str(q[0])]=[round(_mx+1+_i*0.5,2),0.0]
+print('ADP from DraftKings',len(_AD)-len(_rest),'+ filled by projection',len(_rest))
+json.dump({'adp':_AD},open(W+'/adp.json','w'))
 CL=json.loads(json.dumps(B.get('calls',{}))) if not os.path.exists(_GS) else {'sit':{}}   # the Sunday sheet's sit calls belong to that sheet
 CL.setdefault('sit',{}).update(SIT)
 for k,v in (G.get('calls') or {}).items():CL.setdefault(k,{}).update(v)  # per-slate sit calls override the Sunday ones
