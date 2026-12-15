@@ -158,7 +158,18 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
         TT[(h, w)] = (tot - sp) / 2; TT[(a, w)] = (tot + sp) / 2; SRC[(a, h, w)] = 'your line'
 
     E, lastsheet = sheets(g)
-    E = E[E.week < T]
+    E = E[E.week < T].copy()
+    # team guard 1: a sheet row's team must match the team the player actually played for that week (box score or snaps)
+    NT = {}
+    for k, w, tm in zip(s.key, s.week, s.team): NT[(k, w)] = tm
+    for k, w, tm, o in zip(sn.key, sn.week, sn.team, sn.offense_snaps.fillna(0)):
+        if o > 0: NT.setdefault((k, w), tm)
+    TEAMFIX = []
+    for i, k, w, tm, nm in zip(E.index, E.key, E.week, E.team, E.name):
+        nt = NT.get((k, w))
+        if nt and nt != tm:
+            TEAMFIX.append(dict(name=nm, week=int(w), sheet=tm, played_for=nt)); E.at[i, 'team'] = nt
+    if TEAMFIX: print('team fixes (sheet vs box score):', [(f['name'], f['week'], f['sheet'], f['played_for']) for f in TEAMFIX])
     ew = sorted(E.week.unique())
     P = E.groupby(['key', 'week']).proj.first().to_dict(); TM = E.groupby(['key', 'week']).team.first().to_dict()
     PS = E.groupby('key').pos.last().to_dict(); NM = E.groupby('key').name.last().to_dict()
@@ -268,6 +279,24 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
             out.append(dict(key=x.key, name=x.player_display_name, pos=x.pos, team=x.team, old=float(np.dot([x.xfp, y, 1], FB[x.pos])), old_raw=np.nan,
                             x=x.xfp, sit=c.get('sit', 0.0), ret=False, fb=True, auto_out=False)); have.add(x.key)
     W = pd.DataFrame(out)
+    # team guard 2: drop anyone whose latest game was for another team after the sheet that placed him
+    LT = {}
+    for (k, w), tm in NT.items():
+        if w < T and (k not in LT or w > LT[k][0]): LT[k] = (w, tm)
+    SW = {}
+    for (k, w), tm in TM.items():
+        if w < T and (k not in SW or w > SW[k][0]): SW[k] = (w, tm)
+    TEAMFLAG, drop = [], []
+    for i, x in W.iterrows():
+        lt = LT.get(x.key)
+        if not lt or lt[1] == x.team: continue
+        sw = SW.get(x.key, (0, None))[0]
+        if x.fb or lt[0] >= sw:
+            drop.append(i); TEAMFLAG.append(dict(name=x['name'], pos=x.pos, listed=x.team, played_for=lt[1], week=int(lt[0]), action='removed'))
+        else:
+            TEAMFLAG.append(dict(name=x['name'], pos=x.pos, listed=x.team, played_for=lt[1], week=int(lt[0]), action='kept: newer sheet lists him here'))
+    W = W.drop(index=drop)
+    if TEAMFLAG: print('team flags:', TEAMFLAG)
     W['ytd'] = [ytd(k, T) for k in W.key]
     W['g'] = W.pos.map(grp); W['vac'] = 0.0
     for (tm, gp), d in W.groupby(['team', 'g']):
@@ -372,7 +401,8 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
                         f"Fit per position on {n_train} player-weeks (Weeks {min(M.week)}-{max(M.week)}); miss vs the later ETR sheet {miss:.2f} pts, leave-one-week-out."),
                 etr_cols=[int(w) for w in cols],
                 note=(f"No ETR sheet on file for Week {', '.join(map(str, miss12))}. " if miss12 else '') + f"Sit calls from calls.csv: {len(CALL)}.",
-                sheets={int(w): E[E.week == w].src.iloc[0] for w in cols})
+                sheets={int(w): E[E.week == w].src.iloc[0] for w in cols},
+                team_fixes=TEAMFIX, team_flags=TEAMFLAG)
     res = dict(meta=meta, games=games)
     path = os.path.join(REVIEW, f'wk{T}.json')
     if os.path.exists(path):

@@ -35,6 +35,7 @@ main{padding:14px 16px;max-width:1500px;margin:0 auto}
 .imp{font-weight:700;font-size:15px}
 .pill{padding:1px 7px;border-radius:10px;font-size:12px;background:#f1f3f6;white-space:nowrap}
 .out{font-size:11px;color:var(--muted);width:100%}
+.tcheck{display:inline-block;margin-top:3px;background:#fbe5d0;color:var(--ink);border-radius:4px;padding:1px 6px}
 .why{font-size:12px;color:var(--ink);background:#f3f6fa;border-left:3px solid #4a7fb5;padding:4px 8px;margin:6px 0 4px}
 .why .tt{font-weight:600;margin-bottom:2px}
 .why table{width:auto;border-collapse:collapse;margin:0}
@@ -179,6 +180,10 @@ const wk=new URLSearchParams(location.search).get('wk');
   KEY=`br-review-wk${d.meta.week}`; S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');
   document.getElementById('title').textContent=`Battle Royale · Week ${d.meta.week} early projection review`; document.title=`BR Week ${d.meta.week} review`;
   document.getElementById('meta').textContent=`Built ${d.meta.built} · ${d.meta.status} · Lines: ${d.meta.lines}`;
+  {const F=(d.meta.team_fixes||[]).filter(f=>f.week>=d.meta.prev-1), G=d.meta.team_flags||[];
+   if(F.length||G.length){const m=document.getElementById('meta');m.innerHTML=m.textContent+'<br><span class="tcheck">Team check: '+
+     [...G.map(f=>`${f.name} listed ${f.listed}, played for ${f.played_for} in Wk${f.week} (${f.action})`),
+      ...F.map(f=>`${f.name} on the Wk${f.week} sheet as ${f.sheet}, played for ${f.played_for}; moved to ${f.played_for}`)].join(' · ')+'</span>'}}
   document.getElementById('foot').textContent=`${d.meta.method} ${d.meta.note} This page reads br/review/wk${d.meta.week}.json only; it does not change sheet.tsv or the sim.`;
   render()});
 </script>
