@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
     paths: ['br/review/push/wk*.json', 'br/data.json', 'br/early/push.py', '.github/workflows/br-push.yml']
+  workflow_run:   # BR's own rebuild commits data.json with the Actions token, which fires no push event; this catches a new pool right away
+    workflows: ['Battle Royale rebuild']
+    types: [completed]
   schedule:
     - cron: '17 */2 * * *'
   workflow_dispatch:
