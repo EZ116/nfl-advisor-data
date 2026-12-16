@@ -1,0 +1,41 @@
+name: Battle Royale refresh team totals
+# Pulls current spreads/totals from ESPN into br/review/lines.csv, then rebuilds the review page.
+# Started by the review page's "Refresh totals" button (a file in br/review/refresh/) or by hand.
+on:
+  push:
+    branches: [main]
+    paths: ['br/review/refresh/**']
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Week (blank = the week on the review page)'
+        required: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: br-lines
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch lines
+        env:
+          WEEK: ${{ github.event.inputs.week }}
+        run: python br/early/lines_fetch.py "$WEEK"
+      - name: Publish and rebuild the review page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "br-lines"
+          git config user.email "br-lines@users.noreply.github.com"
+          git add br/review/lines.csv
+          git commit -m "Team totals refreshed from ESPN" || echo "no line changes"
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin main && break; sleep $((i*7)); done
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/br-early.yml/dispatches -f ref=main

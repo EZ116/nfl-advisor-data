@@ -97,6 +97,7 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
     <button class="btn" id="copy">Copy changes</button>
     <button class="btn" id="dl">Download changes</button>
     <button class="btn pri" id="push" title="Send every team, with your edits and sit %s, to Battle Royale">Push to BR</button>
+    <button class="btn" id="lines" title="Pull current spreads and totals from ESPN and rebuild this page">Refresh totals</button>
     <button class="btn" id="algo" title="Put every edited number back to the model">Reset to algo</button>
     <button class="btn" id="reset" title="Clear approvals and edits">Reset all</button>
   </div>
@@ -196,6 +197,10 @@ document.getElementById('push').onclick=()=>{
   if(!confirm(`Push Week ${c.week} to Battle Royale?\n\nEvery team goes, approved or not, with your ${n} edit${n===1?'':'s'}. GitHub opens with the push file filled in: press "Commit changes" there to send it.\n\nIt goes live once Battle Royale has the Week ${c.week} Sunday draft pool loaded, and a pasted ETR sheet still wins over it.`))return;
   const body=JSON.stringify({week:c.week,made:st.toISOString(),edits:c.edits},null,1);
   window.open(`https://github.com/EZ116/nfl-advisor-data/new/main/br/review/push?filename=${encodeURIComponent(`wk${c.week}-${stamp}.json`)}&value=${encodeURIComponent(body)}`,'_blank')};
+document.getElementById('lines').onclick=()=>{
+  const st=new Date(), pad=x=>String(x).padStart(2,'0'), stamp=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}-${pad(st.getHours())}${pad(st.getMinutes())}`;
+  if(!confirm(`Refresh Week ${D.meta.week} team totals from ESPN?\n\nGitHub opens with a request file filled in: press "Commit changes" there. About 3 minutes later this page rebuilds with the new totals; reload it then.\n\nThis changes the review page only. Battle Royale gets the new numbers when you press Push to BR.`))return;
+  window.open(`https://github.com/EZ116/nfl-advisor-data/new/main/br/review/refresh?filename=${encodeURIComponent(`lines-${stamp}.json`)}&value=${encodeURIComponent(JSON.stringify({week:D.meta.week,made:st.toISOString()}))}`,'_blank')};
 function pushStatus(){fetch('push/status.json?'+Date.now()).then(r=>r.ok?r.json():null).then(s=>{if(!s||s.week!==D.meta.week)return;const el=document.getElementById('pst');
   el.textContent=`Push to BR: ${s.note} (checked ${s.checked})`;el.classList.remove('hidden')}).catch(()=>{});}
 document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
