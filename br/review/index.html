@@ -97,6 +97,7 @@ footer{color:var(--muted);font-size:11px;padding:10px 16px 30px;max-width:1500px
     <button class="btn" id="copy">Copy changes</button>
     <button class="btn" id="dl">Download changes</button>
     <button class="btn pri" id="push" title="Send every team, with your edits and sit %s, to Battle Royale">Push to BR</button>
+    <button class="btn" id="lastpush" title="Load the edits from your latest Push to BR for this week">Load last push</button>
     <button class="btn" id="lines" title="Pull current spreads and totals from ESPN and rebuild this page">Refresh totals</button>
     <button class="btn" id="algo" title="Put every edited number back to the model">Reset to algo</button>
     <button class="btn" id="reset" title="Clear approvals and edits">Reset all</button>
@@ -201,6 +202,14 @@ document.getElementById('lines').onclick=()=>{
   const st=new Date(), pad=x=>String(x).padStart(2,'0'), stamp=`${st.getFullYear()}${pad(st.getMonth()+1)}${pad(st.getDate())}-${pad(st.getHours())}${pad(st.getMinutes())}`;
   if(!confirm(`Refresh Week ${D.meta.week} team totals from ESPN?\n\nGitHub opens with a request file filled in: press "Commit changes" there. About 3 minutes later this page rebuilds with the new totals; reload it then.\n\nThis changes the review page only. Battle Royale gets the new numbers when you press Push to BR.`))return;
   window.open(`https://github.com/EZ116/nfl-advisor-data/new/main/br/review/refresh?filename=${encodeURIComponent(`lines-${stamp}.json`)}&value=${encodeURIComponent(JSON.stringify({week:D.meta.week,made:st.toISOString()}))}`,'_blank')};
+function loadLastPush(auto){const wk=D.meta.week, re=new RegExp(`^wk${wk}-\\d{8}-\\d{4}\\.json$`);
+  return fetch('https://api.github.com/repos/EZ116/nfl-advisor-data/contents/br/review/push?ref=main',{cache:'no-store'}).then(r=>r.ok?r.json():[])
+   .then(L=>{const n=L.map(f=>f.name).filter(x=>re.test(x)).sort().pop();if(!n){if(!auto)alert(`No Week ${wk} push found.`);return}
+    return fetch('push/'+n+'?'+Date.now()).then(r=>r.json()).then(P=>{const E={};(P.edits||[]).forEach(e=>{const v={};if(e.proj!=null)v.proj=e.proj;if(e.sit_pct!=null)v.sit=e.sit_pct;if(Object.keys(v).length)E[e.team+'|'+e.player]=v});
+     if(!auto&&Object.keys(S.edits).length&&!confirm(`Replace your ${Object.keys(S.edits).length} edits in this browser with the ${Object.keys(E).length} from your push of ${new Date(P.made).toLocaleString()}?`))return;
+     S.edits=E;save();render();const el=document.getElementById('pst');el.textContent=`Loaded ${Object.keys(E).length} edits from your Push to BR of ${new Date(P.made).toLocaleString()}.`;el.classList.remove('hidden')})})
+   .catch(()=>{if(!auto)alert('Could not load the last push.')})}
+document.getElementById('lastpush').onclick=()=>loadLastPush(false);
 function pushStatus(){fetch('push/status.json?'+Date.now()).then(r=>r.ok?r.json():null).then(s=>{if(!s||s.week!==D.meta.week)return;const el=document.getElementById('pst');
   el.textContent=`Push to BR: ${s.note} (checked ${s.checked})`;el.classList.remove('hidden')}).catch(()=>{});}
 document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(JSON.stringify(changes(),null,1));document.getElementById('copy').textContent='Copied'};
@@ -212,7 +221,7 @@ document.getElementById('reset').onclick=()=>{if(confirm('Clear your approvals a
 const wk=new URLSearchParams(location.search).get('wk');
 (wk?Promise.resolve({file:`wk${wk}.json`}):fetch('latest.json',{cache:'no-store'}).then(r=>r.json())).then(l=>fetch(l.file,{cache:'no-store'})).then(r=>r.json()).then(d=>{D=d;
 pushStatus();
-  KEY=`br-review-wk${d.meta.week}`; S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');
+  KEY=`br-review-wk${d.meta.week}`; S=JSON.parse(localStorage.getItem(KEY)||'{"approved":{},"edits":{}}');if(localStorage.getItem(KEY)==null)setTimeout(()=>loadLastPush(true),0);
   document.getElementById('title').textContent=`Battle Royale · Week ${d.meta.week} early projection review`; document.title=`BR Week ${d.meta.week} review`;
   document.getElementById('meta').textContent=`Built ${d.meta.built} · ${d.meta.status} · Lines: ${d.meta.lines}`;
   {const F=(d.meta.team_fixes||[]).filter(f=>f.week>=d.meta.prev-1), G=d.meta.team_flags||[];
