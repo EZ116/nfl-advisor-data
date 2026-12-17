@@ -149,10 +149,10 @@ function teamHTML(t){
   t.players.forEach((p,i)=>{
     const k=t.team+'|'+p.name, e=S.edits[k]||{}, pj=e.proj!=null?e.proj:p.proj, st=e.sit!=null?e.sit:Math.round(p.sit*100);
     const etr=p.etr.filter(x=>x!=null), ea=etr.length?etr.reduce((a,b)=>a+b)/etr.length:null;
-    const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'');
+    const tag=(p.back?'<span class="tag">back</span>':'')+(p.nosheet?'<span class="tag">no sheet</span>':'')+(p.added?'<span class="tag">ETR prelim</span>':'');
     const lp=p.etr[0], dl=(lp==null||pj==null)?null:pj-lp, dc=dl==null?'':(Math.abs(dl)<1?'':(dl>0?(dl>=3?'u2':'u1'):(dl<=-3?'d2':'d1'))), da=dl==null?'':(Math.abs(dl)<1?'=':(dl>0?(dl>=3?'▲▲':'▲'):(dl<=-3?'▼▼':'▼')));
     const W_=p.why||{}, LB={tt:'team total',opp:"last week's opportunity",vac:'vacated work',season:'season average',call:'your sit/share call',sheets:`Wk${EC[1]||EC[0]} sheet blend`};
-    const why=W_.kind==='nosheet'?'No ETR sheet: built from last week\'s opportunity and season average.':
+    const why=W_.kind==='added'?'Added at ETR\'s Week '+(D.meta.week)+' prelim number.':W_.kind==='nosheet'?'No ETR sheet: built from last week\'s opportunity and season average.':
       W_.kind?`${W_.vs?'vs ETR Wk'+W_.vs:'vs his older sheets'} ${W_.base.toFixed(1)} → model ${p.proj.toFixed(1)}\n`+['tt','opp','vac','season','call','sheets'].filter(c=>Math.abs(W_[c])>=0.1).map(c=>`${c==='vac'&&W_[c]<0?'teammates back':LB[c]} ${sgn(W_[c])}`).join('\n')+(e.proj!=null?`\nyour edit ${sgn(pj-p.proj)}`:''):'';
     const w=p.last, wc=typeof w==='number'?pcls(w,p.etr[0],.25):'';
     h+=`<tr class="${i>=6?'xtra':''} ${S.edits[k]?'edrow':''}" data-k="${k}" data-name="${p.name.toLowerCase()} ${t.team.toLowerCase()}"><td class="nm" title="${why}"><span class="pos ${p.pos}">${p.pos}</span>${p.name}${tag}</td>

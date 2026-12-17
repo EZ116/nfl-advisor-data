@@ -318,12 +318,27 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
         tot = grp_.proj.sum(); oth = grp_.drop(i)
         W.at[i, 'proj'] = c['share'] * tot
         if len(oth) and oth.proj.sum() > 0: W.loc[oth.index, 'proj'] = oth.proj * (1 - c['share']) * tot / oth.proj.sum()
+    # players added by hand at a set number (br/review/adds.csv: week,player,pos,team,proj,note)
+    adds = read_csv_opt(os.path.join(REVIEW, 'adds.csv'))
+    if len(adds): adds = adds[adds.week.astype(str).str.strip() == str(T)]
+    W['added'] = False; ADD = []
+    for r in adds.itertuples():
+        k = norm(r.player); tm = str(r.team).strip().upper(); tm = 'LAR' if tm == 'LA' else tm
+        if k in set(W.key) or k in set(OUT.key) or tm not in teams: continue
+        c = CALL.get(k, {}); pj = float(r.proj); sit = c.get('sit', 0.0)
+        if sit >= 1: continue
+        ADD.append(dict(key=k, name=r.player.strip(), pos=r.pos.strip(), team=tm, old=pj, old_raw=pj, x=np.nan, ytd=ytd(k, T), sit=sit,
+                        ret=False, fb=True, vac=0.0, g=grp(r.pos.strip()), xf=pj, yf=pj, proj=pj, proj0=pj, added=True))
+    if ADD: W = pd.concat([W, pd.DataFrame(ADD)], ignore_index=True); print('added by hand:', len(ADD))
     # ceiling ratio from the newest archived sheet
     CR, POSR = {}, {}
     if lastsheet is not None and lastsheet.ceil.notna().any():
         ls = lastsheet.assign(r=lastsheet.ceil / lastsheet.proj.replace(0, np.nan))
         CR = dict(zip(ls.name.map(norm), ls.r)); POSR = ls.groupby('pos').r.median().to_dict()
     W['ceil'] = [p * (CR.get(k) if CR.get(k) == CR.get(k) and CR.get(k) else POSR.get(pos, np.nan)) for k, p, pos in zip(W.key, W.proj, W.pos)]
+    for a_ in ADD:                                                    # hand-added players keep their own ceiling
+        cl = adds[adds.player.map(norm) == a_['key']].get('ceil')
+        if cl is not None and len(cl) and cl.iloc[0] == cl.iloc[0]: W.loc[W.key == a_['key'], 'ceil'] = float(cl.iloc[0])
 
     # ---- review json
     sc = g[(g.week < T) & g.home_score.notna()]
@@ -343,6 +358,7 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
     lastw = cols[0]
     def why(x):
         lp = EP.get((x.key, lastw))
+        if getattr(x, 'added', False) is True: return dict(kind='added')
         if x.fb: return dict(kind='nosheet')
         cb = CB[x.pos]; xf = x.x if x.x == x.x else x.old; yf = x.ytd if x.ytd == x.ytd else x.old
         d = dict(tt=(cb[0] + cb[1] + cb[3]) * (x.old - x.old_raw), opp=cb[1] * (xf - x.old), vac=cb[2] * x.vac, season=cb[3] * (yf - x.old),
@@ -387,7 +403,7 @@ def build(T=None, cache='/tmp/br-early-cache', dry=False):
             ms = sa[(sa.team == t) & (sa.last < prevw) & (sa.last >= prevw - 2) & (sa.gp >= 2) & (sa.ppg >= 5) & ~sa.key.isin(inn) & ~sa.key.isin(CALL)]
             if t not in played_prev: ms = ms.iloc[0:0]
             miss_ = [dict(name=m.name, pos=m.pos, ppg=round(m.ppg, 1), last=int(m.last)) for m in ms.sort_values('ppg', ascending=False).itertuples()]
-            pl = [dict(name=x.name, pos=x.pos, proj=num(x.proj), ceil=num(x.ceil), sit=round(float(x.sit), 2), back=bool(x.ret), nosheet=bool(x.fb),
+            pl = [dict(name=x.name, pos=x.pos, proj=num(x.proj), ceil=num(x.ceil), sit=round(float(x.sit), 2), back=bool(x.ret), nosheet=bool(x.fb) and not x.added, added=bool(x.added),
                        season=num(x.ytd), last=actual(x.key, t), etr=[num(EP.get((x.key, w))) for w in cols], why=x.why) for x in d.itertuples()]
             gm['teams'].append(dict(team=t, spread=round(TT[(a if t == h else h, T)] - TT[(t, T)], 1),
                                     implied=round(TT[(t, T)], 1), implied_prev=num(TT.get((t, prevw))) if t in played_prev else None,

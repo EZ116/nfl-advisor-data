@@ -4,7 +4,7 @@ name: Battle Royale early projections
 on:
   push:
     branches: [main]
-    paths: ['br/input/sheet.tsv', 'br/review/calls.csv', 'br/review/lines.csv', 'br/early/**', '.github/workflows/br-early.yml']
+    paths: ['br/input/sheet.tsv', 'br/review/calls.csv', 'br/review/adds.csv', 'br/review/lines.csv', 'br/early/**', '.github/workflows/br-early.yml']
   schedule:
     - cron: '0 14 * * 2'   # Tuesday 9 AM ET
     - cron: '0 2 * * 3'    # Tuesday 9 PM ET, in case nflverse stats were late
