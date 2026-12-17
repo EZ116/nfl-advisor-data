@@ -2,7 +2,7 @@
  "meta": {
   "week": 15,
   "prev": 14,
-  "built": "2026-12-16 22:03 ET",
+  "built": "2026-12-16 22:08 ET",
   "status": "draft for review",
   "lines": "All lines from your lines.csv.",
   "stale_lines": 0,
@@ -12,7 +12,7 @@
    13,
    11
   ],
-  "note": "No ETR sheet on file for Week 12. Sit calls from calls.csv: 30.",
+  "note": "No ETR sheet on file for Week 12. Sit calls from calls.csv: 31.",
   "sheets": {
    "14": "etr/2026-12-13.csv",
    "13": "etr/2026-12-06.csv",
@@ -2422,7 +2422,9 @@
      "implied": 14.5,
      "implied_prev": 11.5,
      "season": 15.5,
-     "out": [],
+     "out": [
+      "Kyle McCord"
+     ],
      "missed": [
       {
        "name": "Ollie Gordon II",
@@ -2456,34 +2458,6 @@
        ],
        "why": {
         "kind": "added"
-       }
-      },
-      {
-       "name": "Kyle McCord",
-       "pos": "QB",
-       "proj": 11.8,
-       "ceil": 20.3,
-       "sit": 0.0,
-       "back": false,
-       "nosheet": false,
-       "added": false,
-       "season": 12.3,
-       "last": 21.1,
-       "etr": [
-        8.9,
-        null,
-        11.7
-       ],
-       "why": {
-        "tt": 1.7,
-        "opp": 0.1,
-        "vac": 0.0,
-        "season": 0.2,
-        "call": 0.0,
-        "sheets": 0.8,
-        "kind": "sheet",
-        "base": 8.9,
-        "vs": 14
        }
       },
       {
@@ -2731,7 +2705,7 @@
        }
       }
      ],
-     "why": "Implied 11.5 \u2192 14.5 (+3.0) moves the group up. Biggest moves: McCord +2.9 (team total +1.7), Bell +1.1 (last week's opportunity +0.9)."
+     "why": "Implied 11.5 \u2192 14.5 (+3.0) moves the group up. Biggest moves: Tolbert +1.7 (last week's opportunity +0.9), Bell +1.1 (last week's opportunity +0.9)."
     },
     {
      "team": "GB",
