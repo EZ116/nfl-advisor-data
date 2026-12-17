@@ -2,7 +2,7 @@
  "meta": {
   "week": 15,
   "prev": 14,
-  "built": "2026-12-16 21:58 ET",
+  "built": "2026-12-16 22:03 ET",
   "status": "draft for review",
   "lines": "All lines from your lines.csv.",
   "stale_lines": 0,
@@ -12,7 +12,7 @@
    13,
    11
   ],
-  "note": "No ETR sheet on file for Week 12. Sit calls from calls.csv: 29.",
+  "note": "No ETR sheet on file for Week 12. Sit calls from calls.csv: 30.",
   "sheets": {
    "14": "etr/2026-12-13.csv",
    "13": "etr/2026-12-06.csv",
@@ -50,6 +50,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 23.7,
        "last": 19.5,
        "etr": [
@@ -77,6 +78,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 22.2,
        "last": 13.6,
        "etr": [
@@ -104,6 +106,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.6,
        "last": 2.8,
        "etr": [
@@ -131,6 +134,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.3,
        "last": 11.0,
        "etr": [
@@ -158,6 +162,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.0,
        "last": 14.2,
        "etr": [
@@ -185,6 +190,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.1,
        "last": 5.9,
        "etr": [
@@ -212,6 +218,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.7,
        "last": 13.0,
        "etr": [
@@ -239,6 +246,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.9,
        "last": 0.0,
        "etr": [
@@ -266,6 +274,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": null,
        "last": 0.0,
        "etr": [
@@ -283,6 +292,26 @@
         "kind": "sheet",
         "base": 1.9,
         "vs": 14
+       }
+      },
+      {
+       "name": "Demarcus Robinson",
+       "pos": "WR",
+       "proj": 2.5,
+       "ceil": 7.7,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 6.8,
+       "last": 2.6,
+       "etr": [
+        null,
+        1.8,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -312,6 +341,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.4,
        "last": 33.6,
        "etr": [
@@ -339,6 +369,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.9,
        "last": 12.9,
        "etr": [
@@ -366,6 +397,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.6,
        "last": 18.0,
        "etr": [
@@ -393,6 +425,7 @@
        "sit": 0.5,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.3,
        "last": "DNP",
        "etr": [
@@ -420,6 +453,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.0,
        "last": 27.6,
        "etr": [
@@ -447,6 +481,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.0,
        "last": 4.4,
        "etr": [
@@ -474,6 +509,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.6,
        "last": 0.0,
        "etr": [
@@ -501,6 +537,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.1,
        "last": 1.8,
        "etr": [
@@ -528,6 +565,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.5,
        "last": 10.3,
        "etr": [
@@ -548,6 +586,46 @@
        }
       },
       {
+       "name": "Amar Johnson",
+       "pos": "RB",
+       "proj": 2.0,
+       "ceil": 5.6,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 0.0,
+       "last": 0.0,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Keandre Lambert-Smith",
+       "pos": "WR",
+       "proj": 1.4,
+       "ceil": 4.9,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 2.8,
+       "last": 0.0,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Derius Davis",
        "pos": "WR",
        "proj": 1.2,
@@ -555,6 +633,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.1,
        "last": 2.4,
        "etr": [
@@ -612,6 +691,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 28.3,
        "last": 45.1,
        "etr": [
@@ -639,6 +719,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.6,
        "last": 16.9,
        "etr": [
@@ -666,6 +747,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.8,
        "last": 29.4,
        "etr": [
@@ -693,6 +775,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.1,
        "last": 2.0,
        "etr": [
@@ -720,6 +803,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.8,
        "last": 7.2,
        "etr": [
@@ -747,6 +831,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.0,
        "last": 7.2,
        "etr": [
@@ -774,6 +859,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.8,
        "last": 3.7,
        "etr": [
@@ -801,6 +887,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.2,
        "last": 0.0,
        "etr": [
@@ -828,6 +915,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.3,
        "last": 2.0,
        "etr": [
@@ -855,6 +943,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.1,
        "last": -0.1,
        "etr": [
@@ -901,6 +990,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 17.9,
        "last": 0.0,
        "etr": [
@@ -928,6 +1018,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.0,
        "last": 3.0,
        "etr": [
@@ -955,6 +1046,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.6,
        "last": 6.1,
        "etr": [
@@ -982,6 +1074,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.1,
        "last": 8.7,
        "etr": [
@@ -1009,6 +1102,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.3,
        "last": 2.2,
        "etr": [
@@ -1036,6 +1130,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.6,
        "last": 0.0,
        "etr": [
@@ -1063,6 +1158,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.6,
        "last": 8.0,
        "etr": [
@@ -1090,6 +1186,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.7,
        "last": 0.5,
        "etr": [
@@ -1117,6 +1214,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.2,
        "last": 0.0,
        "etr": [
@@ -1144,6 +1242,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.0,
        "last": 0.6,
        "etr": [
@@ -1171,6 +1270,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 0.5,
        "last": 1.6,
        "etr": [
@@ -1234,6 +1334,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.4,
        "last": 17.9,
        "etr": [
@@ -1261,6 +1362,7 @@
        "sit": 0.0,
        "back": true,
        "nosheet": false,
+       "added": false,
        "season": 17.0,
        "last": "DNP",
        "etr": [
@@ -1288,6 +1390,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.4,
        "last": 14.1,
        "etr": [
@@ -1315,6 +1418,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.9,
        "last": 10.3,
        "etr": [
@@ -1342,6 +1446,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.4,
        "last": 16.2,
        "etr": [
@@ -1369,6 +1474,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.4,
        "last": 15.5,
        "etr": [
@@ -1396,6 +1502,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.5,
        "last": 3.8,
        "etr": [
@@ -1423,6 +1530,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.4,
        "last": 3.0,
        "etr": [
@@ -1440,6 +1548,26 @@
         "kind": "sheet",
         "base": 7.9,
         "vs": 14
+       }
+      },
+      {
+       "name": "Hayden Large",
+       "pos": "TE",
+       "proj": 1.6,
+       "ceil": 5.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": null,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -1462,6 +1590,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 24.5,
        "last": 36.1,
        "etr": [
@@ -1489,6 +1618,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.6,
        "last": 26.7,
        "etr": [
@@ -1516,6 +1646,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.5,
        "last": 21.0,
        "etr": [
@@ -1543,6 +1674,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.6,
        "last": 21.3,
        "etr": [
@@ -1570,6 +1702,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.2,
        "last": 7.8,
        "etr": [
@@ -1597,6 +1730,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.9,
        "last": 2.5,
        "etr": [
@@ -1617,6 +1751,26 @@
        }
       },
       {
+       "name": "Ty Johnson",
+       "pos": "RB",
+       "proj": 6.1,
+       "ceil": 14.1,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 5.5,
+       "last": 1.1,
+       "etr": [
+        null,
+        null,
+        5.8
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Dawson Knox",
        "pos": "TE",
        "proj": 3.8,
@@ -1624,6 +1778,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.0,
        "last": 2.6,
        "etr": [
@@ -1641,6 +1796,46 @@
         "kind": "sheet",
         "base": 3.8,
         "vs": null
+       }
+      },
+      {
+       "name": "Tyrell Shavers",
+       "pos": "WR",
+       "proj": 1.8,
+       "ceil": 6.1,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 2.5,
+       "last": 8.0,
+       "etr": [
+        null,
+        null,
+        1.4
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Ray Davis",
+       "pos": "RB",
+       "proj": 1.7,
+       "ceil": 5.7,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.3,
+       "last": 0.6,
+       "etr": [
+        null,
+        null,
+        3.5
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -1677,6 +1872,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 24.6,
        "last": 15.7,
        "etr": [
@@ -1704,6 +1900,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.0,
        "last": 15.0,
        "etr": [
@@ -1731,6 +1928,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.2,
        "last": 7.6,
        "etr": [
@@ -1758,6 +1956,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.5,
        "last": 21.0,
        "etr": [
@@ -1785,6 +1984,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.8,
        "last": 3.1,
        "etr": [
@@ -1812,6 +2012,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.8,
        "last": 5.9,
        "etr": [
@@ -1839,6 +2040,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.2,
        "last": 3.4,
        "etr": [
@@ -1866,6 +2068,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.6,
        "last": 1.6,
        "etr": [
@@ -1893,6 +2096,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.6,
        "last": 1.1,
        "etr": [
@@ -1924,14 +2128,7 @@
      "out": [
       "John Metchie III"
      ],
-     "missed": [
-      {
-       "name": "Darren Waller",
-       "pos": "TE",
-       "ppg": 8.6,
-       "last": 13
-      }
-     ],
+     "missed": [],
      "players": [
       {
        "name": "Chuba Hubbard",
@@ -1941,6 +2138,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 24.5,
        "last": 42.5,
        "etr": [
@@ -1968,6 +2166,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.0,
        "last": 31.2,
        "etr": [
@@ -1995,6 +2194,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 16.3,
        "last": 18.1,
        "etr": [
@@ -2022,6 +2222,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.5,
        "last": 17.0,
        "etr": [
@@ -2042,6 +2243,26 @@
        }
       },
       {
+       "name": "Darren Waller",
+       "pos": "TE",
+       "proj": 8.3,
+       "ceil": 17.3,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 8.6,
+       "last": "DNP",
+       "etr": [
+        null,
+        6.1,
+        7.7
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Tommy Tremble",
        "pos": "TE",
        "proj": 8.0,
@@ -2049,6 +2270,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.0,
        "last": 25.7,
        "etr": [
@@ -2076,6 +2298,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.8,
        "last": 14.9,
        "etr": [
@@ -2103,6 +2326,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.6,
        "last": 1.9,
        "etr": [
@@ -2130,6 +2354,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 0.0,
        "last": 0.0,
        "etr": [
@@ -2157,6 +2382,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.6,
        "last": 0.0,
        "etr": [
@@ -2213,6 +2439,26 @@
      ],
      "players": [
       {
+       "name": "Malik Willis",
+       "pos": "QB",
+       "proj": 12.2,
+       "ceil": 20.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 14.3,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Kyle McCord",
        "pos": "QB",
        "proj": 11.8,
@@ -2220,6 +2466,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.3,
        "last": 21.1,
        "etr": [
@@ -2247,6 +2494,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.7,
        "last": 12.4,
        "etr": [
@@ -2274,6 +2522,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.4,
        "last": 14.7,
        "etr": [
@@ -2301,6 +2550,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.1,
        "last": 7.4,
        "etr": [
@@ -2328,6 +2578,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.1,
        "last": 7.5,
        "etr": [
@@ -2355,6 +2606,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.4,
        "last": 6.1,
        "etr": [
@@ -2382,6 +2634,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.0,
        "last": 11.1,
        "etr": [
@@ -2409,6 +2662,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.1,
        "last": 9.6,
        "etr": [
@@ -2436,6 +2690,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.3,
        "last": 3.6,
        "etr": [
@@ -2454,9 +2709,29 @@
         "base": 1.6,
         "vs": 14
        }
+      },
+      {
+       "name": "Carlos Washington",
+       "pos": "RB",
+       "proj": 1.3,
+       "ceil": 4.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.8,
+       "last": 1.7,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
       }
      ],
-     "why": "Implied 11.5 \u2192 14.5 (+3.0) moves the group up. Biggest moves: McCord +2.9 (team total +1.7), Tolbert +1.7 (last week's opportunity +0.9), Bell +1.1 (last week's opportunity +0.9)."
+     "why": "Implied 11.5 \u2192 14.5 (+3.0) moves the group up. Biggest moves: McCord +2.9 (team total +1.7), Bell +1.1 (last week's opportunity +0.9)."
     },
     {
      "team": "GB",
@@ -2484,6 +2759,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 21.8,
        "last": 29.3,
        "etr": [
@@ -2511,6 +2787,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 19.5,
        "last": 16.8,
        "etr": [
@@ -2538,6 +2815,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 19.0,
        "last": 25.4,
        "etr": [
@@ -2565,6 +2843,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.5,
        "last": 18.1,
        "etr": [
@@ -2592,6 +2871,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.6,
        "last": 9.2,
        "etr": [
@@ -2612,6 +2892,46 @@
        }
       },
       {
+       "name": "Chris Brooks",
+       "pos": "RB",
+       "proj": 4.9,
+       "ceil": 11.6,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 3.7,
+       "last": 4.8,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Jonnu Smith",
+       "pos": "TE",
+       "proj": 4.9,
+       "ceil": 11.5,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 3.1,
+       "last": 0.0,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Bo Melton",
        "pos": "WR",
        "proj": 2.2,
@@ -2619,6 +2939,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.8,
        "last": 2.5,
        "etr": [
@@ -2636,6 +2957,46 @@
         "kind": "sheet",
         "base": 2.0,
         "vs": null
+       }
+      },
+      {
+       "name": "Mark Redman",
+       "pos": "TE",
+       "proj": 1.9,
+       "ceil": 5.9,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.9,
+       "last": 2.2,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "J Michael Sturdivant",
+       "pos": "WR",
+       "proj": 1.4,
+       "ceil": 5.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.6,
+       "last": 0.0,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -2669,6 +3030,26 @@
      ],
      "players": [
       {
+       "name": "Quinn Ewers",
+       "pos": "QB",
+       "proj": 17.0,
+       "ceil": 25.3,
+       "sit": 0.25,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": null,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Trevor Lawrence",
        "pos": "QB",
        "proj": 15.1,
@@ -2676,6 +3057,7 @@
        "sit": 0.75,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.8,
        "last": 9.2,
        "etr": [
@@ -2703,6 +3085,7 @@
        "sit": 0.0,
        "back": true,
        "nosheet": false,
+       "added": false,
        "season": 16.5,
        "last": "DNP",
        "etr": [
@@ -2730,6 +3113,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.7,
        "last": 13.9,
        "etr": [
@@ -2757,6 +3141,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.4,
        "last": 23.8,
        "etr": [
@@ -2784,6 +3169,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.2,
        "last": 9.9,
        "etr": [
@@ -2811,6 +3197,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.0,
        "last": 0.0,
        "etr": [
@@ -2838,6 +3225,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.7,
        "last": 10.7,
        "etr": [
@@ -2865,6 +3253,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": null,
        "last": 0.0,
        "etr": [
@@ -2892,6 +3281,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.3,
        "last": 2.0,
        "etr": [
@@ -2919,6 +3309,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.1,
        "last": 2.7,
        "etr": [
@@ -2946,6 +3337,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.4,
        "last": 0.0,
        "etr": [
@@ -2973,6 +3365,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 0.8,
        "last": 2.1,
        "etr": [
@@ -3022,6 +3415,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 21.4,
        "last": 14.3,
        "etr": [
@@ -3049,6 +3443,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.7,
        "last": 15.3,
        "etr": [
@@ -3076,6 +3471,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.6,
        "last": 8.5,
        "etr": [
@@ -3103,6 +3499,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.0,
        "last": 16.7,
        "etr": [
@@ -3130,6 +3527,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.1,
        "last": 8.8,
        "etr": [
@@ -3157,6 +3555,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.0,
        "last": 6.0,
        "etr": [
@@ -3184,6 +3583,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.0,
        "last": 6.1,
        "etr": [
@@ -3211,6 +3611,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.3,
        "last": 6.6,
        "etr": [
@@ -3238,6 +3639,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.1,
        "last": 2.3,
        "etr": [
@@ -3255,6 +3657,26 @@
         "kind": "sheet",
         "base": 3.4,
         "vs": 14
+       }
+      },
+      {
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "proj": 2.8,
+       "ceil": 8.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 7.8,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -3284,12 +3706,6 @@
        "pos": "QB",
        "ppg": 17.3,
        "last": 12
-      },
-      {
-       "name": "Quinshon Judkins",
-       "pos": "RB",
-       "ppg": 11.6,
-       "last": 13
       }
      ],
      "players": [
@@ -3301,6 +3717,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.4,
        "last": 15.7,
        "etr": [
@@ -3321,6 +3738,26 @@
        }
       },
       {
+       "name": "Quinshon Judkins",
+       "pos": "RB",
+       "proj": 12.0,
+       "ceil": 22.5,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 11.6,
+       "last": "DNP",
+       "etr": [
+        null,
+        10.8,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Dylan Sampson",
        "pos": "RB",
        "proj": 11.9,
@@ -3328,6 +3765,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.9,
        "last": 16.1,
        "etr": [
@@ -3355,6 +3793,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.5,
        "last": 16.5,
        "etr": [
@@ -3382,6 +3821,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.5,
        "last": 16.9,
        "etr": [
@@ -3409,6 +3849,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.2,
        "last": 25.7,
        "etr": [
@@ -3436,6 +3877,7 @@
        "sit": 0.5,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.3,
        "last": 3.2,
        "etr": [
@@ -3463,6 +3905,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.7,
        "last": 4.5,
        "etr": [
@@ -3490,6 +3933,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.1,
        "last": 1.5,
        "etr": [
@@ -3517,6 +3961,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.5,
        "last": 0.0,
        "etr": [
@@ -3534,6 +3979,46 @@
         "kind": "sheet",
         "base": 1.1,
         "vs": 14
+       }
+      },
+      {
+       "name": "Isaiah Bond",
+       "pos": "WR",
+       "proj": 1.0,
+       "ceil": 3.9,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.7,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Malachi Corley",
+       "pos": "WR",
+       "proj": 1.0,
+       "ceil": 3.6,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 0.7,
+       "last": 1.5,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -3556,6 +4041,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.7,
        "last": 13.1,
        "etr": [
@@ -3583,6 +4069,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.3,
        "last": 13.6,
        "etr": [
@@ -3610,6 +4097,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.9,
        "last": 19.6,
        "etr": [
@@ -3637,6 +4125,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.2,
        "last": 6.2,
        "etr": [
@@ -3664,6 +4153,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.6,
        "last": 0.0,
        "etr": [
@@ -3691,6 +4181,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.6,
        "last": -0.9,
        "etr": [
@@ -3718,6 +4209,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.4,
        "last": 2.2,
        "etr": [
@@ -3745,6 +4237,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.7,
        "last": 1.3,
        "etr": [
@@ -3772,6 +4265,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.0,
        "last": 0.0,
        "etr": [
@@ -3799,6 +4293,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.0,
        "last": 3.1,
        "etr": [
@@ -3826,6 +4321,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.4,
        "last": 0.0,
        "etr": [
@@ -3868,14 +4364,7 @@
      "out": [
       "Matt Hibner"
      ],
-     "missed": [
-      {
-       "name": "Rashod Bateman",
-       "pos": "WR",
-       "ppg": 6.4,
-       "last": 12
-      }
-     ],
+     "missed": [],
      "players": [
       {
        "name": "Zay Flowers",
@@ -3885,6 +4374,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 17.8,
        "last": 22.8,
        "etr": [
@@ -3912,6 +4402,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.7,
        "last": 25.5,
        "etr": [
@@ -3939,6 +4430,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.9,
        "last": 8.6,
        "etr": [
@@ -3966,6 +4458,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.9,
        "last": 12.9,
        "etr": [
@@ -3993,6 +4486,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.6,
        "last": 2.9,
        "etr": [
@@ -4020,6 +4514,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.4,
        "last": 11.0,
        "etr": [
@@ -4040,6 +4535,26 @@
        }
       },
       {
+       "name": "Rashod Bateman",
+       "pos": "WR",
+       "proj": 5.5,
+       "ceil": 13.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 6.4,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        6.3
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Josh Cuevas",
        "pos": "TE",
        "proj": 4.6,
@@ -4047,6 +4562,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.6,
        "last": 18.5,
        "etr": [
@@ -4074,6 +4590,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.6,
        "last": 2.4,
        "etr": [
@@ -4101,6 +4618,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.1,
        "last": 0.0,
        "etr": [
@@ -4140,6 +4658,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.0,
        "last": 9.4,
        "etr": [
@@ -4167,6 +4686,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.1,
        "last": 8.8,
        "etr": [
@@ -4194,6 +4714,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.2,
        "last": 12.1,
        "etr": [
@@ -4221,6 +4742,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.0,
        "last": 4.5,
        "etr": [
@@ -4248,6 +4770,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.4,
        "last": 9.2,
        "etr": [
@@ -4275,6 +4798,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.6,
        "last": 5.6,
        "etr": [
@@ -4302,6 +4826,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.4,
        "last": 1.6,
        "etr": [
@@ -4329,6 +4854,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.1,
        "last": 3.0,
        "etr": [
@@ -4356,6 +4882,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.0,
        "last": 1.7,
        "etr": [
@@ -4383,6 +4910,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.4,
        "last": 0.0,
        "etr": [
@@ -4440,6 +4968,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 25.0,
        "last": 35.9,
        "etr": [
@@ -4467,6 +4996,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.0,
        "last": 30.6,
        "etr": [
@@ -4494,6 +5024,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.0,
        "last": 14.9,
        "etr": [
@@ -4521,6 +5052,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.6,
        "last": 6.1,
        "etr": [
@@ -4548,6 +5080,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.5,
        "last": 11.6,
        "etr": [
@@ -4575,6 +5108,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.9,
        "last": 0.8,
        "etr": [
@@ -4602,6 +5136,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.2,
        "last": 13.0,
        "etr": [
@@ -4629,6 +5164,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.5,
        "last": 1.5,
        "etr": [
@@ -4656,6 +5192,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.7,
        "last": 0.0,
        "etr": [
@@ -4683,6 +5220,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.1,
        "last": 2.2,
        "etr": [
@@ -4720,12 +5258,6 @@
        "pos": "RB",
        "ppg": 7.5,
        "last": 12
-      },
-      {
-       "name": "Chris Godwin Jr.",
-       "pos": "WR",
-       "ppg": 6.5,
-       "last": 13
       }
      ],
      "players": [
@@ -4737,6 +5269,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 17.6,
        "last": 31.2,
        "etr": [
@@ -4764,6 +5297,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.0,
        "last": 2.4,
        "etr": [
@@ -4791,6 +5325,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.1,
        "last": 8.9,
        "etr": [
@@ -4818,6 +5353,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.9,
        "last": 25.5,
        "etr": [
@@ -4845,6 +5381,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.4,
        "last": 21.5,
        "etr": [
@@ -4865,6 +5402,26 @@
        }
       },
       {
+       "name": "Chris Godwin",
+       "pos": "WR",
+       "proj": 7.0,
+       "ceil": 14.5,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 6.5,
+       "last": "DNP",
+       "etr": [
+        null,
+        7.1,
+        9.1
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Jalen McMillan",
        "pos": "WR",
        "proj": 5.3,
@@ -4872,6 +5429,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.7,
        "last": 11.2,
        "etr": [
@@ -4899,6 +5457,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.1,
        "last": 3.4,
        "etr": [
@@ -4926,6 +5485,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.6,
        "last": 7.7,
        "etr": [
@@ -4953,6 +5513,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.5,
        "last": 4.8,
        "etr": [
@@ -4971,9 +5532,29 @@
         "base": 2.5,
         "vs": 14
        }
+      },
+      {
+       "name": "Craig Reynolds",
+       "pos": "RB",
+       "proj": 1.1,
+       "ceil": 4.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 0.4,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
       }
      ],
-     "why": "Implied 20.5 \u2192 24.5 (+4.0) moves the group up. Biggest moves: Tucker +9.9 (vacated work +5.1), Mayfield +2.1 (team total +1.9), Williams +1.9 (vacated work +4.3)."
+     "why": "Implied 20.5 \u2192 24.5 (+4.0) moves the group up. Biggest moves: Tucker +9.9 (vacated work +5.1), Mayfield +2.1 (team total +1.9), Hurst +1.3 (last week's opportunity +1.0)."
     }
    ]
   },
@@ -5005,6 +5586,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.4,
        "last": 26.5,
        "etr": [
@@ -5032,6 +5614,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 22.5,
        "last": 26.5,
        "etr": [
@@ -5059,6 +5642,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.9,
        "last": 6.4,
        "etr": [
@@ -5086,6 +5670,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.7,
        "last": 10.6,
        "etr": [
@@ -5113,6 +5698,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.3,
        "last": 11.4,
        "etr": [
@@ -5140,6 +5726,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.5,
        "last": 3.8,
        "etr": [
@@ -5167,6 +5754,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.6,
        "last": 1.3,
        "etr": [
@@ -5194,6 +5782,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.9,
        "last": 11.1,
        "etr": [
@@ -5221,6 +5810,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.2,
        "last": 1.8,
        "etr": [
@@ -5248,6 +5838,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": null,
        "last": 0.0,
        "etr": [
@@ -5275,6 +5866,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 0.9,
        "last": 0.0,
        "etr": [
@@ -5323,6 +5915,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 16.5,
        "last": 24.8,
        "etr": [
@@ -5350,6 +5943,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 17.3,
        "last": 21.5,
        "etr": [
@@ -5377,6 +5971,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 16.5,
        "last": 26.2,
        "etr": [
@@ -5404,6 +5999,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.8,
        "last": 7.9,
        "etr": [
@@ -5431,6 +6027,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.5,
        "last": 5.9,
        "etr": [
@@ -5458,6 +6055,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.5,
        "last": 14.3,
        "etr": [
@@ -5485,6 +6083,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.9,
        "last": 0.0,
        "etr": [
@@ -5512,6 +6111,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.6,
        "last": 1.3,
        "etr": [
@@ -5529,6 +6129,26 @@
         "kind": "sheet",
         "base": 4.1,
         "vs": 14
+       }
+      },
+      {
+       "name": "Nicholas Singleton",
+       "pos": "RB",
+       "proj": 2.0,
+       "ceil": 6.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 0.7,
+       "last": 1.5,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -5572,6 +6192,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.4,
        "last": 14.4,
        "etr": [
@@ -5599,6 +6220,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 16.9,
        "last": 29.6,
        "etr": [
@@ -5626,6 +6248,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.2,
        "last": 18.0,
        "etr": [
@@ -5653,6 +6276,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.5,
        "last": 6.8,
        "etr": [
@@ -5680,6 +6304,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.8,
        "last": 1.7,
        "etr": [
@@ -5707,6 +6332,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.9,
        "last": 5.2,
        "etr": [
@@ -5734,6 +6360,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.0,
        "last": 5.9,
        "etr": [
@@ -5761,6 +6388,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.9,
        "last": 0.0,
        "etr": [
@@ -5788,6 +6416,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 1.8,
        "last": 2.5,
        "etr": [
@@ -5805,6 +6434,26 @@
         "kind": "sheet",
         "base": 1.2,
         "vs": 14
+       }
+      },
+      {
+       "name": "Chris Blair",
+       "pos": "WR",
+       "proj": 1.1,
+       "ceil": 4.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.2,
+       "last": 0.0,
+       "etr": [
+        null,
+        1.6,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -5843,6 +6492,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.5,
        "last": 14.7,
        "etr": [
@@ -5870,6 +6520,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.3,
        "last": 8.8,
        "etr": [
@@ -5897,6 +6548,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.7,
        "last": 17.4,
        "etr": [
@@ -5924,6 +6576,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.0,
        "last": 4.2,
        "etr": [
@@ -5951,6 +6604,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.3,
        "last": 0.0,
        "etr": [
@@ -5978,6 +6632,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.8,
        "last": 9.8,
        "etr": [
@@ -5998,6 +6653,26 @@
        }
       },
       {
+       "name": "Brandon Aiyuk",
+       "pos": "WR",
+       "proj": 4.9,
+       "ceil": 12.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": null,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Rachaad White",
        "pos": "RB",
        "proj": 4.5,
@@ -6005,6 +6680,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.0,
        "last": 3.5,
        "etr": [
@@ -6032,6 +6708,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.4,
        "last": 1.4,
        "etr": [
@@ -6049,6 +6726,26 @@
         "kind": "sheet",
         "base": 3.2,
         "vs": 14
+       }
+      },
+      {
+       "name": "John Bates",
+       "pos": "TE",
+       "proj": 1.0,
+       "ceil": 3.8,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.7,
+       "last": 7.5,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -6082,6 +6779,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.7,
        "last": 13.4,
        "etr": [
@@ -6109,6 +6807,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.0,
        "last": 9.6,
        "etr": [
@@ -6136,6 +6835,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.7,
        "last": 8.6,
        "etr": [
@@ -6163,6 +6863,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.3,
        "last": 8.3,
        "etr": [
@@ -6190,6 +6891,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.7,
        "last": 4.9,
        "etr": [
@@ -6217,6 +6919,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.8,
        "last": 7.1,
        "etr": [
@@ -6244,6 +6947,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.5,
        "last": 9.4,
        "etr": [
@@ -6271,6 +6975,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.6,
        "last": 4.4,
        "etr": [
@@ -6298,6 +7003,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.2,
        "last": 0.0,
        "etr": [
@@ -6337,6 +7043,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 26.4,
        "last": "bye",
        "etr": [
@@ -6364,6 +7071,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 17.1,
        "last": "bye",
        "etr": [
@@ -6391,6 +7099,7 @@
        "sit": 0.0,
        "back": true,
        "nosheet": false,
+       "added": false,
        "season": 8.9,
        "last": "bye",
        "etr": [
@@ -6418,6 +7127,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.5,
        "last": "bye",
        "etr": [
@@ -6445,6 +7155,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.7,
        "last": "bye",
        "etr": [
@@ -6472,6 +7183,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.2,
        "last": "bye",
        "etr": [
@@ -6499,6 +7211,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.2,
        "last": "bye",
        "etr": [
@@ -6526,6 +7239,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.8,
        "last": "bye",
        "etr": [
@@ -6553,6 +7267,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 0.6,
        "last": "bye",
        "etr": [
@@ -6570,6 +7285,26 @@
         "kind": "sheet",
         "base": 2.7,
         "vs": null
+       }
+      },
+      {
+       "name": "Hunter Long",
+       "pos": "TE",
+       "proj": 1.5,
+       "ceil": 4.7,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.2,
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -6605,6 +7340,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 24.0,
        "last": "bye",
        "etr": [
@@ -6632,6 +7368,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 22.9,
        "last": "bye",
        "etr": [
@@ -6659,6 +7396,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.6,
        "last": "bye",
        "etr": [
@@ -6686,6 +7424,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 16.5,
        "last": "bye",
        "etr": [
@@ -6713,6 +7452,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.4,
        "last": "bye",
        "etr": [
@@ -6740,6 +7480,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.6,
        "last": "bye",
        "etr": [
@@ -6760,6 +7501,46 @@
        }
       },
       {
+       "name": "Jake Ferguson",
+       "pos": "TE",
+       "proj": 3.9,
+       "ceil": 9.6,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 7.0,
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Kendre Miller",
+       "pos": "RB",
+       "proj": 2.8,
+       "ceil": 7.1,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 5.9,
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Luke Schoonmaker",
        "pos": "TE",
        "proj": 2.5,
@@ -6767,6 +7548,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.1,
        "last": "bye",
        "etr": [
@@ -6784,6 +7566,46 @@
         "kind": "sheet",
         "base": 2.5,
         "vs": null
+       }
+      },
+      {
+       "name": "Jonathan Mingo",
+       "pos": "WR",
+       "proj": 1.5,
+       "ceil": 5.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.3,
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Hunter Luepke",
+       "pos": "RB",
+       "proj": 1.3,
+       "ceil": 4.2,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.0,
+       "last": "bye",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -6806,6 +7628,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.7,
        "last": 12.1,
        "etr": [
@@ -6833,6 +7656,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.9,
        "last": 7.0,
        "etr": [
@@ -6860,6 +7684,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.5,
        "last": 3.5,
        "etr": [
@@ -6887,6 +7712,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.9,
        "last": 9.7,
        "etr": [
@@ -6914,6 +7740,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.2,
        "last": 6.7,
        "etr": [
@@ -6941,6 +7768,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.1,
        "last": 8.3,
        "etr": [
@@ -6968,6 +7796,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.3,
        "last": 2.1,
        "etr": [
@@ -6995,6 +7824,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.9,
        "last": 7.8,
        "etr": [
@@ -7022,6 +7852,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.1,
        "last": 3.0,
        "etr": [
@@ -7049,6 +7880,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.6,
        "last": 3.2,
        "etr": [
@@ -7099,6 +7931,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.2,
        "last": 21.2,
        "etr": [
@@ -7126,6 +7959,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.9,
        "last": 10.9,
        "etr": [
@@ -7153,6 +7987,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.5,
        "last": 15.1,
        "etr": [
@@ -7180,6 +8015,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.7,
        "last": 17.9,
        "etr": [
@@ -7207,6 +8043,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.6,
        "last": 9.7,
        "etr": [
@@ -7234,6 +8071,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.9,
        "last": 5.5,
        "etr": [
@@ -7261,6 +8099,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.9,
        "last": 3.7,
        "etr": [
@@ -7288,6 +8127,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.0,
        "last": 0.0,
        "etr": [
@@ -7315,6 +8155,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.1,
        "last": 5.9,
        "etr": [
@@ -7342,6 +8183,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.5,
        "last": 1.4,
        "etr": [
@@ -7369,6 +8211,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.3,
        "last": 4.7,
        "etr": [
@@ -7396,6 +8239,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 2.6,
        "last": 0.0,
        "etr": [
@@ -7435,6 +8279,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.9,
        "last": 12.5,
        "etr": [
@@ -7462,6 +8307,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 15.0,
        "last": 10.3,
        "etr": [
@@ -7489,6 +8335,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.8,
        "last": 8.5,
        "etr": [
@@ -7516,6 +8363,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.3,
        "last": 19.7,
        "etr": [
@@ -7543,6 +8391,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.6,
        "last": 5.7,
        "etr": [
@@ -7570,6 +8419,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.1,
        "last": 5.8,
        "etr": [
@@ -7597,6 +8447,7 @@
        "sit": 0.5,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.5,
        "last": 7.4,
        "etr": [
@@ -7624,6 +8475,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.7,
        "last": 1.7,
        "etr": [
@@ -7644,6 +8496,26 @@
        }
       },
       {
+       "name": "Dareke Young",
+       "pos": "WR",
+       "proj": 2.0,
+       "ceil": 6.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 0.6,
+       "last": 0.0,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Connor Heyward",
        "pos": "RB",
        "proj": 1.7,
@@ -7651,6 +8523,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": null,
        "last": 0.0,
        "etr": [
@@ -7668,6 +8541,26 @@
         "kind": "sheet",
         "base": 1.3,
         "vs": 14
+       }
+      },
+      {
+       "name": "Ian Thomas",
+       "pos": "TE",
+       "proj": 1.0,
+       "ceil": 3.7,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 4.5,
+       "last": 3.3,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -7704,6 +8597,7 @@
        "sit": 0.0,
        "back": true,
        "nosheet": false,
+       "added": false,
        "season": 31.1,
        "last": "DNP",
        "etr": [
@@ -7731,6 +8625,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.5,
        "last": 25.2,
        "etr": [
@@ -7758,6 +8653,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.5,
        "last": 25.8,
        "etr": [
@@ -7785,6 +8681,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.5,
        "last": 34.5,
        "etr": [
@@ -7812,6 +8709,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.0,
        "last": 5.8,
        "etr": [
@@ -7839,6 +8737,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.7,
        "last": 8.7,
        "etr": [
@@ -7866,6 +8765,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.5,
        "last": 1.2,
        "etr": [
@@ -7893,6 +8793,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.9,
        "last": 6.4,
        "etr": [
@@ -7934,6 +8835,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 16.7,
        "last": 15.3,
        "etr": [
@@ -7961,6 +8863,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 18.2,
        "last": 7.5,
        "etr": [
@@ -7988,6 +8891,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.6,
        "last": 9.8,
        "etr": [
@@ -8015,6 +8919,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.9,
        "last": 9.7,
        "etr": [
@@ -8042,6 +8947,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.2,
        "last": 11.0,
        "etr": [
@@ -8069,6 +8975,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 7.8,
        "last": 10.0,
        "etr": [
@@ -8089,6 +8996,26 @@
        }
       },
       {
+       "name": "Myles Price",
+       "pos": "WR",
+       "proj": 5.1,
+       "ceil": 11.9,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 3.7,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Tai Felton",
        "pos": "WR",
        "proj": 3.2,
@@ -8096,6 +9023,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 3.7,
        "last": 0.0,
        "etr": [
@@ -8113,6 +9041,66 @@
         "kind": "sheet",
         "base": 3.1,
         "vs": null
+       }
+      },
+      {
+       "name": "Ben Yurosek",
+       "pos": "TE",
+       "proj": 2.0,
+       "ceil": 6.1,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 2.5,
+       "last": 5.8,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "DeeJay Dallas",
+       "pos": "RB",
+       "proj": 1.4,
+       "ceil": 4.5,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.2,
+       "last": 2.2,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
+       "name": "Devin Culp",
+       "pos": "TE",
+       "proj": 1.3,
+       "ceil": 4.7,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": null,
+       "last": "DNP",
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
        }
       }
      ],
@@ -8149,6 +9137,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 14.3,
        "last": 7.5,
        "etr": [
@@ -8176,6 +9165,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 12.6,
        "last": 4.8,
        "etr": [
@@ -8203,6 +9193,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.2,
        "last": 3.4,
        "etr": [
@@ -8230,6 +9221,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 9.7,
        "last": 8.1,
        "etr": [
@@ -8257,6 +9249,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.6,
        "last": 7.3,
        "etr": [
@@ -8284,6 +9277,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.9,
        "last": 9.4,
        "etr": [
@@ -8304,6 +9298,26 @@
        }
       },
       {
+       "name": "Corey Kiner",
+       "pos": "RB",
+       "proj": 2.9,
+       "ceil": 7.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 3.2,
+       "last": 1.1,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Efton Chism III",
        "pos": "WR",
        "proj": 2.8,
@@ -8311,6 +9325,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 5.2,
        "last": 0.0,
        "etr": [
@@ -8350,6 +9365,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 24.1,
        "last": 10.5,
        "etr": [
@@ -8377,6 +9393,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 20.1,
        "last": 16.9,
        "etr": [
@@ -8404,6 +9421,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 13.6,
        "last": 26.0,
        "etr": [
@@ -8431,6 +9449,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 10.9,
        "last": 5.5,
        "etr": [
@@ -8458,6 +9477,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 8.8,
        "last": 3.7,
        "etr": [
@@ -8485,6 +9505,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 11.9,
        "last": 0.4,
        "etr": [
@@ -8512,6 +9533,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 6.7,
        "last": 0.0,
        "etr": [
@@ -8539,6 +9561,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.7,
        "last": 5.4,
        "etr": [
@@ -8566,6 +9589,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 4.3,
        "last": 10.8,
        "etr": [
@@ -8586,6 +9610,26 @@
        }
       },
       {
+       "name": "Andrew Armstrong",
+       "pos": "WR",
+       "proj": 1.4,
+       "ceil": 5.0,
+       "sit": 0.0,
+       "back": false,
+       "nosheet": false,
+       "added": true,
+       "season": 1.9,
+       "last": 2.3,
+       "etr": [
+        null,
+        null,
+        null
+       ],
+       "why": {
+        "kind": "added"
+       }
+      },
+      {
        "name": "Jake Briningstool",
        "pos": "TE",
        "proj": 1.3,
@@ -8593,6 +9637,7 @@
        "sit": 0.0,
        "back": false,
        "nosheet": false,
+       "added": false,
        "season": 0.8,
        "last": 0.0,
        "etr": [
