@@ -1,7 +1,7 @@
 {
  "file": "wk15-20261215-1159.json",
  "week": 15,
- "state": "waiting",
- "note": "Waiting for the Week 15 Sunday draft pool. Battle Royale still has a different pool loaded (24 teams, 17 of them on the Week 15 Sunday slate). It goes in on the first check after that pool loads.",
- "checked": "2026-12-15 17:02 UTC"
+ "state": "skipped",
+ "note": "Superseded: Eric's full Week 15 sheet of Dec 19 is in Battle Royale, so this Dec 15 push will not apply.",
+ "checked": "2026-12-19 19:15 UTC"
 }
