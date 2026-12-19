@@ -1,4 +1,14 @@
 {
  "_note": "Player-specific projections Eric set by hand. Applied on top of br/input/sheet.tsv for every slate (Sunday and per-slate builds). Players not on the sheet are added.",
- "players": {}
+ "players": {
+  "Ollie Gordon": {
+   "proj": 12.3,
+   "ceil": 22.5,
+   "pos": "RB",
+   "team": "MIA",
+   "opp": "@GB",
+   "slate": "Main",
+   "why": "Not on the Dec 19 sheet; Wk14 sheet numbers, 60% sit per Eric"
+  }
+ }
 }
