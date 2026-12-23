@@ -2,10 +2,10 @@
  "meta": {
   "week": 16,
   "prev": 15,
-  "built": "2026-12-23 03:18 ET",
+  "built": "2026-12-23 08:44 ET",
   "status": "draft for review",
-  "lines": "All lines from nflverse; they can lag FanDuel, so check them.",
-  "stale_lines": 16,
+  "lines": "All lines from your lines.csv.",
+  "stale_lines": 0,
   "method": "Last 2 ETR sheets scaled by team total change, blended with last week's opportunity, vacated work and season average. Fit per position on 995 player-weeks (Weeks 8-15); miss vs the later ETR sheet 1.19 pts, leave-one-week-out.",
   "etr_cols": [
    15,
@@ -29,7 +29,7 @@
    "total": 36.5,
    "fav": "HOU",
    "spread": 7.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "HOU",
@@ -646,7 +646,7 @@
    "total": 47.5,
    "fav": "CHI",
    "spread": 3.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "GB",
@@ -1276,7 +1276,7 @@
    "total": 52.5,
    "fav": "BUF",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "BUF",
@@ -1929,7 +1929,7 @@
    "total": 40.5,
    "fav": "SEA",
    "spread": 3.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "LAR",
@@ -2524,7 +2524,7 @@
    "total": 53.5,
    "fav": "CIN",
    "spread": 7.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "CIN",
@@ -3175,7 +3175,7 @@
    "total": 42.5,
    "fav": "MIN",
    "spread": 7.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "WAS",
@@ -3853,7 +3853,7 @@
    "total": 42.5,
    "fav": "TB",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "TB",
@@ -4455,7 +4455,7 @@
    "total": 40.5,
    "fav": "BAL",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "CLE",
@@ -4975,7 +4975,7 @@
    "total": 41.5,
    "fav": "LAC",
    "spread": 4.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "LAC",
@@ -5590,7 +5590,7 @@
    "total": 44.5,
    "fav": "NO",
    "spread": 6.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "ARI",
@@ -6177,7 +6177,7 @@
    "total": 40.5,
    "fav": "NYJ",
    "spread": 1.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "NE",
@@ -6687,7 +6687,7 @@
    "total": 43.5,
    "fav": "CAR",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "CAR",
@@ -7289,7 +7289,7 @@
    "total": 51.5,
    "fav": "LV",
    "spread": 2.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "TEN",
@@ -7830,7 +7830,7 @@
    "total": 46.5,
    "fav": "SF",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "SF",
@@ -8481,7 +8481,7 @@
    "total": 54.5,
    "fav": "JAX",
    "spread": 3.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "JAX",
@@ -9139,7 +9139,7 @@
    "total": 50.5,
    "fav": "DET",
    "spread": 5.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "NYG",
