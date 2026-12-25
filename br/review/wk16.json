@@ -2,7 +2,7 @@
  "meta": {
   "week": 16,
   "prev": 15,
-  "built": "2026-12-24 08:41 ET",
+  "built": "2026-12-25 08:41 ET",
   "status": "draft for review",
   "lines": "All lines from your lines.csv.",
   "stale_lines": 0,
@@ -643,7 +643,7 @@
    "away": "GB",
    "home": "CHI",
    "kick": "Friday 1:00 PM",
-   "total": 48.5,
+   "total": 47.5,
    "fav": "CHI",
    "spread": 3.5,
    "line_src": "your line",
@@ -651,7 +651,7 @@
     {
      "team": "GB",
      "spread": 3.5,
-     "implied": 22.5,
+     "implied": 22.0,
      "implied_prev": 28.0,
      "season": 24.1,
      "out": [],
@@ -667,8 +667,8 @@
       {
        "name": "Jordan Love",
        "pos": "QB",
-       "proj": 18.6,
-       "ceil": 28.1,
+       "proj": 18.3,
+       "ceil": 27.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -681,10 +681,10 @@
         20.4
        ],
        "why": {
-        "tt": -3.2,
+        "tt": -3.5,
         "opp": 0.0,
         "vac": -0.0,
-        "season": 0.4,
+        "season": 0.5,
         "call": 0.0,
         "sheets": -0.3,
         "kind": "sheet",
@@ -695,8 +695,8 @@
       {
        "name": "Christian Watson",
        "pos": "WR",
-       "proj": 17.1,
-       "ceil": 31.6,
+       "proj": 17.0,
+       "ceil": 31.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -709,7 +709,7 @@
         16.7
        ],
        "why": {
-        "tt": -1.5,
+        "tt": -1.7,
         "opp": 0.4,
         "vac": 0.0,
         "season": 0.8,
@@ -723,8 +723,8 @@
       {
        "name": "Josh Jacobs",
        "pos": "RB",
-       "proj": 16.5,
-       "ceil": 28.6,
+       "proj": 16.3,
+       "ceil": 28.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -737,10 +737,10 @@
         16.9
        ],
        "why": {
-        "tt": -2.4,
+        "tt": -2.6,
         "opp": 0.2,
         "vac": 0.0,
-        "season": -0.4,
+        "season": -0.3,
         "call": 0.0,
         "sheets": -0.5,
         "kind": "sheet",
@@ -751,8 +751,8 @@
       {
        "name": "Matthew Golden",
        "pos": "WR",
-       "proj": 16.3,
-       "ceil": 29.8,
+       "proj": 16.1,
+       "ceil": 29.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -765,7 +765,7 @@
         15.9
        ],
        "why": {
-        "tt": -1.6,
+        "tt": -1.8,
         "opp": -0.7,
         "vac": 0.0,
         "season": 0.4,
@@ -780,7 +780,7 @@
        "name": "Savion Williams",
        "pos": "WR",
        "proj": 7.6,
-       "ceil": 15.8,
+       "ceil": 15.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -793,7 +793,7 @@
         7.3
        ],
        "why": {
-        "tt": -0.7,
+        "tt": -0.8,
         "opp": 0.2,
         "vac": 0.0,
         "season": -0.1,
@@ -808,7 +808,7 @@
        "name": "Chris Brooks",
        "pos": "RB",
        "proj": 4.9,
-       "ceil": 12.1,
+       "ceil": 12.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -821,7 +821,7 @@
         null
        ],
        "why": {
-        "tt": -0.6,
+        "tt": -0.7,
         "opp": 0.3,
         "vac": 0.0,
         "season": 0.2,
@@ -836,7 +836,7 @@
        "name": "Jonnu Smith",
        "pos": "TE",
        "proj": 3.9,
-       "ceil": 9.4,
+       "ceil": 9.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -850,7 +850,7 @@
        ],
        "why": {
         "tt": -0.6,
-        "opp": -0.2,
+        "opp": -0.1,
         "vac": 0.0,
         "season": -0.2,
         "call": 0.0,
@@ -892,7 +892,7 @@
        "name": "Bo Melton",
        "pos": "WR",
        "proj": 1.9,
-       "ceil": 6.0,
+       "ceil": 5.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -920,7 +920,7 @@
        "name": "Mark Redman",
        "pos": "TE",
        "proj": 1.7,
-       "ceil": 5.7,
+       "ceil": 5.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -973,12 +973,12 @@
        }
       }
      ],
-     "why": "Implied 28.0 \u2192 22.5 (-5.5) moves the group down. Biggest moves: Jacobs -3.0 (team total -2.4), Love -3.0 (team total -3.2), Golden -2.5 (team total -1.6)."
+     "why": "Implied 28.0 \u2192 22.0 (-6.0) moves the group down. Biggest moves: Love -3.3 (team total -3.5), Jacobs -3.2 (team total -2.6), Golden -2.7 (team total -1.8)."
     },
     {
      "team": "CHI",
      "spread": -3.5,
-     "implied": 26.0,
+     "implied": 25.5,
      "implied_prev": 26.8,
      "season": 27.5,
      "out": [],
@@ -987,8 +987,8 @@
       {
        "name": "Caleb Williams",
        "pos": "QB",
-       "proj": 20.3,
-       "ceil": 30.7,
+       "proj": 20.0,
+       "ceil": 30.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1001,7 +1001,7 @@
         17.4
        ],
        "why": {
-        "tt": -0.6,
+        "tt": -0.9,
         "opp": 0.1,
         "vac": -0.0,
         "season": 0.2,
@@ -1015,8 +1015,8 @@
       {
        "name": "D'Andre Swift",
        "pos": "RB",
-       "proj": 14.9,
-       "ceil": 26.6,
+       "proj": 14.7,
+       "ceil": 26.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1029,10 +1029,10 @@
         13.6
        ],
        "why": {
-        "tt": -0.3,
+        "tt": -0.5,
         "opp": -0.3,
         "vac": 0.0,
-        "season": 0.6,
+        "season": 0.7,
         "call": 0.0,
         "sheets": 0.1,
         "kind": "sheet",
@@ -1043,8 +1043,8 @@
       {
        "name": "Luther Burden",
        "pos": "WR",
-       "proj": 14.3,
-       "ceil": 26.3,
+       "proj": 14.2,
+       "ceil": 26.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1057,7 +1057,7 @@
         14.1
        ],
        "why": {
-        "tt": -0.2,
+        "tt": -0.4,
         "opp": -0.0,
         "vac": 0.0,
         "season": -0.1,
@@ -1071,8 +1071,8 @@
       {
        "name": "Rome Odunze",
        "pos": "WR",
-       "proj": 14.2,
-       "ceil": 27.1,
+       "proj": 14.1,
+       "ceil": 26.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1085,10 +1085,10 @@
         10.7
        ],
        "why": {
-        "tt": -0.2,
-        "opp": -0.3,
+        "tt": -0.4,
+        "opp": -0.2,
         "vac": 0.0,
-        "season": -0.4,
+        "season": -0.3,
         "call": 0.0,
         "sheets": -0.6,
         "kind": "sheet",
@@ -1099,8 +1099,8 @@
       {
        "name": "Kyle Monangai",
        "pos": "RB",
-       "proj": 11.5,
-       "ceil": 21.9,
+       "proj": 11.4,
+       "ceil": 21.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1113,10 +1113,10 @@
         7.4
        ],
        "why": {
-        "tt": -0.3,
+        "tt": -0.5,
         "opp": -0.6,
         "vac": 0.0,
-        "season": 0.4,
+        "season": 0.5,
         "call": 0.0,
         "sheets": 1.6,
         "kind": "sheet",
@@ -1127,8 +1127,8 @@
       {
        "name": "Kalif Raymond",
        "pos": "WR",
-       "proj": 7.6,
-       "ceil": 15.9,
+       "proj": 7.5,
+       "ceil": 15.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1141,7 +1141,7 @@
         6.7
        ],
        "why": {
-        "tt": -0.1,
+        "tt": -0.2,
         "opp": 0.4,
         "vac": 0.0,
         "season": 0.1,
@@ -1155,8 +1155,8 @@
       {
        "name": "Sam Roush",
        "pos": "TE",
-       "proj": 5.1,
-       "ceil": 11.1,
+       "proj": 5.0,
+       "ceil": 11.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1169,7 +1169,7 @@
         5.7
        ],
        "why": {
-        "tt": -0.1,
+        "tt": -0.2,
         "opp": -0.1,
         "vac": 0.0,
         "season": -0.6,
@@ -1211,7 +1211,7 @@
       {
        "name": "Hayden Large",
        "pos": "TE",
-       "proj": 1.9,
+       "proj": 1.8,
        "ceil": 6.3,
        "sit": 0.0,
        "back": false,
@@ -1253,7 +1253,7 @@
         null
        ],
        "why": {
-        "tt": -0.0,
+        "tt": -0.1,
         "opp": 0.0,
         "vac": 0.0,
         "season": -0.3,
@@ -1265,7 +1265,7 @@
        }
       }
      ],
-     "why": "Implied 26.8 \u2192 26.0 (-0.8) moves the group down. Biggest moves: Odunze -1.4 (Wk14 sheet blend -0.6), Roush -1.2 (season average -0.6), Monangai +1.0 (Wk14 sheet blend +1.6)."
+     "why": "Implied 26.8 \u2192 25.5 (-1.2) moves the group down. Biggest moves: Odunze -1.5 (Wk14 sheet blend -0.6), Roush -1.3 (season average -0.6)."
     }
    ]
   },
@@ -1926,7 +1926,7 @@
    "away": "LAR",
    "home": "SEA",
    "kick": "Friday 8:15 PM",
-   "total": 40.5,
+   "total": 38.5,
    "fav": "SEA",
    "spread": 3.5,
    "line_src": "your line",
@@ -1934,7 +1934,7 @@
     {
      "team": "LAR",
      "spread": 3.5,
-     "implied": 18.5,
+     "implied": 17.5,
      "implied_prev": 27.5,
      "season": 23.3,
      "out": [],
@@ -1944,7 +1944,7 @@
        "name": "Blake Corum",
        "pos": "RB",
        "proj": 18.1,
-       "ceil": 30.1,
+       "ceil": 29.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1957,10 +1957,10 @@
         null
        ],
        "why": {
-        "tt": -4.2,
+        "tt": -4.3,
         "opp": 1.1,
         "vac": 0.0,
-        "season": -0.8,
+        "season": -0.7,
         "call": 0.0,
         "sheets": -0.8,
         "kind": "sheet",
@@ -1971,8 +1971,8 @@
       {
        "name": "Matthew Stafford",
        "pos": "QB",
-       "proj": 13.2,
-       "ceil": 21.0,
+       "proj": 13.1,
+       "ceil": 20.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -1985,10 +1985,10 @@
         null
        ],
        "why": {
-        "tt": -3.7,
+        "tt": -3.8,
         "opp": -0.0,
         "vac": -0.0,
-        "season": 0.3,
+        "season": 0.4,
         "call": 0.0,
         "sheets": -0.5,
         "kind": "sheet",
@@ -1999,7 +1999,7 @@
       {
        "name": "Kyren Williams",
        "pos": "RB",
-       "proj": 11.1,
+       "proj": 11.0,
        "ceil": 20.0,
        "sit": 0.0,
        "back": false,
@@ -2013,7 +2013,7 @@
         null
        ],
        "why": {
-        "tt": -2.2,
+        "tt": -2.3,
         "opp": 0.1,
         "vac": 0.0,
         "season": 1.2,
@@ -2028,7 +2028,7 @@
        "name": "Konata Mumpfield",
        "pos": "WR",
        "proj": 9.8,
-       "ceil": 19.4,
+       "ceil": 19.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2041,7 +2041,7 @@
         null
        ],
        "why": {
-        "tt": -1.6,
+        "tt": -1.7,
         "opp": 0.2,
         "vac": 0.0,
         "season": -0.9,
@@ -2056,7 +2056,7 @@
        "name": "Colby Parkinson",
        "pos": "TE",
        "proj": 7.4,
-       "ceil": 14.9,
+       "ceil": 14.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2069,7 +2069,7 @@
         null
        ],
        "why": {
-        "tt": -1.3,
+        "tt": -1.4,
         "opp": 1.1,
         "vac": 0.0,
         "season": -0.1,
@@ -2112,7 +2112,7 @@
        "name": "Tutu Atwell",
        "pos": "WR",
        "proj": 3.7,
-       "ceil": 9.3,
+       "ceil": 9.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2221,12 +2221,12 @@
        }
       }
      ],
-     "why": "Implied 27.5 \u2192 18.5 (-9.0) moves the group down. Biggest moves: Corum -4.7 (team total -4.2), Stafford -3.9 (team total -3.7), Higbee -2.9 (team total -1.6)."
+     "why": "Implied 27.5 \u2192 17.5 (-10.0) moves the group down. Biggest moves: Corum -4.7 (team total -4.3), Stafford -4.0 (team total -3.8), Higbee -2.9 (team total -1.6)."
     },
     {
      "team": "SEA",
      "spread": -3.5,
-     "implied": 22.0,
+     "implied": 21.0,
      "implied_prev": 25.5,
      "season": 24.2,
      "out": [],
@@ -2235,8 +2235,8 @@
       {
        "name": "Jaxon Smith-Njigba",
        "pos": "WR",
-       "proj": 22.8,
-       "ceil": 36.8,
+       "proj": 22.5,
+       "ceil": 36.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2249,10 +2249,10 @@
         null
        ],
        "why": {
-        "tt": -1.4,
-        "opp": -0.6,
+        "tt": -1.9,
+        "opp": -0.5,
         "vac": 0.0,
-        "season": 1.2,
+        "season": 1.3,
         "call": 0.0,
         "sheets": -0.4,
         "kind": "sheet",
@@ -2263,8 +2263,8 @@
       {
        "name": "Zach Charbonnet",
        "pos": "RB",
-       "proj": 15.1,
-       "ceil": 25.8,
+       "proj": 14.8,
+       "ceil": 25.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2277,10 +2277,10 @@
         null
        ],
        "why": {
-        "tt": -1.6,
+        "tt": -2.1,
         "opp": -0.6,
         "vac": 0.0,
-        "season": -0.9,
+        "season": -0.8,
         "call": 0.0,
         "sheets": 0.0,
         "kind": "sheet",
@@ -2291,8 +2291,8 @@
       {
        "name": "Sam Darnold",
        "pos": "QB",
-       "proj": 14.9,
-       "ceil": 22.9,
+       "proj": 14.5,
+       "ceil": 22.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2305,7 +2305,7 @@
         null
        ],
        "why": {
-        "tt": -1.7,
+        "tt": -2.2,
         "opp": -0.0,
         "vac": -0.0,
         "season": 0.5,
@@ -2319,8 +2319,8 @@
       {
        "name": "Emanuel Wilson",
        "pos": "RB",
-       "proj": 8.1,
-       "ceil": 16.4,
+       "proj": 8.0,
+       "ceil": 16.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2333,10 +2333,10 @@
         null
        ],
        "why": {
-        "tt": -0.6,
-        "opp": 0.7,
+        "tt": -0.7,
+        "opp": 0.8,
         "vac": 0.0,
-        "season": 1.2,
+        "season": 1.3,
         "call": 0.0,
         "sheets": -0.0,
         "kind": "sheet",
@@ -2347,8 +2347,8 @@
       {
        "name": "AJ Barner",
        "pos": "TE",
-       "proj": 7.3,
-       "ceil": 14.6,
+       "proj": 7.2,
+       "ceil": 14.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2361,7 +2361,7 @@
         null
        ],
        "why": {
-        "tt": -0.7,
+        "tt": -0.9,
         "opp": -0.2,
         "vac": 0.0,
         "season": -0.1,
@@ -2376,7 +2376,7 @@
        "name": "Cooper Kupp",
        "pos": "WR",
        "proj": 6.2,
-       "ceil": 14.7,
+       "ceil": 14.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2389,10 +2389,10 @@
         null
        ],
        "why": {
-        "tt": -0.3,
+        "tt": -0.4,
         "opp": 0.7,
         "vac": 0.0,
-        "season": 0.6,
+        "season": 0.7,
         "call": 0.0,
         "sheets": 0.1,
         "kind": "sheet",
@@ -2403,8 +2403,8 @@
       {
        "name": "Rashid Shaheed",
        "pos": "WR",
-       "proj": 5.1,
-       "ceil": 11.4,
+       "proj": 5.0,
+       "ceil": 11.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2417,7 +2417,7 @@
         null
        ],
        "why": {
-        "tt": -0.4,
+        "tt": -0.5,
         "opp": -0.4,
         "vac": 0.0,
         "season": -0.3,
@@ -2432,7 +2432,7 @@
        "name": "Tory Horton",
        "pos": "WR",
        "proj": 2.1,
-       "ceil": 7.3,
+       "ceil": 7.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2460,7 +2460,7 @@
        "name": "Eric Saubert",
        "pos": "TE",
        "proj": 1.5,
-       "ceil": 5.2,
+       "ceil": 5.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2476,7 +2476,7 @@
         "tt": -0.1,
         "opp": 0.2,
         "vac": 0.0,
-        "season": 0.0,
+        "season": 0.1,
         "call": 0.0,
         "sheets": 0.2,
         "kind": "sheet",
@@ -2488,7 +2488,7 @@
        "name": "Velus Jones",
        "pos": "RB",
        "proj": 1.3,
-       "ceil": 4.4,
+       "ceil": 4.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2513,7 +2513,7 @@
        }
       }
      ],
-     "why": "Implied 25.5 \u2192 22.0 (-3.5) moves the group down. Biggest moves: Charbonnet -3.2 (team total -1.6), Wilson +1.4 (season average +1.2), Barner -1.3 (team total -0.7)."
+     "why": "Implied 25.5 \u2192 21.0 (-4.5) moves the group down. Biggest moves: Charbonnet -3.5 (team total -2.1), Darnold -1.7 (team total -2.2), Smith-Njigba -1.5 (team total -1.9)."
     }
    ]
   },
@@ -2523,13 +2523,13 @@
    "kick": "Saturday 4:30 PM",
    "total": 53.5,
    "fav": "CIN",
-   "spread": 7.5,
+   "spread": 8.5,
    "line_src": "your line",
    "teams": [
     {
      "team": "CIN",
-     "spread": -7.5,
-     "implied": 30.5,
+     "spread": -8.5,
+     "implied": 31.0,
      "implied_prev": 29.5,
      "season": 26.9,
      "out": [],
@@ -2538,8 +2538,8 @@
       {
        "name": "Joe Burrow",
        "pos": "QB",
-       "proj": 26.3,
-       "ceil": 38.0,
+       "proj": 26.5,
+       "ceil": 38.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2552,10 +2552,10 @@
         16.6
        ],
        "why": {
-        "tt": 1.5,
+        "tt": 1.8,
         "opp": -0.2,
         "vac": -0.0,
-        "season": -0.3,
+        "season": -0.4,
         "call": 0.0,
         "sheets": -1.1,
         "kind": "sheet",
@@ -2566,8 +2566,8 @@
       {
        "name": "Ja'Marr Chase",
        "pos": "WR",
-       "proj": 24.2,
-       "ceil": 40.2,
+       "proj": 24.3,
+       "ceil": 40.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2580,7 +2580,7 @@
         17.7
        ],
        "why": {
-        "tt": 0.8,
+        "tt": 1.0,
         "opp": 0.3,
         "vac": 0.0,
         "season": -1.0,
@@ -2594,8 +2594,8 @@
       {
        "name": "Tee Higgins",
        "pos": "WR",
-       "proj": 17.6,
-       "ceil": 32.3,
+       "proj": 17.7,
+       "ceil": 32.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2608,10 +2608,10 @@
         null
        ],
        "why": {
-        "tt": 0.6,
+        "tt": 0.7,
         "opp": -0.2,
         "vac": 0.0,
-        "season": 0.2,
+        "season": 0.1,
         "call": 0.0,
         "sheets": -0.7,
         "kind": "sheet",
@@ -2622,8 +2622,8 @@
       {
        "name": "Chase Brown",
        "pos": "RB",
-       "proj": 16.1,
-       "ceil": 27.6,
+       "proj": 16.2,
+       "ceil": 27.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2636,7 +2636,7 @@
         13.8
        ],
        "why": {
-        "tt": 0.8,
+        "tt": 1.0,
         "opp": -0.8,
         "vac": 0.0,
         "season": -1.1,
@@ -2651,7 +2651,7 @@
        "name": "Samaje Perine",
        "pos": "RB",
        "proj": 6.9,
-       "ceil": 15.1,
+       "ceil": 15.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2664,7 +2664,7 @@
         9.0
        ],
        "why": {
-        "tt": 0.4,
+        "tt": 0.5,
         "opp": -0.3,
         "vac": 0.0,
         "season": -0.1,
@@ -2679,7 +2679,7 @@
        "name": "Mike Gesicki",
        "pos": "TE",
        "proj": 6.4,
-       "ceil": 14.4,
+       "ceil": 14.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2707,7 +2707,7 @@
        "name": "Jack Endries",
        "pos": "TE",
        "proj": 4.0,
-       "ceil": 9.8,
+       "ceil": 9.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2734,7 +2734,7 @@
       {
        "name": "Andrei Iosivas",
        "pos": "WR",
-       "proj": 3.7,
+       "proj": 3.8,
        "ceil": 10.9,
        "sit": 0.0,
        "back": false,
@@ -2763,7 +2763,7 @@
        "name": "Drew Sample",
        "pos": "TE",
        "proj": 3.7,
-       "ceil": 9.5,
+       "ceil": 9.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2776,7 +2776,7 @@
         2.0
        ],
        "why": {
-        "tt": 0.1,
+        "tt": 0.2,
         "opp": 0.1,
         "vac": 0.0,
         "season": 0.1,
@@ -2835,7 +2835,7 @@
         "tt": 0.1,
         "opp": 0.1,
         "vac": 0.0,
-        "season": 0.5,
+        "season": 0.4,
         "call": 0.0,
         "sheets": -0.1,
         "kind": "sheet",
@@ -2844,12 +2844,12 @@
        }
       }
      ],
-     "why": "Implied 29.5 \u2192 30.5 (+1.0) moves the group up. Biggest moves: Brown -1.9 (season average -1.1)."
+     "why": "Implied 29.5 \u2192 31.0 (+1.5) moves the group up. Biggest moves: Brown -1.8 (season average -1.1)."
     },
     {
      "team": "IND",
-     "spread": 7.5,
-     "implied": 23.0,
+     "spread": 8.5,
+     "implied": 22.5,
      "implied_prev": 25.0,
      "season": 20.1,
      "out": [],
@@ -2858,8 +2858,8 @@
       {
        "name": "Anthony Richardson",
        "pos": "QB",
-       "proj": 18.7,
-       "ceil": 29.8,
+       "proj": 18.5,
+       "ceil": 29.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2872,10 +2872,10 @@
         null
        ],
        "why": {
-        "tt": -0.5,
+        "tt": -0.8,
         "opp": 0.1,
         "vac": -0.0,
-        "season": 0.2,
+        "season": 0.3,
         "call": 0.0,
         "sheets": -0.3,
         "kind": "sheet",
@@ -2886,8 +2886,8 @@
       {
        "name": "Jonathan Taylor",
        "pos": "RB",
-       "proj": 17.7,
-       "ceil": 30.1,
+       "proj": 17.5,
+       "ceil": 29.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2900,8 +2900,8 @@
         null
        ],
        "why": {
-        "tt": -0.4,
-        "opp": -0.5,
+        "tt": -0.6,
+        "opp": -0.4,
         "vac": 0.0,
         "season": -0.1,
         "call": 0.0,
@@ -2914,8 +2914,8 @@
       {
        "name": "Tyler Warren",
        "pos": "TE",
-       "proj": 10.7,
-       "ceil": 20.2,
+       "proj": 10.6,
+       "ceil": 20.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2928,7 +2928,7 @@
         null
        ],
        "why": {
-        "tt": -0.2,
+        "tt": -0.3,
         "opp": 0.6,
         "vac": 0.0,
         "season": -0.1,
@@ -2942,8 +2942,8 @@
       {
        "name": "Laquon Treadwell",
        "pos": "WR",
-       "proj": 6.1,
-       "ceil": 13.8,
+       "proj": 6.0,
+       "ceil": 13.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2956,10 +2956,10 @@
         null
        ],
        "why": {
-        "tt": -0.1,
+        "tt": -0.2,
         "opp": 0.4,
         "vac": 0.0,
-        "season": -0.4,
+        "season": -0.3,
         "call": 0.0,
         "sheets": -0.3,
         "kind": "sheet",
@@ -2971,7 +2971,7 @@
        "name": "Anthony Gould",
        "pos": "WR",
        "proj": 5.9,
-       "ceil": 13.1,
+       "ceil": 13.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -2984,10 +2984,10 @@
         null
        ],
        "why": {
-        "tt": -0.1,
+        "tt": -0.2,
         "opp": 0.4,
         "vac": 0.0,
-        "season": -0.7,
+        "season": -0.6,
         "call": 0.0,
         "sheets": -0.3,
         "kind": "sheet",
@@ -2999,7 +2999,7 @@
        "name": "Seth McGowan",
        "pos": "RB",
        "proj": 4.6,
-       "ceil": 11.3,
+       "ceil": 11.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -3012,7 +3012,7 @@
         null
        ],
        "why": {
-        "tt": -0.2,
+        "tt": -0.3,
         "opp": -0.1,
         "vac": 0.0,
         "season": 0.2,
@@ -3027,7 +3027,7 @@
        "name": "Ashton Dulin",
        "pos": "WR",
        "proj": 4.1,
-       "ceil": 10.4,
+       "ceil": 10.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -3054,8 +3054,8 @@
       {
        "name": "Deion Burks",
        "pos": "WR",
-       "proj": 3.3,
-       "ceil": 8.3,
+       "proj": 3.2,
+       "ceil": 8.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -3096,7 +3096,7 @@
         null
        ],
        "why": {
-        "tt": -0.0,
+        "tt": -0.1,
         "opp": 0.3,
         "vac": 0.0,
         "season": 0.7,
@@ -3110,8 +3110,8 @@
       {
        "name": "Harrison Bryant",
        "pos": "TE",
-       "proj": 1.3,
-       "ceil": 4.5,
+       "proj": 1.2,
+       "ceil": 4.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -3139,7 +3139,7 @@
        "name": "Pharaoh Brown",
        "pos": "TE",
        "proj": 1.1,
-       "ceil": 4.1,
+       "ceil": 4.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -3164,7 +3164,7 @@
        }
       }
      ],
-     "why": "Implied 25.0 \u2192 23.0 (-2.0) moves the group down."
+     "why": "Implied 25.0 \u2192 22.5 (-2.5) moves the group down. Biggest moves: Taylor -1.1 (team total -0.6)."
     }
    ]
   },
@@ -4972,7 +4972,7 @@
    "away": "LAC",
    "home": "MIA",
    "kick": "Sunday 1:00 PM",
-   "total": 41.5,
+   "total": 42.5,
    "fav": "LAC",
    "spread": 4.5,
    "line_src": "your line",
@@ -4980,7 +4980,7 @@
     {
      "team": "LAC",
      "spread": -4.5,
-     "implied": 23.0,
+     "implied": 23.5,
      "implied_prev": 20.0,
      "season": 18.0,
      "out": [],
@@ -4996,8 +4996,8 @@
       {
        "name": "Justin Herbert",
        "pos": "QB",
-       "proj": 19.5,
-       "ceil": 30.5,
+       "proj": 19.8,
+       "ceil": 31.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5010,10 +5010,10 @@
         14.3
        ],
        "why": {
-        "tt": 2.1,
+        "tt": 2.4,
         "opp": 0.1,
         "vac": -0.0,
-        "season": -0.5,
+        "season": -0.6,
         "call": 0.0,
         "sheets": -0.0,
         "kind": "sheet",
@@ -5024,8 +5024,8 @@
       {
        "name": "Ladd McConkey",
        "pos": "WR",
-       "proj": 14.5,
-       "ceil": 26.5,
+       "proj": 14.7,
+       "ceil": 26.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5038,7 +5038,7 @@
         10.7
        ],
        "why": {
-        "tt": 1.0,
+        "tt": 1.2,
         "opp": -0.8,
         "vac": 0.0,
         "season": -1.3,
@@ -5052,8 +5052,8 @@
       {
        "name": "Omarion Hampton",
        "pos": "RB",
-       "proj": 13.9,
-       "ceil": 25.7,
+       "proj": 14.0,
+       "ceil": 25.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5066,10 +5066,10 @@
         13.5
        ],
        "why": {
-        "tt": 1.2,
-        "opp": 0.3,
+        "tt": 1.4,
+        "opp": 0.2,
         "vac": 0.0,
-        "season": -0.8,
+        "season": -0.9,
         "call": 0.0,
         "sheets": 0.5,
         "kind": "sheet",
@@ -5080,8 +5080,8 @@
       {
        "name": "Quentin Johnston",
        "pos": "WR",
-       "proj": 10.3,
-       "ceil": 21.0,
+       "proj": 10.4,
+       "ceil": 21.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5094,7 +5094,7 @@
         5.3
        ],
        "why": {
-        "tt": 0.7,
+        "tt": 0.8,
         "opp": 0.3,
         "vac": 0.0,
         "season": -0.8,
@@ -5108,8 +5108,8 @@
       {
        "name": "David Njoku",
        "pos": "TE",
-       "proj": 7.2,
-       "ceil": 15.2,
+       "proj": 7.3,
+       "ceil": 15.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5122,7 +5122,7 @@
         3.4
        ],
        "why": {
-        "tt": 0.6,
+        "tt": 0.7,
         "opp": 0.3,
         "vac": 0.0,
         "season": -0.3,
@@ -5137,7 +5137,7 @@
        "name": "Charlie Kolar",
        "pos": "TE",
        "proj": 4.6,
-       "ceil": 11.8,
+       "ceil": 11.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5165,7 +5165,7 @@
        "name": "Keaton Mitchell",
        "pos": "RB",
        "proj": 4.3,
-       "ceil": 11.6,
+       "ceil": 11.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5178,7 +5178,7 @@
         null
        ],
        "why": {
-        "tt": 0.3,
+        "tt": 0.4,
         "opp": -0.1,
         "vac": 0.0,
         "season": 0.1,
@@ -5192,8 +5192,8 @@
       {
        "name": "Derius Davis",
        "pos": "WR",
-       "proj": 3.7,
-       "ceil": 9.0,
+       "proj": 3.8,
+       "ceil": 9.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5206,7 +5206,7 @@
         null
        ],
        "why": {
-        "tt": 0.2,
+        "tt": 0.3,
         "opp": 0.4,
         "vac": 0.0,
         "season": -0.4,
@@ -5221,7 +5221,7 @@
        "name": "Oronde Gadsden",
        "pos": "TE",
        "proj": 3.5,
-       "ceil": 9.4,
+       "ceil": 9.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5234,8 +5234,8 @@
         3.3
        ],
        "why": {
-        "tt": 0.2,
-        "opp": 0.2,
+        "tt": 0.3,
+        "opp": 0.1,
         "vac": 0.0,
         "season": 0.2,
         "call": 0.0,
@@ -5249,7 +5249,7 @@
        "name": "Keandre Lambert-Smith",
        "pos": "WR",
        "proj": 1.9,
-       "ceil": 6.5,
+       "ceil": 6.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5274,12 +5274,12 @@
        }
       }
      ],
-     "why": "Implied 20.0 \u2192 23.0 (+3.0) moves the group up. Biggest moves: Herbert +1.6 (team total +2.1), McConkey -1.6 (season average -1.3), Mitchell +1.5 (Wk14 sheet blend +1.1)."
+     "why": "Implied 20.0 \u2192 23.5 (+3.5) moves the group up. Biggest moves: Herbert +1.9 (team total +2.4), Mitchell +1.5 (Wk14 sheet blend +1.1), McConkey -1.4 (season average -1.3)."
     },
     {
      "team": "MIA",
      "spread": 4.5,
-     "implied": 18.5,
+     "implied": 19.0,
      "implied_prev": 14.5,
      "season": 14.9,
      "out": [],
@@ -5301,8 +5301,8 @@
       {
        "name": "Malik Willis",
        "pos": "QB",
-       "proj": 15.8,
-       "ceil": 25.6,
+       "proj": 16.0,
+       "ceil": 25.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5315,7 +5315,7 @@
         null
        ],
        "why": {
-        "tt": 2.8,
+        "tt": 3.1,
         "opp": -0.2,
         "vac": -0.0,
         "season": -0.2,
@@ -5330,7 +5330,7 @@
        "name": "Caleb Douglas",
        "pos": "WR",
        "proj": 10.9,
-       "ceil": 21.6,
+       "ceil": 21.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5343,10 +5343,10 @@
         8.6
        ],
        "why": {
-        "tt": 1.3,
+        "tt": 1.4,
         "opp": -0.9,
         "vac": 0.0,
-        "season": -0.5,
+        "season": -0.6,
         "call": 0.0,
         "sheets": -0.2,
         "kind": "sheet",
@@ -5358,7 +5358,7 @@
        "name": "Greg Dulcich",
        "pos": "TE",
        "proj": 7.3,
-       "ceil": 14.7,
+       "ceil": 14.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5371,7 +5371,7 @@
         6.1
        ],
        "why": {
-        "tt": 1.1,
+        "tt": 1.2,
         "opp": -0.4,
         "vac": 0.0,
         "season": -0.2,
@@ -5385,8 +5385,8 @@
       {
        "name": "Jaylen Wright",
        "pos": "RB",
-       "proj": 7.2,
-       "ceil": 14.2,
+       "proj": 7.3,
+       "ceil": 14.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5399,7 +5399,7 @@
         null
        ],
        "why": {
-        "tt": 1.3,
+        "tt": 1.4,
         "opp": -0.3,
         "vac": 0.0,
         "season": -1.5,
@@ -5413,8 +5413,8 @@
       {
        "name": "Kaytron Allen",
        "pos": "RB",
-       "proj": 7.0,
-       "ceil": 13.6,
+       "proj": 7.1,
+       "ceil": 13.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5427,10 +5427,10 @@
         null
        ],
        "why": {
-        "tt": 1.4,
+        "tt": 1.5,
         "opp": -0.8,
         "vac": 0.0,
-        "season": -1.7,
+        "season": -1.8,
         "call": 0.0,
         "sheets": -0.2,
         "kind": "sheet",
@@ -5442,7 +5442,7 @@
        "name": "Chris Bell",
        "pos": "WR",
        "proj": 5.7,
-       "ceil": 12.7,
+       "ceil": 12.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -5486,7 +5486,7 @@
         "tt": 0.5,
         "opp": -0.1,
         "vac": 0.0,
-        "season": -0.0,
+        "season": -0.1,
         "call": 0.0,
         "sheets": -0.1,
         "kind": "sheet",
@@ -5539,7 +5539,7 @@
         null
        ],
        "why": {
-        "tt": 0.2,
+        "tt": 0.3,
         "opp": 0.2,
         "vac": 0.0,
         "season": -0.1,
@@ -5579,7 +5579,7 @@
        }
       }
      ],
-     "why": "Implied 14.5 \u2192 18.5 (+4.0) moves the group up. Biggest moves: Willis +2.7 (team total +2.8), Allen -1.3 (season average -1.7)."
+     "why": "Implied 14.5 \u2192 19.0 (+4.5) moves the group up. Biggest moves: Willis +2.9 (team total +3.1), Allen -1.2 (season average -1.8)."
     }
    ]
   },
