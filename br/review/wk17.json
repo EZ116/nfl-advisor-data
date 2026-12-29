@@ -2,10 +2,10 @@
  "meta": {
   "week": 17,
   "prev": 16,
-  "built": "2026-12-29 08:41 ET",
+  "built": "2026-12-29 08:43 ET",
   "status": "draft for review",
-  "lines": "All lines from nflverse; they can lag FanDuel, so check them.",
-  "stale_lines": 16,
+  "lines": "All lines from your lines.csv.",
+  "stale_lines": 0,
   "method": "Last 2 ETR sheets scaled by team total change, blended with last week's opportunity, vacated work and season average. Fit per position on 1286 player-weeks (Weeks 8-16); miss vs the later ETR sheet 1.13 pts, leave-one-week-out.",
   "etr_cols": [
    16,
@@ -29,7 +29,7 @@
    "total": 51.5,
    "fav": "CIN",
    "spread": 8.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "BAL",
@@ -586,7 +586,7 @@
    "total": 45.5,
    "fav": "JAX",
    "spread": 7.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "WAS",
@@ -1190,7 +1190,7 @@
    "total": 43.5,
    "fav": "KC",
    "spread": 7.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "KC",
@@ -1813,7 +1813,7 @@
    "total": 44.5,
    "fav": "NO",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "NO",
@@ -2429,7 +2429,7 @@
    "total": 45.5,
    "fav": "SEA",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "SEA",
@@ -3003,7 +3003,7 @@
    "total": 40.5,
    "fav": "CLE",
    "spread": 4.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "IND",
@@ -3544,7 +3544,7 @@
    "total": 53.5,
    "fav": "DAL",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "NYG",
@@ -4113,7 +4113,7 @@
    "total": 43.5,
    "fav": "BUF",
    "spread": 17.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "BUF",
@@ -4771,7 +4771,7 @@
    "total": 37.5,
    "fav": "MIN",
    "spread": 4.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "MIN",
@@ -5358,7 +5358,7 @@
    "total": 40.5,
    "fav": "LAR",
    "spread": 3.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "LAR",
@@ -5960,7 +5960,7 @@
    "total": 37.5,
    "fav": "PIT",
    "spread": 1.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "PIT",
@@ -6547,7 +6547,7 @@
    "total": 46.5,
    "fav": "LV",
    "spread": 5.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "LV",
@@ -7153,15 +7153,15 @@
    "away": "DET",
    "home": "CHI",
    "kick": "Sunday 4:25 PM",
-   "total": 51.5,
+   "total": 50.5,
    "fav": "CHI",
    "spread": 4.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "DET",
      "spread": 4.5,
-     "implied": 23.5,
+     "implied": 23.0,
      "implied_prev": 28.2,
      "season": 27.9,
      "out": [
@@ -7172,8 +7172,8 @@
       {
        "name": "Jahmyr Gibbs",
        "pos": "RB",
-       "proj": 26.6,
-       "ceil": 42.6,
+       "proj": 26.3,
+       "ceil": 42.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7186,10 +7186,10 @@
         null
        ],
        "why": {
-        "tt": -2.1,
+        "tt": -2.5,
         "opp": 0.5,
         "vac": 0.0,
-        "season": 1.7,
+        "season": 1.8,
         "call": 0.0,
         "sheets": -0.9,
         "kind": "sheet",
@@ -7200,8 +7200,8 @@
       {
        "name": "Amon-Ra St Brown",
        "pos": "WR",
-       "proj": 18.4,
-       "ceil": 32.6,
+       "proj": 18.3,
+       "ceil": 32.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7214,10 +7214,10 @@
         23.3
        ],
        "why": {
-        "tt": -1.0,
+        "tt": -1.1,
         "opp": -0.1,
         "vac": 0.6,
-        "season": 0.4,
+        "season": 0.5,
         "call": 0.0,
         "sheets": -0.1,
         "kind": "sheet",
@@ -7228,8 +7228,8 @@
       {
        "name": "Jared Goff",
        "pos": "QB",
-       "proj": 17.4,
-       "ceil": 26.6,
+       "proj": 17.1,
+       "ceil": 26.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7242,7 +7242,7 @@
         22.4
        ],
        "why": {
-        "tt": -1.9,
+        "tt": -2.2,
         "opp": -0.1,
         "vac": 0.0,
         "season": 0.2,
@@ -7257,7 +7257,7 @@
        "name": "Jameson Williams",
        "pos": "WR",
        "proj": 13.6,
-       "ceil": 26.4,
+       "ceil": 26.3,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7270,7 +7270,7 @@
         15.0
        ],
        "why": {
-        "tt": -0.8,
+        "tt": -0.9,
         "opp": -0.1,
         "vac": 0.5,
         "season": 0.4,
@@ -7284,8 +7284,8 @@
       {
        "name": "Sam LaPorta",
        "pos": "TE",
-       "proj": 9.6,
-       "ceil": 18.4,
+       "proj": 9.5,
+       "ceil": 18.2,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7298,7 +7298,7 @@
         13.0
        ],
        "why": {
-        "tt": -0.8,
+        "tt": -0.9,
         "opp": -0.4,
         "vac": 0.4,
         "season": -0.1,
@@ -7313,7 +7313,7 @@
        "name": "Sione Vaki",
        "pos": "RB",
        "proj": 4.6,
-       "ceil": 11.2,
+       "ceil": 11.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7326,7 +7326,7 @@
         19.0
        ],
        "why": {
-        "tt": -0.5,
+        "tt": -0.6,
         "opp": 0.3,
         "vac": 0.0,
         "season": 0.0,
@@ -7341,7 +7341,7 @@
        "name": "Brock Wright",
        "pos": "TE",
        "proj": 1.8,
-       "ceil": 5.6,
+       "ceil": 5.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7394,12 +7394,12 @@
        }
       }
      ],
-     "why": "Implied 28.2 \u2192 23.5 (-4.8) moves the group down. Biggest moves: Goff -2.5 (team total -1.9), LaPorta -1.7 (team total -0.8)."
+     "why": "Implied 28.2 \u2192 23.0 (-5.2) moves the group down. Biggest moves: Goff -2.8 (team total -2.2), LaPorta -1.8 (team total -0.9), Gibbs -1.1 (team total -2.5)."
     },
     {
      "team": "CHI",
      "spread": -4.5,
-     "implied": 28.0,
+     "implied": 27.5,
      "implied_prev": 25.5,
      "season": 27.1,
      "out": [],
@@ -7408,8 +7408,8 @@
       {
        "name": "Caleb Williams",
        "pos": "QB",
-       "proj": 21.0,
-       "ceil": 32.3,
+       "proj": 20.8,
+       "ceil": 31.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7422,7 +7422,7 @@
         19.0
        ],
        "why": {
-        "tt": 1.4,
+        "tt": 1.1,
         "opp": -0.2,
         "vac": 0.0,
         "season": -0.0,
@@ -7436,8 +7436,8 @@
       {
        "name": "D'Andre Swift",
        "pos": "RB",
-       "proj": 15.9,
-       "ceil": 28.6,
+       "proj": 15.8,
+       "ceil": 28.4,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7450,7 +7450,7 @@
         null
        ],
        "why": {
-        "tt": 0.8,
+        "tt": 0.6,
         "opp": 0.2,
         "vac": 0.0,
         "season": 0.7,
@@ -7465,7 +7465,7 @@
        "name": "Luther Burden",
        "pos": "WR",
        "proj": 13.2,
-       "ceil": 24.9,
+       "ceil": 24.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7478,10 +7478,10 @@
         14.3
        ],
        "why": {
-        "tt": 0.5,
+        "tt": 0.4,
         "opp": -0.7,
         "vac": 0.0,
-        "season": -0.2,
+        "season": -0.1,
         "call": 0.0,
         "sheets": 0.3,
         "kind": "sheet",
@@ -7492,8 +7492,8 @@
       {
        "name": "Rome Odunze",
        "pos": "WR",
-       "proj": 13.2,
-       "ceil": 25.9,
+       "proj": 13.1,
+       "ceil": 25.7,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7506,7 +7506,7 @@
         12.9
        ],
        "why": {
-        "tt": 0.5,
+        "tt": 0.4,
         "opp": -1.0,
         "vac": 0.0,
         "season": -0.3,
@@ -7520,8 +7520,8 @@
       {
        "name": "Kyle Monangai",
        "pos": "RB",
-       "proj": 12.0,
-       "ceil": 23.2,
+       "proj": 11.9,
+       "ceil": 23.1,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7534,7 +7534,7 @@
         17.6
        ],
        "why": {
-        "tt": 0.6,
+        "tt": 0.5,
         "opp": 0.2,
         "vac": 0.0,
         "season": 0.5,
@@ -7548,8 +7548,8 @@
       {
        "name": "Colston Loveland",
        "pos": "TE",
-       "proj": 9.2,
-       "ceil": 18.1,
+       "proj": 9.1,
+       "ceil": 17.9,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7562,10 +7562,10 @@
         null
        ],
        "why": {
-        "tt": 0.5,
+        "tt": 0.4,
         "opp": -0.2,
         "vac": 0.0,
-        "season": -0.3,
+        "season": -0.2,
         "call": 0.0,
         "sheets": -0.2,
         "kind": "sheet",
@@ -7576,8 +7576,8 @@
       {
        "name": "Kalif Raymond",
        "pos": "WR",
-       "proj": 6.8,
-       "ceil": 14.6,
+       "proj": 6.7,
+       "ceil": 14.5,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7590,7 +7590,7 @@
         5.7
        ],
        "why": {
-        "tt": 0.3,
+        "tt": 0.2,
         "opp": -0.2,
         "vac": 0.0,
         "season": 0.0,
@@ -7605,7 +7605,7 @@
        "name": "Sam Roush",
        "pos": "TE",
        "proj": 3.5,
-       "ceil": 9.7,
+       "ceil": 9.6,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7618,7 +7618,7 @@
         4.8
        ],
        "why": {
-        "tt": 0.2,
+        "tt": 0.1,
         "opp": 0.2,
         "vac": 0.0,
         "season": -0.1,
@@ -7633,7 +7633,7 @@
        "name": "Zavion Thomas",
        "pos": "WR",
        "proj": 2.8,
-       "ceil": 7.9,
+       "ceil": 7.8,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7661,7 +7661,7 @@
        "name": "Jahdae Walker",
        "pos": "WR",
        "proj": 1.2,
-       "ceil": 5.1,
+       "ceil": 5.0,
        "sit": 0.0,
        "back": false,
        "nosheet": false,
@@ -7686,7 +7686,7 @@
        }
       }
      ],
-     "why": "Implied 25.5 \u2192 28.0 (+2.5) moves the group up. Biggest moves: Swift +1.9 (team total +0.8), Williams +1.6 (team total +1.4), Monangai +1.5 (team total +0.6)."
+     "why": "Implied 25.5 \u2192 27.5 (+2.0) moves the group up. Biggest moves: Swift +1.8 (season average +0.7), Monangai +1.4 (season average +0.5), Williams +1.4 (team total +1.1)."
     }
    ]
   },
@@ -7697,7 +7697,7 @@
    "total": 41.5,
    "fav": "SF",
    "spread": 17.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "PHI",
@@ -8296,7 +8296,7 @@
    "total": 38.5,
    "fav": "DEN",
    "spread": 3.0,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "DEN",
@@ -8919,7 +8919,7 @@
    "total": 42.5,
    "fav": "GB",
    "spread": 3.5,
-   "line_src": "nflverse",
+   "line_src": "your line",
    "teams": [
     {
      "team": "HOU",
