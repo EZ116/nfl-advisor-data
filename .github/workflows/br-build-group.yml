@@ -31,7 +31,7 @@ jobs:
         env:
           GROUP: ${{ github.event.inputs.group }}
         run: |
-          if [ -n "$GROUP" ]; then SLATES="$GROUP"; elif git diff --name-only HEAD~1 HEAD | grep -qE '^br/(input/groupsheets/.*|input/shapes/seats[2-5]\.json|input/sheet\.tsv|input/proj_overrides\.json|build/sheet_src\.py)$'; then SLATES="$(ls br/input/groups/*.json | sed -n 's#^br/input/groups/\([0-9]*\)\.json$#\1#p')"; else SLATES="$(git diff --name-only HEAD~1 HEAD -- 'br/input/groups/*.json' 'br/input/realfield/*.json' | sed -n 's#^br/input/\(groups\|realfield\)/\([0-9]*\)\.json$#\2#p' | sort -u)"; fi
+          if [ -n "$GROUP" ]; then SLATES="$GROUP"; elif git diff --name-only HEAD~1 HEAD | grep -qE '^br/(input/groupsheets/.*|input/shapes/seats[2-5]\.json|input/sheet\.tsv|input/proj_overrides\.json|build/sheet_src\.py)$'; then SLATES="$(python3 -c "import json,glob,time;L=[(json.load(open(f)).get('at',0),f.split('/')[-1][:-5]) for f in glob.glob('br/input/groups/*.json')];print(' '.join(g for a,g in sorted(L,reverse=True) if a/1000>time.time()-5*86400))")"; else SLATES="$(git diff --name-only HEAD~1 HEAD -- 'br/input/groups/*.json' 'br/input/realfield/*.json' | sed -n 's#^br/input/\(groups\|realfield\)/\([0-9]*\)\.json$#\2#p' | sort -u)"; fi
           SLATES="$(for g in $SLATES; do if [ -f "br/input/groups/$g.json" ]; then echo "$g"; fi; done)"
           for g in $SLATES; do bash br/build/run_group.sh "$g"; done
       - name: Publish
